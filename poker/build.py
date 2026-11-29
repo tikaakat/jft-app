@@ -82,6 +82,7 @@ h2{font-size:1.25rem;margin-top:2em;padding-bottom:6px;border-bottom:2px solid v
 .dest:hover{border-color:var(--accent)}.dest b{display:block;font-family:var(--display);font-size:1.05rem}.dest span{font-size:12.5px;color:var(--muted)}
 .areachips{display:flex;flex-wrap:wrap;gap:6px}.areachip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}.areachip:hover{border-color:var(--accent)}.areachip .cnt{margin-left:6px;font-size:11px;opacity:.7}
 .aff{margin:24px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}.aff ul{margin:6px 0;padding-left:1.2em}.aff-h{margin:0;font-weight:700;font-size:14px}
+.px{position:absolute;width:1px;height:1px;opacity:0}
 .pr{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-right:6px;border-radius:4px;border:1px solid var(--muted);color:var(--muted)}
 .callout{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px 14px}.callout a{text-decoration:none;color:var(--fg)}
 .evsum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}.evsum dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:0 0 10px}.evsum dt{color:var(--muted);font-size:14px}.evsum dd{margin:0;font-weight:600}
@@ -277,7 +278,7 @@ var m=document.getElementById('sentmsg');m.hidden=false;m.className='sent '+q;
 m.textContent=q==='ok'?'送信しました。ありがとうございます。内容を確認して対応します。':q==='invalid'?'送信できませんでした。種類、内容、同意の欄を確認してください。':'送信できませんでした。時間をおいてもう一度お試しください。';})();</script>"""
 
 
-def affiliate_block(placement, title="遠征の手配（PR）"):
+def affiliate_block(placement, title="遠征の手配"):
     """紹介料のあるリンクを、PR の表示付きでまとめて出す。該当が無ければ何も出さない。"""
     try:
         items = [x for x in json.loads((ROOT / "data/affiliates.json").read_text())["items"] if x.get("url") and placement in x.get("placements", [])]
@@ -286,7 +287,8 @@ def affiliate_block(placement, title="遠征の手配（PR）"):
     if not items:
         return ""
     lis = "".join(f'<li><a href="{html.escape(x["url"])}" rel="sponsored noopener" target="_blank">{html.escape(x["label"])}</a>'
-                  f'{"<span class=\"muted small\">（" + html.escape(x["note"]) + "）</span>" if x.get("note") else ""}</li>' for x in items)
+                  f'{"<span class=\"muted small\">（" + html.escape(x["note"]) + "）</span>" if x.get("note") else ""}'
+                  f'{"<img src=\"" + html.escape(x["pixel"]) + "\" width=\"1\" height=\"1\" alt=\"\" loading=\"lazy\" class=\"px\">" if x.get("pixel") else ""}</li>' for x in items)
     return (f'<aside class="aff" aria-label="紹介リンク"><p class="aff-h"><span class="pr">PR</span>{title}</p><ul>{lis}</ul>'
             '<p class="muted small">紹介料が発生するリンクです。紹介料の有無で、掲載の内容や順番は変えていません。</p></aside>')
 

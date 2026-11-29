@@ -1,4 +1,101 @@
 {
- "note": "紹介料のあるリンク。url が空のものは表示しない。placement: region:<KR|TW|PH|MO|US|EU> は地域のガイドと大会のページ、common は共通チェックリスト、wsop と first-time は各ページ。",
- "items": []
+ "note": "紹介料のあるリンク。url が空のものは表示しない。placement: region:<KR|TW|PH|MO|US|EU> は地域のガイドと大会のページ、common は共通チェックリスト、wsop と first-time は各ページ。 / pixel は A8 の表示計測用の 1x1 画像。楽天はアフィリエイト ID からリンクを作る。",
+ "items": [
+  {
+   "id": "agoda",
+   "label": "アゴダで会場の近くのホテルを探す",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+73F0UA+4X1W+5YRHE",
+   "pixel": "https://www19.a8.net/0.gif?a8mat=4BGWQG+73F0UA+4X1W+5YRHE",
+   "placements": [
+    "region:KR",
+    "region:TW",
+    "region:PH",
+    "region:MO",
+    "region:US",
+    "region:EU",
+    "first-time",
+    "wsop"
+   ]
+  },
+  {
+   "id": "rakuten-kaigai",
+   "label": "楽天トラベルで海外ホテルを探す",
+   "url": "https://hb.afl.rakuten.co.jp/hgc/5a1d928b.5ee3edbc.5a1d928c.a1a2c2e5/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fkaigai%2F&m=https%3A%2F%2Ftravel.rakuten.co.jp%2Fkaigai%2F&link_type=text",
+   "placements": [
+    "region:KR",
+    "region:TW",
+    "region:PH",
+    "region:MO",
+    "region:US",
+    "region:EU",
+    "first-time",
+    "wsop"
+   ]
+  },
+  {
+   "id": "kkday",
+   "label": "KKday で空港送迎や現地の移動を探す",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+7CCIWY+52F8+60H7M",
+   "pixel": "https://www19.a8.net/0.gif?a8mat=4BGWQG+7CCIWY+52F8+60H7M",
+   "placements": [
+    "region:KR",
+    "region:TW",
+    "region:PH",
+    "region:MO",
+    "region:US",
+    "region:EU",
+    "first-time"
+   ]
+  },
+  {
+   "id": "omio",
+   "label": "Omio でヨーロッパの電車・バスを予約する",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+7O970I+4JTS+5YJRM",
+   "pixel": "https://www10.a8.net/0.gif?a8mat=4BGWQG+7O970I+4JTS+5YJRM",
+   "placements": [
+    "region:EU"
+   ]
+  },
+  {
+   "id": "trifa",
+   "label": "トリファ（アプリで使える海外 eSIM）",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+7DJE4I+5UDW+5YRHE",
+   "pixel": "https://www15.a8.net/0.gif?a8mat=4BGWQG+7DJE4I+5UDW+5YRHE",
+   "placements": [
+    "common",
+    "first-time",
+    "wsop"
+   ]
+  },
+  {
+   "id": "jg-esim",
+   "label": "JAPAN&GLOBAL eSIM（海外 eSIM）",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+7FX4JM+5HZI+5YJRM",
+   "pixel": "https://www18.a8.net/0.gif?a8mat=4BGWQG+7FX4JM+5HZI+5YJRM",
+   "placements": [
+    "common",
+    "first-time"
+   ]
+  },
+  {
+   "id": "globalwifi",
+   "label": "グローバルWiFi（eSIM が使えない端末向けの Wi-Fi ルーター）",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+76E6V6+2JMM+64C3M",
+   "pixel": "https://www10.a8.net/0.gif?a8mat=4BGWQG+76E6V6+2JMM+64C3M",
+   "placements": [
+    "common"
+   ]
+  },
+  {
+   "id": "nearme",
+   "label": "NearMe（自宅と成田・羽田の送迎）",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BGWQG+7YYZWI+4Q64+5ZEMQ",
+   "pixel": "https://www17.a8.net/0.gif?a8mat=4BGWQG+7YYZWI+4Q64+5ZEMQ",
+   "placements": [
+    "common",
+    "first-time",
+    "wsop"
+   ]
+  }
+ ]
 }
