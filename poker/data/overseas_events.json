@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-11-26",
+ "checked_on": "2026-11-30",
  "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり）",
  "events": [
   {
@@ -21,22 +21,22 @@
    "venue": "Wynn Las Vegas",
    "start": "2026-11-27",
    "end": "2026-12-21",
-   "main_buyin": null,
-   "status": "third_party",
+   "main_buyin": "USD 10,400（Championship は 12/13〜20）",
+   "status": "official",
    "source": "https://www.seekerstart.com/tournaments",
-   "source_name": "大会スケジュールの一覧サイト"
+   "source_name": "主催者（WPT）の発表（報道で確認）"
   },
   {
    "name": "WSOP Paradise 2026",
    "country": "BS",
    "city": "バハマ",
-   "venue": null,
+   "venue": "Baha Mar（ナッソー）",
    "start": "2026-12-02",
    "end": "2026-12-17",
-   "main_buyin": null,
-   "status": "third_party",
+   "main_buyin": "USD 25,000（Super Main Event、12/10 開始）",
+   "status": "official",
    "source": "https://www.seekerstart.com/tournaments",
-   "source_name": "大会スケジュールの一覧サイト"
+   "source_name": "主催者（WSOP）の発表（報道で確認）"
   },
   {
    "name": "EPT Prague 2026",
@@ -45,10 +45,10 @@
    "venue": "Hilton Prague",
    "start": "2026-12-02",
    "end": "2026-12-13",
-   "main_buyin": null,
-   "status": "third_party",
+   "main_buyin": "EUR 5,300（EPT Main Event は 12/7〜13）",
+   "status": "official",
    "source": "https://www.seekerstart.com/tournaments",
-   "source_name": "大会スケジュールの一覧サイト"
+   "source_name": "主催者（PokerStars）の発表（報道で確認）"
   },
   {
    "name": "GOP Jeju II \"The Olympus Return\"",
@@ -60,7 +60,7 @@
    "main_buyin": null,
    "status": "conflict",
    "source": "https://godsofpoker.com/news/gods-of-poker-2026",
-   "memo": "公式の日程ページは開催予定のまま。一部のカレンダーは「中止」と表示",
+   "memo": "公式の日程ページは開催予定のまま。日程を 12/14〜23 とする一覧や、中止と表示する一覧もあり、情報が食い違う",
    "source_name": "主催者（GOP）の発表"
   },
   {
@@ -112,6 +112,18 @@
    "source_name": "主催者（WPT）の発表"
   },
   {
+   "name": "WPT Cambodia 2027",
+   "country": "KH",
+   "city": "プノンペン",
+   "venue": "NagaWorld",
+   "start": "2027-01-12",
+   "end": "2027-02-02",
+   "main_buyin": "USD 3,500（Championship は 1/27〜2/1）",
+   "status": "official",
+   "source": "https://www.worldpokertour.com/event/schedule",
+   "source_name": "主催者（WPT）の発表（報道で確認）"
+  },
+  {
    "name": "APT Jeju Classic 2027",
    "country": "KR",
    "city": "済州",
@@ -136,19 +148,6 @@
    "source_name": "主催者（PokerStars LIVE Manila）の発表"
   },
   {
-   "name": "WPT Cambodia 2027",
-   "country": "KH",
-   "city": "カンボジア",
-   "venue": null,
-   "start": "2027-01-22",
-   "end": "2027-02-01",
-   "main_buyin": "USD 3,500（Championship）",
-   "status": "conflict",
-   "source": "https://www.worldpokertour.com/event/schedule",
-   "source_name": "WPT の日程表と報道（日付が食い違う）",
-   "memo": "報道では 1/12〜2/2 とするものもある"
-  },
-  {
    "name": "WPT Seminole Hard Rock Poker Showdown",
    "country": "US",
    "city": "フロリダ州ハリウッド",
@@ -156,9 +155,10 @@
    "start": "2027-01-22",
    "end": "2027-01-27",
    "main_buyin": "USD 3,500",
-   "status": "third_party",
+   "status": "conflict",
    "source": "https://www.worldpokertour.com/event/schedule",
-   "source_name": "WPT の日程表（更新が古い可能性）"
+   "source_name": "大会一覧サイト（公式の発表は未確認）",
+   "memo": "1 月開催は大会一覧サイトのみの情報。例年は 4 月開催で、公式の発表は未確認"
   },
   {
    "name": "EPT Paris 2027",
@@ -192,9 +192,10 @@
    "start": "2027-02-26",
    "end": "2027-03-03",
    "main_buyin": "USD 10,000",
-   "status": "third_party",
+   "status": "official",
    "source": "https://www.worldpokertour.com/event/schedule",
-   "source_name": "WPT の日程表（更新が古い可能性）"
+   "source_name": "主催者（WPT）と会場の発表（報道で確認）",
+   "memo": "シリーズ全体は 1/15〜3/7"
   },
   {
    "name": "MPT Macau Poker Open 2027",
@@ -255,7 +256,7 @@
    "main_buyin": "USD 10,000（例年）",
    "status": "expected",
    "source": "https://www.wsop.com/schedule/",
-   "memo": "2026 年は 5/26〜7/13。2026 年の日程は 2 月中旬に発表された",
+   "memo": "2026 年の WSOP は、開催期間を前年 12 月に、全日程を 2 月中旬に発表した。2026 年は 5/26〜7/13",
    "source_name": "主催者（WSOP）の発表"
   },
   {
