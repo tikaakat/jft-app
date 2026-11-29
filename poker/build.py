@@ -286,9 +286,11 @@ def affiliate_block(placement, title="遠征の手配"):
         return ""
     if not items:
         return ""
-    lis = "".join(f'<li><a href="{html.escape(x["url"])}" rel="sponsored noopener" target="_blank">{html.escape(x["label"])}</a>'
-                  f'{"<span class=\"muted small\">（" + html.escape(x["note"]) + "）</span>" if x.get("note") else ""}'
-                  f'{"<img src=\"" + html.escape(x["pixel"]) + "\" width=\"1\" height=\"1\" alt=\"\" loading=\"lazy\" class=\"px\">" if x.get("pixel") else ""}</li>' for x in items)
+    def li(x):
+        note = '<span class="muted small">（' + html.escape(x["note"]) + "）</span>" if x.get("note") else ""
+        px = '<img src="' + html.escape(x["pixel"]) + '" width="1" height="1" alt="" loading="lazy" class="px">' if x.get("pixel") else ""
+        return f'<li><a href="{html.escape(x["url"])}" rel="sponsored noopener" target="_blank">{html.escape(x["label"])}</a>{note}{px}</li>'
+    lis = "".join(li(x) for x in items)
     return (f'<aside class="aff" aria-label="紹介リンク"><p class="aff-h"><span class="pr">PR</span>{title}</p><ul>{lis}</ul>'
             '<p class="muted small">紹介料が発生するリンクです。紹介料の有無で、掲載の内容や順番は変えていません。</p></aside>')
 
