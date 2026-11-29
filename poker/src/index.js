@@ -69,6 +69,11 @@ async function handleContact(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // http と www を https://pokertabi.com に統一する（検索で同じページが重複して数えられないように）
+    if (url.protocol === "http:" || url.hostname === "www.pokertabi.com") {
+      url.protocol = "https:"; url.hostname = "pokertabi.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
       return handleContact(request, env);

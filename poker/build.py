@@ -81,6 +81,7 @@ h2{font-size:1.25rem;margin-top:2em;padding-bottom:6px;border-bottom:2px solid v
 .dest{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--fg)}
 .dest:hover{border-color:var(--accent)}.dest b{display:block;font-family:var(--display);font-size:1.05rem}.dest span{font-size:12.5px;color:var(--muted)}
 .areachips{display:flex;flex-wrap:wrap;gap:6px}.areachip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}.areachip:hover{border-color:var(--accent)}.areachip .cnt{margin-left:6px;font-size:11px;opacity:.7}
+.callout{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px 14px}.callout a{text-decoration:none;color:var(--fg)}
 .evsum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}.evsum dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:0 0 10px}.evsum dt{color:var(--muted);font-size:14px}.evsum dd{margin:0;font-weight:600}
 .evlink{color:var(--fg);text-decoration:none}.evlink:hover{color:var(--accent)}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px;align-items:stretch}.trust div{border-left:3px solid var(--gold);padding:4px 0 4px 12px}
@@ -570,7 +571,8 @@ def event_pages(paths, evs, checked):
 <h1>{html.escape(e["name"])}</h1>
 <div class="evsum"><dl>{dl}</dl><p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
 <h2>この大会に行く前に</h2>{brief_html}
-<p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。</p>
+{'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
+<p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
 <p class="muted small">このサイトは、オンラインでの予選や、オンラインカジノ・オンラインポーカーを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>
 {f"<h2>同じ地域のほかの大会</h2><ul>{same_html}</ul>" if same_html else ""}"""
         desc = f'{e["name"]}（{fmt_date(e)}、{cname}{"・" + e["city"] if e.get("city") else ""}）の日程、会場、参加費と、日本から参加する前に確認すること。'
