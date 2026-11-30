@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-11-26",
+ "checked_on": "2026-12-01",
  "note": "status: store_listing = 店がホットペッパーに載せた情報で、住所と営業時間を確認 / lead = 手がかりのみ（未確認） / press = 報道や紹介記事、他サイトの掲載情報で確認（公式で要確認） / google = Google マップで営業中を確認（住所などは店の公式情報で確認中）",
  "venues": [
   {
@@ -157,26 +157,6 @@
    "source": "https://www.google.com/maps/place/?q=place_id:ChIJCWp0ZtGJGGARcM1vw4QjYco",
    "features": [],
    "features_checked_on": "2026-11-26"
-  },
-  {
-   "name": "POKER FACE TOKYO TRADITION",
-   "kind": "ポーカー専門",
-   "ward": "中央区",
-   "in_23wards": true,
-   "google_place_id": "ChIJ92c8x1WJGGARmGNLBPjpY5Y",
-   "google_status": "OPERATIONAL",
-   "google_checked_on": "2026-11-26",
-   "official": "https://www.pokerface-web.com/shop_list/pokerfacetokyotradition/",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJ92c8x1WJGGARmGNLBPjpY5Y",
-   "address": "東京都中央区日本橋室町1-5-5",
-   "address_source": "official",
-   "features": [],
-   "features_checked_on": "2026-11-26",
-   "lat": 35.68613,
-   "lng": 139.77418,
-   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "PokerPark 銀座東店",
@@ -1436,6 +1416,31 @@
    "features": []
   },
   {
+   "name": "POKER BAR HUCK",
+   "kind": "ポーカー専門",
+   "ward": "新宿区",
+   "in_23wards": true,
+   "google_place_id": "ChIJI0NSZZONGGARElt91JEKOJc",
+   "google_status": "OPERATIONAL",
+   "google_checked_on": "2026-12-01",
+   "official": "https://kabuki-poker.com/index.php",
+   "status": "google",
+   "checked_on": "2026-12-01",
+   "source": "https://www.google.com/maps/place/?q=place_id:ChIJI0NSZZONGGARElt91JEKOJc",
+   "features": [
+    "drink_free",
+    "lesson",
+    "rental",
+    "tournament"
+   ],
+   "address": "東京都新宿区歌舞伎町1-17-20",
+   "address_source": "official",
+   "features_checked_on": "2026-12-01",
+   "lng": 139.70136,
+   "lat": 35.69404,
+   "geo_source": "国土地理院 住所検索"
+  },
+  {
    "name": "POKER JUNKIE SHINJUKU",
    "kind": "ポーカー専門",
    "ward": "新宿区",
@@ -1754,6 +1759,20 @@
    "lat": 35.68625,
    "lng": 139.72774,
    "geo_source": "国土地理院 住所検索"
+  },
+  {
+   "name": "新宿ポーカーシーシャFull House歌舞伎町",
+   "kind": "ポーカーも遊べるバー",
+   "ward": "新宿区",
+   "in_23wards": true,
+   "google_place_id": "ChIJ8RoL_kqNGGARj4Jp1NiCboM",
+   "google_status": "OPERATIONAL",
+   "google_checked_on": "2026-12-01",
+   "official": "https://x.com/poker_fhouse",
+   "status": "google",
+   "checked_on": "2026-12-01",
+   "source": "https://www.google.com/maps/place/?q=place_id:ChIJ8RoL_kqNGGARj4Jp1NiCboM",
+   "features": []
   },
   {
    "name": "新宿三丁目 Poker-LINE-",
@@ -3539,6 +3558,20 @@
    "geo_source": "国土地理院 住所検索"
   },
   {
+   "name": "Nuts Poker",
+   "kind": "ポーカー専門",
+   "ward": "豊島区",
+   "in_23wards": true,
+   "google_place_id": "ChIJ18KkywiNGGARmn_AR4DITlk",
+   "google_status": "OPERATIONAL",
+   "google_checked_on": "2026-12-01",
+   "official": "",
+   "status": "google",
+   "checked_on": "2026-12-01",
+   "source": "https://www.google.com/maps/place/?q=place_id:ChIJ18KkywiNGGARmn_AR4DITlk",
+   "features": []
+  },
+  {
    "name": "POKER FACE 池袋店",
    "kind": "ポーカー専門",
    "ward": "豊島区",
@@ -3552,6 +3585,20 @@
    "source": "https://www.google.com/maps/place/?q=place_id:ChIJZePlm2eNGGAR7u4hApgSQR0",
    "features": [],
    "features_checked_on": "2026-11-26"
+  },
+  {
+   "name": "Pokerbar Ras",
+   "kind": "ポーカー専門",
+   "ward": "豊島区",
+   "in_23wards": true,
+   "google_place_id": "ChIJQT_wlF6NGGARwwORzYA5zuY",
+   "google_status": "OPERATIONAL",
+   "google_checked_on": "2026-12-01",
+   "official": "https://www.pokerbar-ras.com/",
+   "status": "google",
+   "checked_on": "2026-12-01",
+   "source": "https://www.google.com/maps/place/?q=place_id:ChIJQT_wlF6NGGARwwORzYA5zuY",
+   "features": []
   },
   {
    "name": "RERAISE",
