@@ -18,7 +18,7 @@ REGIONS = {
 }
 COUNTRY = {"KR": ("韓国", "KR"), "TW": ("台湾", "TW"), "PH": ("フィリピン", "PH"), "MO": ("マカオ", "MO"), "US": ("アメリカ", "US"),
            "FR": ("フランス", "EU"), "MC": ("モナコ", "EU"), "ES": ("スペイン", "EU"), "MT": ("マルタ", "EU"), "CZ": ("チェコ", "EU"),
-           "KH": ("カンボジア", None), "BS": ("バハマ", None)}
+           "KH": ("カンボジア", None), "BS": ("バハマ", None), "AU": ("オーストラリア", None), "DO": ("ドミニカ共和国", None)}
 
 
 def region_of(e): return COUNTRY[e["country"]][1]
@@ -29,6 +29,9 @@ def event_slug(e):
     return b if re.search(r"20\d\d", b) else f'{b}-{e["start"][:4]}'
 
 
+COUNTRY_BRIEF = {
+    "AU": ["日本国籍の観光は、電子渡航許可（ETA）の取得が必要（オーストラリア政府の ETA アプリで申請）", "カジノの入場は 18 歳以上。パスポートなど身分証が必要", "通貨はオーストラリア・ドル（AUD）"],
+}
 REGION_BRIEF = {
     "KR": ["日本国籍の短期滞在はビザ不要。電子渡航認証（K-ETA）は 2027 年末まで免除と報じられているが、その場合は電子入国申告書（e-Arrival Card）が必要", "会場の多くは外国人専用カジノ。入場はパスポートが必要で、19 歳以上", "通貨は韓国ウォン（KRW）"],
     "TW": ["日本国籍の短期滞在はビザ不要。オンライン入国カード（TWAC）の登録が必須（無料）", "大会はポーカーの専用会場で開かれることが多い。入場条件は会場の案内で確認", "通貨は新台湾ドル（TWD）"],
@@ -582,7 +585,7 @@ def event_pages(paths, evs, checked):
                 ("メインの参加費", e.get("main_buyin") or "未発表または未確認")]
         dl = "".join(f"<dt>{k}</dt><dd>{html.escape(v)}</dd>" for k, v in rows)
         memo = f'<p class="muted small">{html.escape(e["memo"])}</p>' if e.get("memo") else ""
-        brief = REGION_BRIEF.get(reg)
+        brief = REGION_BRIEF.get(reg) or COUNTRY_BRIEF.get(e["country"])
         brief_html = ("<ul>" + "".join(f"<li>{html.escape(b)}</li>" for b in brief) + "</ul>") if brief else "<p>入国の条件は、外務省の海外安全ホームページと渡航先の政府の案内で確認してください。</p>"
         guide = f'<a href="{guide_href(e)}">{REGIONS[reg][0] if reg else "共通"}のガイド</a>'
         same = [x for x in evs if region_of(x) == reg and x is not e and reg] if reg else []

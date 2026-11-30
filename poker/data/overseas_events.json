@@ -112,6 +112,19 @@
    "source_name": "主催者（WPT）の発表"
   },
   {
+   "name": "KPC Poker Jeju 2027",
+   "country": "KR",
+   "city": "済州",
+   "venue": null,
+   "start": "2027-01-02",
+   "end": "2027-01-13",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://www.pokernews.com/news/2026/11/kpc-poker-jeju-january-2027-schedule-52895.htm",
+   "source_name": "主催者（KPC）の発表（報道で確認）",
+   "memo": "保証額の合計は 36 億ウォン"
+  },
+  {
    "name": "WPT Cambodia 2027",
    "country": "KH",
    "city": "プノンペン",
@@ -159,6 +172,18 @@
    "source": "https://www.worldpokertour.com/event/schedule",
    "source_name": "大会一覧サイト（公式の発表は未確認）",
    "memo": "1 月開催は大会一覧サイトのみの情報。例年は 4 月開催で、公式の発表は未確認"
+  },
+  {
+   "name": "WSOP Super Circuit LATAM 2027",
+   "country": "DO",
+   "city": "プンタカナ",
+   "venue": "Hard Rock Hotel & Casino Punta Cana",
+   "start": "2027-01-24",
+   "end": "2027-02-02",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://hotel.hardrock.com/punta-cana/world-series-of-poker-latam-2027.aspx",
+   "source_name": "主催者（WSOP）と会場の発表"
   },
   {
    "name": "EPT Paris 2027",
@@ -209,6 +234,45 @@
    "source": "https://www.globalpokerindex.com/tournaments/2026/macau/mpt-macau-poker-open-2026-80486/",
    "memo": "2026 年は 3/20〜29、メイン HKD 12,000",
    "source_name": "Global Poker Index（大会のデータベース）"
+  },
+  {
+   "name": "Triton Poker Series 2027（済州）",
+   "country": "KR",
+   "city": "済州",
+   "venue": null,
+   "start": "2027-03",
+   "end": null,
+   "main_buyin": null,
+   "status": "expected",
+   "source": "https://www.pokernews.com/news/2025/12/triton-poker-2026-schedule-10th-anniversary-50208.htm",
+   "source_name": "2026 年の実績からの見込み",
+   "memo": "2026 年は 3/5〜4/1 に済州で開催。2026 年の日程は前年 12 月に発表された。参加費が非常に高いハイローラー向けの大会"
+  },
+  {
+   "name": "WSOP Europe 2027",
+   "country": "CZ",
+   "city": "プラハ",
+   "venue": null,
+   "start": "2027-04",
+   "end": null,
+   "main_buyin": null,
+   "status": "expected",
+   "source": "https://www.pokernews.com/news/2025/12/2026-wsop-europe-schedule-released-new-home-new-dates-50239.htm",
+   "source_name": "2026 年の実績からの見込み",
+   "memo": "2026 年は 3/31〜4/12 にプラハ（Hilton Prague）で開催。2027 年の日程と会場は未発表"
+  },
+  {
+   "name": "Aussie Millions 2027",
+   "country": "AU",
+   "city": "メルボルン",
+   "venue": "Crown Melbourne",
+   "start": "2027-04-08",
+   "end": "2027-04-24",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://asgam.com/2026/08/24/crown-melbourne-announces-april-dates-for-2027-aussie-millions/",
+   "source_name": "会場（Crown Melbourne）の発表（報道で確認）",
+   "memo": "イベントの一覧と参加費は未発表"
   },
   {
    "name": "APT Taipei 2027",
