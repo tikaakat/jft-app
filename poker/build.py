@@ -24,6 +24,16 @@ COUNTRY = {"KR": ("韓国", "KR"), "TW": ("台湾", "TW"), "PH": ("フィリピ�
 def region_of(e): return COUNTRY[e["country"]][1]
 
 
+CITY_ALIAS = {"済州": "済州・チェジュ", "仁川": "仁川・インチョン", "台北": "台北", "マニラ": "マニラ", "マカオ": "マカオ", "ラスベガス": "ラスベガス",
+              "プラハ": "プラハ", "パリ": "パリ", "モナコ": "モナコ", "バルセロナ": "バルセロナ", "マルタ": "マルタ", "プノンペン": "プノンペン", "メルボルン": "メルボルン"}
+TOKYO_WARD_HINT = {"新宿区": "歌舞伎町・高田馬場", "渋谷区": "渋谷・恵比寿", "港区": "六本木・新橋・赤坂", "豊島区": "池袋・大塚", "千代田区": "秋葉原・神田",
+                   "中央区": "銀座・日本橋", "台東区": "上野・浅草", "品川区": "五反田・大井町", "大田区": "蒲田", "江東区": "亀戸", "墨田区": "錦糸町",
+                   "中野区": "中野", "杉並区": "高円寺・荻窪", "北区": "赤羽・十条", "足立区": "北千住・竹ノ塚", "葛飾区": "新小岩・金町", "江戸川区": "葛西・小岩",
+                   "世田谷区": "下北沢・三軒茶屋", "目黒区": "中目黒・目黒", "文京区": "湯島・水道橋", "板橋区": "大山・板橋", "練馬区": "練馬・桜台", "荒川区": "日暮里"}
+OSAKA_WARD_HINT = {"北区": "梅田・北新地・天満", "中央区": "心斎橋・難波・日本橋", "浪速区": "なんば", "淀川区": "十三・西中島", "西区": "堀江・本町",
+                   "天王寺区": "天王寺", "阿倍野区": "阿倍野・天王寺", "都島区": "京橋", "福島区": "福島", "城東区": "京橋・蒲生"}
+
+
 def event_slug(e):
     b = re.sub(r"[^a-z0-9]+", "-", e["name"].lower()).strip("-")
     return b if re.search(r"20\d\d", b) else f'{b}-{e["start"][:4]}'
@@ -574,7 +584,8 @@ def tokyo_pages(paths):
         b = f"""<p class="crumb"><a href="/tokyo/">東京のポーカー店ガイド</a> › {w}</p><h1>{w}のポーカー店</h1>
 <p class="lead">{len(by[w])} 店。特徴で絞り込めます。</p>
 {filter_ui(show_area=False, counts={k: sum(1 for v in by[w] if k in v.get("features", [])) for k, _, _ in FEATS})}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in by[w])}</div></section>"""
-        paths.append(page(f"/tokyo/{WARDS[w]}/", f"{w}のポーカー店（{len(by[w])}店）", f"{w}のアミューズメントポーカーの店 {len(by[w])} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(by[w])))
+        hint = TOKYO_WARD_HINT.get(w)
+        paths.append(page(f"/tokyo/{WARDS[w]}/", f"{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(by[w])}店）", f"{w}のアミューズメントポーカーの店 {len(by[w])} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(by[w])))
 
 
 def event_pages(paths, evs, checked):
@@ -602,7 +613,9 @@ def event_pages(paths, evs, checked):
 {affiliate_block(f"region:{reg}") if reg else ""}
 {f"<h2>同じ地域のほかの大会</h2><ul>{same_html}</ul>" if same_html else ""}"""
         desc = f'{e["name"]}（{fmt_date(e)}、{cname}{"・" + e["city"] if e.get("city") else ""}）の日程、会場、参加費と、日本から参加する前に確認すること。'
-        paths.append(page(f"/events/{event_slug(e)}/", f'{e["name"]}の日程・参加費・行く前の準備', desc, body, jsonld([e])))
+        place = CITY_ALIAS.get(e.get("city") or "", e.get("city") or "")
+        ttl = f'{e["name"]}（{cname}{"・" + place if place and place != cname else ""}）の日程・参加費・行く前の準備'
+        paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e])))
 
 
 OSAKA_WARDS = {"北区": "kita", "都島区": "miyakojima", "福島区": "fukushima", "此花区": "konohana", "中央区": "chuo", "西区": "nishi", "港区": "minato",
@@ -650,7 +663,8 @@ def osaka_pages(paths):
         fi = {k: sum(1 for v in lst if k in v.get("features", [])) for k, _, _ in FEATS}
         b = f"""<p class="crumb"><a href="/osaka/">大阪のポーカー店ガイド</a> › {w}</p><h1>大阪市{w}のポーカー店</h1><p class="lead">{len(lst)} 店。特徴で絞り込めます。</p>
 {filter_ui(show_area=False, counts=fi)}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in lst)}</div></section>"""
-        paths.append(page(f"/osaka/{OSAKA_WARDS[w]}/", f"大阪市{w}のポーカー店（{len(lst)}店）", f"大阪市{w}のアミューズメントポーカーの店 {len(lst)} 店。特徴と場所。", b, venue_jsonld(lst)))
+        hint = OSAKA_WARD_HINT.get(w)
+        paths.append(page(f"/osaka/{OSAKA_WARDS[w]}/", f"大阪市{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(lst)}店）", f"大阪市{w}のアミューズメントポーカーの店 {len(lst)} 店。特徴と場所。", b, venue_jsonld(lst)))
     fc = {k: sum(1 for v in vs if k in v.get("features", [])) for k, _, _ in FEATS}
     groups = "".join(f'<section class="group"><h2><a href="/osaka/{OSAKA_WARDS[w]}/">{w}</a><span class="muted">（{len(byw[w])} 店）</span></h2><div class="vgrid">{"".join(venue_card(v) for v in byw[w])}</div></section>'
                      for w in sorted(byw, key=lambda w: -len(byw[w])) if w in OSAKA_WARDS)
