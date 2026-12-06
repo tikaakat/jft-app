@@ -12,10 +12,24 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://www.instagram.com/amusement_casino_pocket",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJfxsNe5znAGARKOBKatUa1SQ",
-   "features": []
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ004445477/",
+   "features": [
+    "late_night",
+    "nonsmoking"
+   ],
+   "hours": "月～日、祝日、祝前日: 18:00～翌1:00 （料理L.O. 翌0:00 ドリンクL.O. 翌0:00）",
+   "closed": "なし",
+   "access": "大阪メトロ谷町線中崎町駅３出口より徒歩約5分",
+   "smoking": "全席禁煙",
+   "nonsmoking": true,
+   "late_night": true,
+   "address": "大阪府大阪市北区堂山町10-11 H&Iビル堂山 1F",
+   "address_source": "store_listing",
+   "lng": 135.50439,
+   "lat": 34.70342,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "GoodGame Poker Live 大阪 ポーカー",
@@ -187,14 +201,26 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://minami.backdoor.casino/",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJcxL5ATXnAGARwfx5cIweLsw",
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003958598/",
    "features": [
+    "nonsmoking",
     "satellite",
     "tournament"
    ],
-   "features_checked_on": "2026-11-26"
+   "features_checked_on": "2026-11-26",
+   "hours": "月～日: 17:00～翌0:00 （料理L.O. 23:30 ドリンクL.O. 23:30）",
+   "closed": "なし",
+   "access": "大阪メトロ御堂筋線心斎橋駅４出口より徒歩約5分",
+   "smoking": "全席禁煙",
+   "nonsmoking": true,
+   "late_night": false,
+   "address": "大阪府大阪市中央区東心斎橋１-12-11 ラースティング心斎橋3F",
+   "address_source": "store_listing",
+   "lng": 135.50359,
+   "lat": 34.67436,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "COME ON CASINO 〜 cafe & bar 〜",
@@ -355,10 +381,23 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://x.com/carta_poker",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJc_zJzGrnAGARgxgmR4At9Sc",
-   "features": []
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003451067/",
+   "features": [
+    "nonsmoking"
+   ],
+   "hours": "月～日: 14:00～23:00 （料理L.O. 22:30 ドリンクL.O. 22:30）",
+   "closed": "不定休",
+   "access": "＜大阪メトロ＞心斎橋駅６出口より徒歩約4分/＜大阪メトロ＞長堀橋駅７出口より徒歩約9分",
+   "smoking": "全席禁煙",
+   "nonsmoking": true,
+   "late_night": false,
+   "address": "大阪府大阪市中央区心斎橋筋１丁目５－７ グルメコレクションセーナビル４F",
+   "address_source": "store_listing",
+   "lng": 135.50229,
+   "lat": 34.67211,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "ポーカーらぼBB （難波・心斎橋最寄り駅）",
@@ -369,10 +408,23 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://x.com/LaboPoker",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJZZYI0AvnAGARWIVuHAtOWMA",
-   "features": []
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003736726/",
+   "features": [
+    "late_night"
+   ],
+   "hours": "火～日、祝日、祝前日: 13:00～翌5:30",
+   "closed": "月",
+   "access": "なんば(大阪メトロ)駅２５出口より徒歩約4分/難波駅東出口より徒歩約6分/心斎橋駅エレベーター出口より徒歩約10分",
+   "smoking": "分煙（仕切りあり）",
+   "nonsmoking": false,
+   "late_night": true,
+   "address": "大阪府大阪市中央区西心斎橋２丁目４番１７号花月久左衛門町ビル２号 ３Ｆ",
+   "address_source": "store_listing",
+   "lng": 135.4997,
+   "lat": 34.66978,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "アルパカジノ",
@@ -509,14 +561,25 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://familypot.jp/locations/osaka",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJhTrJ_lznAGARIJhiUnugVzY",
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ004576829/",
    "features": [
     "rental",
     "tournament"
    ],
-   "features_checked_on": "2026-11-26"
+   "features_checked_on": "2026-11-26",
+   "hours": "月～日、祝日、祝前日: 00:00～翌0:00",
+   "closed": "なし",
+   "access": "大阪メトロ四つ橋線肥後橋駅７出口より徒歩約5分",
+   "smoking": "全席喫煙可 ※喫煙の場合、加熱式たばこ限定です。 ※店内での紙タバコは臭いの原因/火事のもととなりますのでご遠慮ください",
+   "nonsmoking": false,
+   "late_night": false,
+   "address": "大阪府大阪市西区京町堀１丁目７－１９ 富山ビル３０２",
+   "address_source": "store_listing",
+   "lng": 135.49585,
+   "lat": 34.68785,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "カジノカフェなんばマルイ",
@@ -587,10 +650,23 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJYSV1p3fnAGARUhkybpLRojE",
-   "features": []
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003715904/",
+   "features": [
+    "late_night"
+   ],
+   "hours": "月～日、祝日、祝前日: 13:00～翌1:00",
+   "closed": "不定休日あり",
+   "access": "大阪メトロ御堂筋線心斎橋駅６出口より徒歩約3分/大阪メトロ長堀鶴見緑地線心斎橋駅２出口より徒歩約7分",
+   "smoking": "全席喫煙可 ※喫煙の場合、加熱式たばこ限定です。",
+   "nonsmoking": false,
+   "late_night": true,
+   "address": "大阪府大阪市中央区心斎橋筋１丁目４－１２ 心斎橋日光ビル１F",
+   "address_source": "store_listing",
+   "lng": 135.50189,
+   "lat": 34.67278,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "G.C心斎橋店/ポーカーレンタルスペース",
@@ -644,17 +720,25 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://blow-casino.com/shop/detail.html?id=204",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJ37y_7hHnAGARuABXNpBGkWw",
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003340653/",
    "features": [
     "drink_free",
+    "late_night",
+    "nonsmoking",
     "rental",
     "tournament"
    ],
    "address": "大阪府大阪市中央区西心斎橋",
    "address_source": "official",
-   "features_checked_on": "2026-11-26"
+   "features_checked_on": "2026-11-26",
+   "hours": "月～日、祝日、祝前日: 18:00～翌1:00 （料理L.O. 翌0:30 ドリンクL.O. 翌0:30）",
+   "closed": "年末年始などはお休みをいただきます。",
+   "access": "大阪メトロ御堂筋線，大阪メトロ長堀鶴見緑地線心斎橋駅エレベーター出口より徒歩約4分",
+   "smoking": "全席禁煙",
+   "nonsmoking": true,
+   "late_night": true
   },
   {
    "name": "CozyHanare-離- アミューズメントカジノスタジアム",
@@ -693,10 +777,21 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://x.com/sevendeuceaakk?s=11",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJxw10TwDhAGARipmNumMsYrU",
-   "features": []
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ004633281/",
+   "features": [],
+   "hours": "月～日、祝日、祝前日: 17:00～翌0:00",
+   "closed": "なし",
+   "access": "JR京橋駅北口2番出口・京阪本線中央口より徒歩約3分/大阪メトロ長堀鶴見緑地線京橋(大阪)駅3出口より徒歩約6分",
+   "smoking": "全席喫煙可 ※喫煙の場合、加熱式たばこ限定です。",
+   "nonsmoking": false,
+   "late_night": false,
+   "address": "大阪府大阪市都島区東野田町４丁目9-3 JB1番館1F",
+   "address_source": "store_listing",
+   "lng": 135.53198,
+   "lat": 34.69875,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "Amusement Poker F.Reddie",
@@ -912,16 +1007,25 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://blowsonezaki.com/",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJZ28YaQDnAGARXaI7H83ga_M",
-   "features": [],
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ001208108/",
+   "features": [
+    "late_night",
+    "nonsmoking"
+   ],
    "address": "大阪府大阪市北区曽根崎新地1丁目3-23",
    "address_source": "official",
    "features_checked_on": "2026-11-26",
    "lat": 34.69782,
    "lng": 135.49615,
-   "geo_source": "国土地理院 住所検索"
+   "geo_source": "国土地理院 住所検索",
+   "hours": "月～土、祝前日: 18:00～翌1:00 （料理L.O. 翌1:00 ドリンクL.O. 翌1:00） 【ネット予約が便利です】",
+   "closed": "日、祝日 【ネット予約が便利です】",
+   "access": "北新地駅 徒歩2分/西梅田駅 徒歩3分/大阪駅徒歩7分 【梅田 北新地 カクテル バー 女子会 誕生日 貸切 個室】",
+   "smoking": "全席禁煙",
+   "nonsmoking": true,
+   "late_night": true
   },
   {
    "name": "BLOW 北新地",
@@ -947,14 +1051,25 @@
    "google_status": "OPERATIONAL",
    "google_checked_on": "2026-11-26",
    "official": "https://juso.backdoor.casino/",
-   "status": "google",
-   "checked_on": "2026-11-26",
-   "source": "https://www.google.com/maps/place/?q=place_id:ChIJ7ZIWkMPlAGARpBgTJcZm6Nk",
+   "status": "store_listing",
+   "checked_on": "2026-12-06",
+   "source": "https://www.hotpepper.jp/strJ003828247/",
    "features": [
     "rental",
     "tournament"
    ],
-   "features_checked_on": "2026-11-26"
+   "features_checked_on": "2026-11-26",
+   "hours": "月、水～金、祝前日: 17:00～23:30 （料理L.O. 23:00 ドリンクL.O. 23:00） 土、日、祝日: 15:00～23:30 （料理L.O. 23:00 ドリンクL.O. 23:00）",
+   "closed": "火",
+   "access": "阪急十三駅西口徒歩3分",
+   "smoking": "分煙（仕切りあり） 電子タバコはお席で、紙たばこ葉巻は店内の喫煙ルームで喫煙が可能です。",
+   "nonsmoking": false,
+   "late_night": false,
+   "address": "大阪府大阪市淀川区十三本町１－９－４ ２F",
+   "address_source": "store_listing",
+   "lng": 135.48053,
+   "lat": 34.71916,
+   "geo_source": "国土地理院 住所検索"
   },
   {
    "name": "TRUMP",

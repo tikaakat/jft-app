@@ -129,6 +129,7 @@ h2{font-size:1.25rem;margin-top:2em;padding-bottom:6px;border-bottom:2px solid v
 .dests{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:12px}
 .dest{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--fg)}
 .dest:hover{border-color:var(--accent)}.dest b{display:block;font-family:var(--display);font-size:1.05rem}.dest span{font-size:12.5px;color:var(--muted)}
+.vlink{color:var(--fg);text-decoration:none}.vlink:hover{color:var(--accent);text-decoration:underline}
 .areachips{display:flex;flex-wrap:wrap;gap:6px}.areachip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}.areachip:hover{border-color:var(--accent)}.areachip .cnt{margin-left:6px;font-size:11px;opacity:.7}
 .aff{margin:24px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}.aff ul{margin:6px 0;padding-left:1.2em}.aff-h{margin:0;font-weight:700;font-size:14px}
 .px{position:absolute;width:1px;height:1px;opacity:0}
@@ -269,14 +270,32 @@ def jsonld(evs):
     return '<script type="application/ld+json">' + json.dumps(items, ensure_ascii=False) + "</script>"
 
 
+SECTIONS = {"events": ("世界の大会", "/"), "tours": ("ツアー", "/"), "guide": ("遠征ガイド", "/guide/"), "tokyo": ("東京のポーカー店", "/tokyo/"),
+            "osaka": ("大阪のポーカー店", "/osaka/"), "venues": ("日本の店", "/japan/")}
+
+
+def breadcrumb_ld(path, title):
+    items = [("ポーカー旅", "/")]
+    seg = path.strip("/").split("/")[0] if path != "/" else ""
+    if seg in SECTIONS and SECTIONS[seg][1] != path and SECTIONS[seg][1] != "/":
+        items.append(SECTIONS[seg])
+    if path != "/":
+        items.append((title, path))
+    lst = [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE_URL + u} for i, (n, u) in enumerate(items)]
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": lst}, ensure_ascii=False) + "</script>"
+
+
 def page(path, title, desc, body, extra_head="", hero=""):
     full = f"{title} | {SITE_NAME}" if title != SITE_NAME else title
+    extra_head = breadcrumb_ld(path, title) + extra_head
+    if path == "/":
+        extra_head += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/", "inLanguage": "ja"}, ensure_ascii=False) + "</script>"
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(full)}</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE_URL}{path}">
 <meta property="og:title" content="{html.escape(full)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%99%A0%3C/text%3E%3C/svg%3E"><style>{CSS}</style>{extra_head}</head><body>
+<meta property="og:type" content="website"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:image" content="{BASE_URL}/og.png"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%99%A0%3C/text%3E%3C/svg%3E"><style>{CSS}</style>{extra_head}</head><body>
 <div class="topbar"><header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--felt)"/><circle cx="16" cy="16" r="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2.2"/><path d="M16 8c-3 3.6-6 5.6-6 8.4a3.2 3.2 0 0 0 5.2 2.5L14.4 23h3.2l-.8-4.1a3.2 3.2 0 0 0 5.2-2.5C22 13.6 19 11.6 16 8z" fill="var(--onfelt)"/></svg>{SITE_NAME}</a><nav><a href="/">世界の大会</a><a href="/guide/">遠征ガイド</a><a href="/japan/">日本の店</a><a href="/legal/">法律と掲載ルール</a></nav></header></div>{hero}
 <main>{body}</main>
 <footer>掲載内容は確認日時点のものです。参加や支払いの前に、必ず主催者と政府の公式情報を確認してください。
@@ -411,6 +430,14 @@ def main():
 
     event_pages(paths, evs, checked)
     tour_pages(paths, evs, checked)
+    tv = json.loads((ROOT / "data/tokyo_venues.json").read_text())["venues"]
+    ov = json.loads((ROOT / "data/osaka_venues.json").read_text())["venues"]
+    tv23 = [v for v in tv if v["in_23wards"]]
+    for v in tv23 + ov:
+        if venue_qualifies(v): VENUE_SLUGS[(v["name"], v["ward"])] = venue_slug(v)
+    global TOKYO_VENUES, OSAKA_VENUES
+    TOKYO_VENUES, OSAKA_VENUES = tv, ov
+    venue_pages(paths, [("東京", "/tokyo/", tv23, TOKYO_WARD_HINT), ("大阪", "/osaka/", ov, OSAKA_WARD_HINT)])
     tokyo_pages(paths)
     osaka_n = osaka_pages(paths)
     japan_page(paths, tokyo_n, osaka_n)
@@ -427,6 +454,8 @@ def main():
 
     page("/404/", "ページが見つかりません", "ページが見つかりません。", '<h1>ページが見つかりません</h1><p><a href="/">トップへ戻る</a></p>')
     (OUT / "404.html").write_text((OUT / "404/index.html").read_text())
+    for f in (ROOT / "static").glob("*"):
+        shutil.copy(f, OUT / f.name)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{checked}</lastmod></url>" for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -463,6 +492,25 @@ FEAT_LABEL = {k: l for k, l, _ in FEATS}
 KIND_SHORT = {"ポーカー専門": "ポーカー専門店", "カジノバー（ポーカーを含む）": "カジノバー", "ポーカーも遊べるバー": "ポーカーも遊べるバー", "レンタルスペース": "レンタルスペース", "要確認": "ポーカーの有無を確認中"}
 
 
+VENUE_SLUGS = {}
+
+
+def venue_slug(v):
+    import unicodedata
+    base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKC", v["name"]).lower()).strip("-")
+    h = hashlib.sha1((v["name"] + v.get("ward", "")).encode()).hexdigest()[:6]
+    return (base[:40].strip("-") + "-" if len(base) >= 4 else "") + h
+
+
+def venue_qualifies(v):
+    return bool(v.get("address")) and (len(v.get("features", [])) >= 2 or bool(v.get("hours")))
+
+
+def venue_title_html(v):
+    sl = VENUE_SLUGS.get((v["name"], v["ward"]))
+    return f'<a class="vlink" href="/venues/{sl}/">{html.escape(v["name"])}</a>' if sl else html.escape(v["name"])
+
+
 def venue_card(v):
     kind = KIND_SHORT.get(v["kind"], v["kind"])
     area = WARD_AREA.get(v["ward"], ("", v["ward"]))
@@ -486,7 +534,7 @@ def venue_card(v):
     details = f'<details><summary>詳しい情報と出典</summary>{"<dl>" + dl + "</dl>" if dl else ""}<p class="muted small">{"<br>".join(srcs)}</p></details>'
     vid = "v-" + (v.get("google_place_id") or re.sub(r"\W", "", v["name"]))[-16:]
     return (f'<article class="v" id="{vid}" data-kind="{html.escape(v["kind"])}" data-area="{area[0]}" data-f="{" ".join(v.get("features", []))}">'
-            f'<div class="v-head"><h3>{html.escape(v["name"])}</h3><span class="kind k-{"chk" if v["kind"] == "要確認" else "ok"}">{kind}</span></div>'
+            f'<div class="v-head"><h3>{venue_title_html(v)}</h3><span class="kind k-{"chk" if v["kind"] == "要確認" else "ok"}">{kind}</span></div>'
             f'<p class="v-loc">{html.escape(loc)}</p>{chips}'
             f'<div class="v-actions">{"".join(btns)}</div>{details}</article>')
 
@@ -753,6 +801,33 @@ def tour_pages(paths, evs, checked):
 <p class="muted small">このサイトは、オンラインでの予選や、オンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>"""
         desc = f"{label}の今後の大会 {len(up)} 件の日程・場所・参加費の一覧。日本から参加する前の準備（入国、お金、税金）へのリンク付き。"
         paths.append(page(f"/tours/{slug}/", ttl, desc, body, jsonld(up)))
+
+
+def venue_pages(paths, cities):
+    for city, prefix, vs, hint in cities:
+        for v in vs:
+            sl = VENUE_SLUGS.get((v["name"], v["ward"]))
+            if not sl: continue
+            kind = KIND_SHORT.get(v["kind"], v["kind"])
+            area = (hint or {}).get(v["ward"], "")
+            feats = [FEAT_LABEL[f] for f, _, _ in FEATS if f in v.get("features", [])]
+            near = sorted([x for x in vs if x is not v and x["ward"] == v["ward"] and x["kind"] != "要確認"],
+                          key=lambda x: (VENUE_SLUGS.get((x["name"], x["ward"])) is None, x["name"]))[:6]
+            rows = [("種類", kind), ("場所", v.get("address", "")), ("行き方", v.get("access", "")), ("営業時間", v.get("hours", "")),
+                    ("定休日", v.get("closed", "")), ("たばこ", v.get("smoking", "")), ("卓の数", f'{v["tables"]} 卓（公式サイトの記載）' if v.get("tables") else "")]
+            dl = "".join(f"<dt>{k}</dt><dd>{html.escape(x)}</dd>" for k, x in rows if x)
+            ward_url = f'{prefix}{(WARDS if prefix == "/tokyo/" else OSAKA_WARDS)[v["ward"]]}/' if v["ward"] in (WARDS if prefix == "/tokyo/" else OSAKA_WARDS) else prefix
+            card = venue_card(v)
+            body = f"""<p class="crumb"><a href="{prefix}">{city}のポーカー店</a> › <a href="{ward_url}">{v["ward"]}</a></p>
+<h1>{html.escape(v["name"])}</h1><p class="lead">{city}・{v["ward"]}{"（" + area + "）" if area else ""}の{kind}。{"特徴：" + "、".join(feats) + "。" if feats else ""}</p>
+<div class="evsum"><dl>{dl}</dl></div>
+<h2>地図・公式情報・出典</h2>{card}
+<p class="muted small">掲載内容は確認日時点のものです。来店前に、店の公式情報で最新の営業状況を確認してください。店主の方は<a href="/contact/">掲載内容の訂正を無料で受け付けます</a>。</p>
+{"<h2>" + v["ward"] + "のほかの店</h2><ul>" + "".join(f'<li>{venue_title_html(x)}（{KIND_SHORT.get(x["kind"], x["kind"])}）</li>' for x in near) + "</ul>" if near else ""}
+<p><a href="{ward_url}">{v["ward"]}のポーカー店の一覧へ</a></p>"""
+            ttl = f'{v["name"]}｜{v["ward"]}{"（" + area.split("・")[0] + "）" if area else ""}のポーカー店（営業時間・特徴）'
+            desc = f'{city}{v["ward"]}の{kind}「{v["name"]}」の場所、営業時間、{("、".join(feats[:3]) + "などの特徴") if feats else "特徴"}。出典と確認日付き。'
+            paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v])))
 
 
 def guide_cards():
