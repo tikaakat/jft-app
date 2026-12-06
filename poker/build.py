@@ -1,9 +1,10 @@
 """ガイドの Markdown と大会の JSON から、静的なサイトを poker/site/ に生成する。"""
-import hashlib, html, json, re, shutil
+import datetime, hashlib, html, json, re, shutil
 from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).parent
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")  # 日本時間の今日（終わった大会の判定に使う）
 OUT = ROOT / "site"
 SITE_NAME = "ポーカー旅"
 BASE_URL = "https://pokertabi.com"
@@ -52,6 +53,21 @@ def short_date(e):
     out = f"{int(s[:4])}/{int(s[5:7])}/{int(s[8:10])}"
     if t and len(t) == 10: out += f"〜{int(t[5:7])}/{int(t[8:10])}" if t[:4] == s[:4] else f"〜{int(t[:4])}/{int(t[5:7])}/{int(t[8:10])}"
     return out
+
+
+TOURS = [  # (slug, 表示名, 題名, 名前の判定)
+    ("wsop", "WSOP（ワールドシリーズ・オブ・ポーカー）", "WSOP 2027 日程一覧（ラスベガス・パラダイス・ヨーロッパほか）", lambda n: "wsop" in n),
+    ("apt", "APT（アジアン・ポーカー・ツアー）", "APT 2027 日程一覧（済州・台北）｜アジアン・ポーカー・ツアー", lambda n: n.startswith("apt ")),
+    ("ept", "EPT（ヨーロピアン・ポーカー・ツアー）", "EPT 2027 日程一覧（パリ・モンテカルロ・バルセロナ・マルタ・プラハ）", lambda n: n.startswith("ept ")),
+    ("wpt", "WPT（ワールド・ポーカー・ツアー）", "WPT 2027 日程一覧（台湾・カンボジア・ロサンゼルスほか）", lambda n: n.startswith("wpt")),
+    ("manila", "マニラ（PokerStars LIVE Manila）の大会", "マニラのポーカー大会 日程一覧（メガスタック・スーパーシリーズ・ミリオンズ）", lambda n: any(k in n for k in ["manila", "december special"])),
+    ("macau", "マカオ（MGM Cotai）の大会", "マカオのポーカー大会 日程一覧（MPT・MGM）", lambda n: "macau" in n),
+]
+
+
+def tour_of(e):
+    n = e["name"].lower()
+    return next((t for t in TOURS if t[3](n)), None)
 
 
 def event_slug(e):
@@ -342,20 +358,22 @@ def render_md(body, evs):
     return re.sub(r"<p>\{\{events:(\w\w)\}\}</p>", repl, out)
 
 
+def EVCARD(e):
+    st = e["start"].split("-"); md = (f'<b>{int(st[2])}</b><span>{int(st[1])}月</span>' if len(st) == 3 else f'<b>{int(st[1])}月</b><span>ごろ</span>')
+    label, cls = STATUS[e["status"]]
+    endtxt = ("・〜" + str(int(e["end"][5:7])) + "/" + str(int(e["end"][8:10]))) if e.get("end") and len(e["end"]) == 10 else ""
+    return (f'<a class="ev" href="/events/{event_slug(e)}/"><div class="date">{md}</div><div><h3>{html.escape(e["name"])}</h3>'
+            f'<p><span class="ctag">{COUNTRY[e["country"]][0]}</span>{html.escape(e.get("city") or "")}{endtxt}</p><p><span class="badge {cls}">{label}</span></p></div></a>')
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     checked, evs = load_events()
     paths = []
 
-    today = "2026-11-26"
-    upcoming = [e for e in evs if (e.get("end") or e["start"]) >= today[:len(e.get("end") or e["start"])]]
-    CN = {"KR": "韓国", "TW": "台湾", "PH": "フィリピン", "MO": "マカオ", "US": "アメリカ"}
-    def evcard(e):
-        st = e["start"].split("-"); md = (f'<b>{int(st[2])}</b><span>{int(st[1])}月</span>' if len(st) == 3 else f'<b>{int(st[1])}月</b><span>ごろ</span>')
-        label, cls = STATUS[e["status"]]
-        return (f'<a class="ev" href="/events/{event_slug(e)}/"><div class="date">{md}</div><div><h3>{html.escape(e["name"])}</h3>'
-                f'<p><span class="ctag">{COUNTRY[e["country"]][0]}</span>{html.escape(e.get("city") or "")}{"・〜" + str(int(e["end"][5:7])) + "/" + str(int(e["end"][8:10])) if e.get("end") and len(e["end"]) == 10 else ""}</p><p><span class="badge {cls}">{label}</span></p></div></a>')
+    upcoming = [e for e in evs if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
+    evcard = EVCARD
     dests = "".join(f'<a class="dest" href="/guide/{slug}/"><b>{name}</b><span>大会 {sum(1 for e in upcoming if region_of(e) == code)} 件・入国とお金</span></a>' for code, (name, slug) in REGIONS.items())
     tokyo_n = len([v for v in json.loads((ROOT / "data/tokyo_venues.json").read_text())["venues"] if v["in_23wards"]])
     osaka_cnt = len(json.loads((ROOT / "data/osaka_venues.json").read_text())["venues"])
@@ -370,6 +388,7 @@ def main():
 <div><b>すべてに出典と確認日</b><span>公式発表・第三者情報・見込みを区別して表示</span></div>
 <a href="/legal/">日本とアメリカの法律と、掲載のルール →</a></section>"""
     body = trust + f"""<h2 id="events">次の大会</h2><div class="evcards">{"".join(evcard(e) for e in upcoming[:8])}</div>
+<div class="areachips" style="margin-top:12px">{"".join(f'<a class="areachip" href="/tours/{t[0]}/">{t[1].split("（")[0]} の日程</a>' for t in TOURS)}</div>
 <h2>行き先から選ぶ</h2><div class="dests">{dests}</div>
 <h2>手順で調べる</h2>{guide_cards()}
 <h2>これからの大会の一覧</h2><p class="checked">確認日 {checked}。「公式発表」以外は、参加前に必ず主催者の発表を確認してください。</p>{events_table(upcoming)}"""
@@ -391,6 +410,7 @@ def main():
         paths.append(page(f"/guide/{p.stem}/", meta["title"], meta["description"], html_body, jsonld(sub)))
 
     event_pages(paths, evs, checked)
+    tour_pages(paths, evs, checked)
     tokyo_pages(paths)
     osaka_n = osaka_pages(paths)
     japan_page(paths, tokyo_n, osaka_n)
@@ -623,8 +643,17 @@ def event_pages(paths, evs, checked):
         same_html = "".join(f'<li><a href="/events/{event_slug(x)}/">{html.escape(x["name"])}</a>（{fmt_date(x)}）</li>' for x in same[:8])
         caution = {"official": "主催者の発表で確認した情報です。", "third_party": "第三者の一覧にだけ載っている情報です。参加を決める前に、主催者の発表を確認してください。",
                    "expected": "まだ発表されていません。例年の時期から見込みを載せています。", "conflict": "情報源によって内容が食い違っています（中止の情報など）。主催者の発表を必ず確認してください。"}[e["status"]]
+        tour = tour_of(e)
+        ended = len(e.get("end") or "") == 10 and e["end"] < TODAY
+        nxt = None
+        if ended and tour:
+            nxt = next((x for x in evs if tour_of(x) == tour and (x.get("end") or x["start"]) >= TODAY), None)
+        banner = ""
+        if ended:
+            banner = '<p class="callout"><b>この大会は終了しました。</b>' + (f' 次の開催：<a href="/events/{event_slug(nxt)}/">{html.escape(nxt["name"])}</a>（{fmt_date(nxt)}）' if nxt else "") + "</p>"
+        tour_link = f'<p class="muted small">ツアー：<a href="/tours/{tour[0]}/">{tour[1]}の日程一覧</a></p>' if tour else ""
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
-<h1>{html.escape(e["name"])}</h1>
+<h1>{html.escape(e["name"])}</h1>{banner}{tour_link}
 <div class="evsum"><dl>{dl}</dl><p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
@@ -708,6 +737,22 @@ def japan_page(paths, tokyo_n, osaka_n):
 <div class="dests"><a class="dest jp" href="/tokyo/"><b>東京</b><span>23 区の {tokyo_n} 店</span></a><a class="dest jp" href="/osaka/"><b>大阪</b><span>大阪市の {osaka_n} 店</span></a></div>
 <p class="muted small">国内では、換金や、参加費をもとに現金の賞金が出る大会は扱いません（<a href="/legal/">法律と掲載ルール</a>）。</p>"""
     paths.append(page("/japan/", "日本のポーカー店（東京・大阪）", "東京と大阪のアミューズメントポーカーの店を、初心者講習やトーナメントなどの特徴で探せるガイド。", body))
+
+
+def tour_pages(paths, evs, checked):
+    for slug, label, ttl, _ in TOURS:
+        lst = [e for e in evs if tour_of(e) and tour_of(e)[0] == slug]
+        if not lst: continue
+        up = [e for e in lst if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
+        past = [e for e in lst if e not in up]
+        body = f"""<p class="crumb"><a href="/">世界の大会</a> › ツアー</p><h1>{html.escape(label)}の日程一覧</h1>
+<p class="lead">{html.escape(label)}の今後の大会 {len(up)} 件。日程、場所、メインの参加費と確かさ（公式発表・第三者情報・見込み）を、確認日 {checked} の時点でまとめています。</p>
+<div class="evcards">{"".join(EVCARD(e) for e in up)}</div>
+<h2>一覧</h2>{events_table(up)}
+{"<h2>終わった大会</h2><ul>" + "".join(f'<li><a href="/events/{event_slug(e)}/">{html.escape(e["name"])}</a>（{fmt_date(e)}）</li>' for e in past) + "</ul>" if past else ""}
+<p class="muted small">このサイトは、オンラインでの予選や、オンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>"""
+        desc = f"{label}の今後の大会 {len(up)} 件の日程・場所・参加費の一覧。日本から参加する前の準備（入国、お金、税金）へのリンク付き。"
+        paths.append(page(f"/tours/{slug}/", ttl, desc, body, jsonld(up)))
 
 
 def guide_cards():
