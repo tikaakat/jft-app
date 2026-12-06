@@ -34,6 +34,26 @@ OSAKA_WARD_HINT = {"北区": "梅田・北新地・天満", "中央区": "心斎
                    "天王寺区": "天王寺", "阿倍野区": "阿倍野・天王寺", "都島区": "京橋", "福島区": "福島", "城東区": "京橋・蒲生"}
 
 
+NAME_KANA = [("Manila Megastack", "マニラ・メガスタック"), ("Manila Super Series", "マニラ・スーパーシリーズ"), ("Okada Manila Millions", "オカダ・マニラ・ミリオンズ"),
+             ("Aussie Millions", "オージー・ミリオンズ"), ("Triton", "トライトン"), ("Macau Poker Classic", "マカオ・ポーカー・クラシック"),
+             ("Jeju", "チェジュ"), ("Incheon", "インチョン"), ("Taipei", "台北"), ("Cambodia", "カンボジア"), ("Monte-Carlo", "モンテカルロ"),
+             ("Barcelona", "バルセロナ"), ("Paris", "パリ"), ("Prague", "プラハ"), ("Malta", "マルタ"), ("Taiwan", "台湾")]
+
+
+def kana_of(name):
+    for en, ja in NAME_KANA:
+        if en.lower() in name.lower(): return ja
+    return ""
+
+
+def short_date(e):
+    s, t = e["start"], e.get("end")
+    if len(s) != 10: return f"{int(s[:4])}年{int(s[5:7])}月ごろ（未発表）"
+    out = f"{int(s[:4])}/{int(s[5:7])}/{int(s[8:10])}"
+    if t and len(t) == 10: out += f"〜{int(t[5:7])}/{int(t[8:10])}" if t[:4] == s[:4] else f"〜{int(t[:4])}/{int(t[5:7])}/{int(t[8:10])}"
+    return out
+
+
 def event_slug(e):
     b = re.sub(r"[^a-z0-9]+", "-", e["name"].lower()).strip("-")
     return b if re.search(r"20\d\d", b) else f'{b}-{e["start"][:4]}'
@@ -612,9 +632,12 @@ def event_pages(paths, evs, checked):
 <p class="muted small">このサイトは、オンラインでの予選や、オンラインカジノ・オンラインポーカーを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>
 {affiliate_block(f"region:{reg}") if reg else ""}
 {f"<h2>同じ地域のほかの大会</h2><ul>{same_html}</ul>" if same_html else ""}"""
-        desc = f'{e["name"]}（{fmt_date(e)}、{cname}{"・" + e["city"] if e.get("city") else ""}）の日程、会場、参加費と、日本から参加する前に確認すること。'
         place = CITY_ALIAS.get(e.get("city") or "", e.get("city") or "")
-        ttl = f'{e["name"]}（{cname}{"・" + place if place and place != cname else ""}）の日程・参加費・行く前の準備'
+        kana = kana_of(e["name"])
+        where = cname + ("・" + place if place and place != cname else "")
+        ttl = f'{e["name"]}{"（" + kana + "）" if kana and kana not in place and "（" not in e["name"] else ""} 日程 {short_date(e)}｜{where}'
+        buy = f'メインの参加費 {e["main_buyin"]}。' if e.get("main_buyin") else ""
+        desc = f'{e["name"]}は{fmt_date(e)}、{where}で開催（{label}）。{buy}日本から参加する前に確認すること（入国、お金、税金）も掲載。'
         paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e])))
 
 
@@ -690,7 +713,8 @@ def japan_page(paths, tokyo_n, osaka_n):
 def guide_cards():
     items = ['<li><a href="/guide/first-time/">初めての海外ポーカー大会</a><br><small>行き先選びから帰国までの手順</small></li>',
              '<li><a href="/guide/wsop/">WSOP に出るまでの手順</a><br><small>ESTA、ITIN、現金の申告、源泉徴収</small></li>',
-             '<li><a href="/guide/common/">共通チェックリスト</a><br><small>渡航前、お金、参加登録、入賞後、帰国後</small></li>']
+             '<li><a href="/guide/common/">共通チェックリスト</a><br><small>渡航前、お金、参加登録、入賞後、帰国後</small></li>',
+             '<li><a href="/guide/legal-faq/">ポーカーは違法？</a><br><small>アミューズメント、オンライン、海外の大会の違い</small></li>']
     for code, (name, slug) in REGIONS.items():
         items.append(f'<li><a href="/guide/{slug}/">{name}</a><br><small>入国、会場、お金、今後の大会</small></li>')
     return f'<ul class="cards">{"".join(items)}</ul>'
