@@ -264,6 +264,10 @@ def jsonld(evs):
             "eventStatus": "https://schema.org/EventScheduled",
             "location": {"@type": "Place", "name": e.get("venue") or e["city"],
                          "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": e["country"]}},
+            "image": [BASE_URL + "/og.png"],
+            "description": f'{e["name"]}（{e.get("city") or ""}）。{("メインの参加費 " + e["main_buyin"] + "。") if e.get("main_buyin") else ""}日程と、日本から参加する前の準備。',
+            "url": f"{BASE_URL}/events/{event_slug(e)}/",
+            "organizer": {"@type": "Organization", "name": (e.get("source_name") or "").replace("主催者（", "").split("）")[0] or e["name"]},
         })
     if not items:
         return ""
@@ -296,7 +300,7 @@ def page(path, title, desc, body, extra_head="", hero=""):
 <link rel="canonical" href="{BASE_URL}{path}">
 <meta property="og:title" content="{html.escape(full)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:image" content="{BASE_URL}/og.png"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%99%A0%3C/text%3E%3C/svg%3E"><style>{CSS}</style>{extra_head}</head><body>
-<div class="topbar"><header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--felt)"/><circle cx="16" cy="16" r="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2.2"/><path d="M16 8c-3 3.6-6 5.6-6 8.4a3.2 3.2 0 0 0 5.2 2.5L14.4 23h3.2l-.8-4.1a3.2 3.2 0 0 0 5.2-2.5C22 13.6 19 11.6 16 8z" fill="var(--onfelt)"/></svg>{SITE_NAME}</a><nav><a href="/">世界の大会</a><a href="/guide/">遠征ガイド</a><a href="/japan/">日本の店</a><a href="/legal/">法律と掲載ルール</a></nav></header></div>{hero}
+<div class="topbar"><header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--felt)"/><circle cx="16" cy="16" r="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2.2"/><path d="M16 8c-3 3.6-6 5.6-6 8.4a3.2 3.2 0 0 0 5.2 2.5L14.4 23h3.2l-.8-4.1a3.2 3.2 0 0 0 5.2-2.5C22 13.6 19 11.6 16 8z" fill="var(--onfelt)"/></svg>{SITE_NAME}</a><nav><a href="/">世界の大会</a><a href="/calendar/">カレンダー</a><a href="/guide/">遠征ガイド</a><a href="/japan/">日本の店</a><a href="/legal/">法律と掲載ルール</a></nav></header></div>{hero}
 <main>{body}</main>
 <footer>掲載内容は確認日時点のものです。参加や支払いの前に、必ず主催者と政府の公式情報を確認してください。
 このサイトはオンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>・<a href="/guide/legal-faq/">ポーカーは違法？</a>）。<a href="/about/">編集方針</a>・<a href="/owners/">店主の方へ</a>・<a href="/contact/">お問い合わせ・通報</a>・<a href="/privacy/">個人情報の扱い</a><br>© {SITE_NAME}</footer></body></html>"""
@@ -408,6 +412,7 @@ def main():
 <a href="/legal/">日本とアメリカの法律と、掲載のルール →</a></section>"""
     body = trust + f"""<h2 id="events">次の大会</h2><div class="evcards">{"".join(evcard(e) for e in upcoming[:8])}</div>
 <div class="areachips" style="margin-top:12px">{"".join(f'<a class="areachip" href="/tours/{t[0]}/">{t[1].split("（")[0]} の日程</a>' for t in TOURS)}</div>
+<p><a href="/calendar/">月別のカレンダーで全大会を見る →</a></p>
 <h2>行き先から選ぶ</h2><div class="dests">{dests}</div>
 <h2>手順で調べる</h2>{guide_cards()}
 <h2>これからの大会の一覧</h2><p class="checked">確認日 {checked}。「公式発表」以外は、参加前に必ず主催者の発表を確認してください。</p>{events_table(upcoming)}"""
@@ -430,6 +435,7 @@ def main():
 
     event_pages(paths, evs, checked)
     tour_pages(paths, evs, checked)
+    calendar_page(paths, evs, checked)
     tv = json.loads((ROOT / "data/tokyo_venues.json").read_text())["venues"]
     ov = json.loads((ROOT / "data/osaka_venues.json").read_text())["venues"]
     tv23 = [v for v in tv if v["in_23wards"]]
@@ -701,10 +707,17 @@ def event_pages(paths, evs, checked):
         banner = ""
         if ended:
             banner = '<p class="callout"><b>この大会は終了しました。</b>' + (f' 次の開催：<a href="/events/{event_slug(nxt)}/">{html.escape(nxt["name"])}</a>（{fmt_date(nxt)}）' if nxt else "") + "</p>"
+        cal = ""
+        if len(e["start"]) == 10:
+            import urllib.parse as _up
+            end_excl = (datetime.date.fromisoformat(e.get("end") or e["start"]) + datetime.timedelta(days=1)).strftime("%Y%m%d")
+            q = _up.urlencode({"action": "TEMPLATE", "text": e["name"], "dates": e["start"].replace("-", "") + "/" + end_excl,
+                               "details": f"{BASE_URL}/events/{event_slug(e)}/（ポーカー旅）", "location": ", ".join(x for x in [e.get("venue"), e.get("city"), COUNTRY[e["country"]][0]] if x)})
+            cal = f'<p><a class="btn" href="https://calendar.google.com/calendar/render?{html.escape(q)}" rel="nofollow noopener" target="_blank">Google カレンダーに追加</a></p>'
         tour_link = f'<p class="muted small">ツアー：<a href="/tours/{tour[0]}/">{tour[1]}の日程一覧</a></p>' if tour else ""
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
 <h1>{html.escape(e["name"])}</h1>{banner}{tour_link}
-<div class="evsum"><dl>{dl}</dl><p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
+<div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
@@ -830,6 +843,21 @@ def venue_pages(paths, cities):
             ttl = f'{v["name"]}｜{v["ward"]}{"（" + area.split("・")[0] + "）" if area else ""}のポーカー店（営業時間・特徴）'
             desc = f'{city}{v["ward"]}の{kind}「{v["name"]}」の場所、営業時間、{("、".join(feats[:3]) + "などの特徴") if feats else "特徴"}。出典と確認日付き。'
             paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v])))
+
+
+def calendar_page(paths, evs, checked):
+    up = [e for e in evs if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
+    months = {}
+    for e in up: months.setdefault(e["start"][:7], []).append(e)
+    nav = "".join(f'<a class="areachip" href="#m{m}">{int(m[:4])}年{int(m[5:7])}月<span class="cnt">{len(v)}</span></a>' for m, v in sorted(months.items()))
+    secs = "".join(f'<section id="m{m}"><h2>{int(m[:4])}年{int(m[5:7])}月のポーカー大会（{len(v)}件）</h2><div class="evcards">{"".join(EVCARD(e) for e in v)}</div></section>'
+                   for m, v in sorted(months.items()))
+    years = sorted({m[:4] for m in months})
+    body = f"""<p class="crumb"><a href="/">世界の大会</a> › カレンダー</p><h1>ポーカー大会カレンダー {"〜".join([years[0], years[-1]]) if len(years) > 1 else years[0]}</h1>
+<p class="lead">世界のポーカー大会 {len(up)} 件を、開始月ごとに並べました。確認日 {checked}。「公式発表」以外は、参加前に主催者の発表を確認してください。</p>
+<div class="areachips">{nav}</div>{secs}
+<p class="muted small">オンラインでの予選や、お金を賭けるオンラインポーカーは、日本から参加すると違法です（<a href="/guide/legal-faq/">ポーカーは違法？</a>）。このサイトはこれらを案内しません。</p>"""
+    paths.append(page("/calendar/", f"ポーカー大会カレンダー 2027（月別の日程一覧・海外）", f"WSOP、APT、EPT、WPT、マニラなど世界のポーカー大会 {len(up)} 件を月別に並べたカレンダー。日程、場所、確かさ付き。", body, jsonld(up)))
 
 
 def guide_cards():
