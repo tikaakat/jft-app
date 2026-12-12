@@ -11,6 +11,7 @@ checked: 2026-11-26
 - [ ] 電子たばこと加熱式たばこは持ち込み禁止。
 
 ## 会場
+- 台湾には、合法なカジノはありません。ポーカー大会は、カジノではなくポーカーの専用会場で開かれます（出典：[Wikipedia: Gambling in Taiwan](https://en.wikipedia.org/wiki/Gambling_in_Taiwan)）。
 - 台北の大会は、カジノではなくポーカーの専用会場で開かれる（例：CTP の Asia Poker Arena〔中山区〕、APT の会場）。入場の条件（年齢、身分証）は各会場の公式案内で確認する。
 
 ## お金

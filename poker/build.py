@@ -37,7 +37,7 @@ OSAKA_WARD_HINT = {"北区": "梅田・北新地・天満", "中央区": "心斎
 
 NAME_KANA = [("Manila Megastack", "マニラ・メガスタック"), ("Manila Super Series", "マニラ・スーパーシリーズ"), ("Okada Manila Millions", "オカダ・マニラ・ミリオンズ"),
              ("Aussie Millions", "オージー・ミリオンズ"), ("Triton", "トライトン"), ("Macau Poker Classic", "マカオ・ポーカー・クラシック"),
-             ("Jeju", "チェジュ"), ("Incheon", "インチョン"), ("Taipei", "台北"), ("Cambodia", "カンボジア"), ("Monte-Carlo", "モンテカルロ"),
+             ("Samurai Circuit", "サムライサーキット"), ("Jeju", "チェジュ"), ("Incheon", "インチョン"), ("Taipei", "台北"), ("Cambodia", "カンボジア"), ("Monte-Carlo", "モンテカルロ"),
              ("Barcelona", "バルセロナ"), ("Paris", "パリ"), ("Prague", "プラハ"), ("Malta", "マルタ"), ("Taiwan", "台湾")]
 
 
@@ -286,7 +286,7 @@ def breadcrumb_ld(path, title):
 
 
 def page(path, title, desc, body, extra_head="", hero=""):
-    full = f"{title} | {SITE_NAME}" if title != SITE_NAME else title
+    full = f"{title} | {SITE_NAME}" if not title.startswith(SITE_NAME) else title
     extra_head = breadcrumb_ld(path, title) + extra_head
     if path == "/":
         extra_head += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/", "inLanguage": "ja"}, ensure_ascii=False) + "</script>"
@@ -299,7 +299,7 @@ def page(path, title, desc, body, extra_head="", hero=""):
 <div class="topbar"><header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--felt)"/><circle cx="16" cy="16" r="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2.2"/><path d="M16 8c-3 3.6-6 5.6-6 8.4a3.2 3.2 0 0 0 5.2 2.5L14.4 23h3.2l-.8-4.1a3.2 3.2 0 0 0 5.2-2.5C22 13.6 19 11.6 16 8z" fill="var(--onfelt)"/></svg>{SITE_NAME}</a><nav><a href="/">世界の大会</a><a href="/guide/">遠征ガイド</a><a href="/japan/">日本の店</a><a href="/legal/">法律と掲載ルール</a></nav></header></div>{hero}
 <main>{body}</main>
 <footer>掲載内容は確認日時点のものです。参加や支払いの前に、必ず主催者と政府の公式情報を確認してください。
-このサイトはオンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>）。<a href="/about/">編集方針</a>・<a href="/owners/">店主の方へ</a>・<a href="/contact/">お問い合わせ・通報</a>・<a href="/privacy/">個人情報の扱い</a><br>© {SITE_NAME}</footer></body></html>"""
+このサイトはオンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>・<a href="/guide/legal-faq/">ポーカーは違法？</a>）。<a href="/about/">編集方針</a>・<a href="/owners/">店主の方へ</a>・<a href="/contact/">お問い合わせ・通報</a>・<a href="/privacy/">個人情報の扱い</a><br>© {SITE_NAME}</footer></body></html>"""
     dest = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc)
@@ -411,7 +411,7 @@ def main():
 <h2>行き先から選ぶ</h2><div class="dests">{dests}</div>
 <h2>手順で調べる</h2>{guide_cards()}
 <h2>これからの大会の一覧</h2><p class="checked">確認日 {checked}。「公式発表」以外は、参加前に必ず主催者の発表を確認してください。</p>{events_table(upcoming)}"""
-    paths.append(page("/", SITE_NAME, "世界のポーカー大会の日程と、日本から遠征するときの入国手続き、お金、税金のチェックリスト。アジアとラスベガスを中心に、出典と確認日付きで掲載。", body, jsonld(evs), hero))
+    paths.append(page("/", "ポーカー旅｜海外のポーカー大会 2027 日程と遠征ガイド（WSOP・APT・EPT・マニラ）", "WSOP、APT、EPT、WPT、マニラ、マカオなど海外のポーカー大会の 2026〜2027 年の日程と、日本から遠征するときの入国手続き、お金、税金のチェックリスト。出典と確認日付き。東京・大阪のポーカー店ガイドも。", body, jsonld(evs), hero))
 
     paths.append(page("/guide/", "遠征ガイド", "海外のポーカー大会に日本から参加するための、共通チェックリストと地域別ガイドの一覧。",
                       "<h1>遠征ガイド</h1><p>まず共通チェックリストを読み、次に行き先の地域のページを確認してください。</p>" + guide_cards()))
@@ -695,7 +695,9 @@ def event_pages(paths, evs, checked):
         ended = len(e.get("end") or "") == 10 and e["end"] < TODAY
         nxt = None
         if ended and tour:
-            nxt = next((x for x in evs if tour_of(x) == tour and (x.get("end") or x["start"]) >= TODAY), None)
+            cands = [x for x in evs if tour_of(x) == tour and (x.get("end") or x["start"]) >= TODAY]
+            pre = " ".join(e["name"].lower().split()[:2])
+            nxt = next((x for x in cands if x["name"].lower().startswith(pre)), cands[0] if cands else None)
         banner = ""
         if ended:
             banner = '<p class="callout"><b>この大会は終了しました。</b>' + (f' 次の開催：<a href="/events/{event_slug(nxt)}/">{html.escape(nxt["name"])}</a>（{fmt_date(nxt)}）' if nxt else "") + "</p>"
@@ -706,7 +708,7 @@ def event_pages(paths, evs, checked):
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
-<p class="muted small">このサイトは、オンラインでの予選や、オンラインカジノ・オンラインポーカーを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>
+<p class="muted small">オンラインでの予選や、お金を賭けるオンラインポーカーは、日本から参加すると違法です（<a href="/guide/legal-faq/">ポーカーは違法？遊び方ごとの早見表</a>）。このサイトはこれらを案内しません。</p>
 {affiliate_block(f"region:{reg}") if reg else ""}
 {f"<h2>同じ地域のほかの大会</h2><ul>{same_html}</ul>" if same_html else ""}"""
         place = CITY_ALIAS.get(e.get("city") or "", e.get("city") or "")
@@ -798,7 +800,7 @@ def tour_pages(paths, evs, checked):
 <div class="evcards">{"".join(EVCARD(e) for e in up)}</div>
 <h2>一覧</h2>{events_table(up)}
 {"<h2>終わった大会</h2><ul>" + "".join(f'<li><a href="/events/{event_slug(e)}/">{html.escape(e["name"])}</a>（{fmt_date(e)}）</li>' for e in past) + "</ul>" if past else ""}
-<p class="muted small">このサイトは、オンラインでの予選や、オンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>）。</p>"""
+<p class="muted small">オンラインでの予選や、お金を賭けるオンラインポーカーは、日本から参加すると違法です（<a href="/guide/legal-faq/">ポーカーは違法？遊び方ごとの早見表</a>）。このサイトはこれらを案内しません。</p>"""
         desc = f"{label}の今後の大会 {len(up)} 件の日程・場所・参加費の一覧。日本から参加する前の準備（入国、お金、税金）へのリンク付き。"
         paths.append(page(f"/tours/{slug}/", ttl, desc, body, jsonld(up)))
 
