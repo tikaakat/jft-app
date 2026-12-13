@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-07",
+ "checked_on": "2026-12-14",
  "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり）",
  "events": [
   {
@@ -347,6 +347,19 @@
    "source": "https://www.cardplayer.com/poker-tournaments/1659695-2026-macau-poker-classic",
    "memo": "2026 年は 6/26〜7/6",
    "source_name": "CardPlayer（大会の日程表）"
+  },
+  {
+   "name": "APT Incheon 2027",
+   "country": "KR",
+   "city": "仁川",
+   "venue": null,
+   "start": "2027-08-11",
+   "end": "2027-08-22",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://www.theasianpokertour.com/",
+   "source_name": "主催者（APT）のサイト",
+   "memo": "保証額の合計 15 億ウォン。2026 年 10 月の日程発表には無く、その後に主催者のサイトに掲載された"
   },
   {
    "name": "WPT（名称未発表）Taiwan",
