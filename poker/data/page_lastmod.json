@@ -1,0 +1,886 @@
+{
+"/": {
+"hash": "ca4cb7bb4479d995a21108273c23a7d9d0f6bae0",
+"lastmod": "2026-12-18"
+},
+"/about/": {
+"hash": "09ba049b315dded69930d8fad7df90fb681157e3",
+"lastmod": "2026-11-26"
+},
+"/calendar/": {
+"hash": "42f3e41dcbebedb8693ebfff9612fce24fccbb7e",
+"lastmod": "2026-12-18"
+},
+"/contact/": {
+"hash": "13b122098e6ed8e8b5306950efceabfa9418bf7b",
+"lastmod": "2026-11-26"
+},
+"/events/ajpc-samurai-circuit-incheon-2026/": {
+"hash": "7fb69b42ba6b976508dd86a42af8ae7f5d1d1523",
+"lastmod": "2026-12-14"
+},
+"/events/apt-championship-2027/": {
+"hash": "c604cd4ef12c3bb5d4cacfc7b8bc7466eaffaf67",
+"lastmod": "2026-12-14"
+},
+"/events/apt-incheon-2027/": {
+"hash": "0cc6557df633ed778fcdbd195bfdd82c120ff27e",
+"lastmod": "2026-12-14"
+},
+"/events/apt-jeju-2027/": {
+"hash": "0b8c586b3b3b0426ceb88317f5ffc0eb774daa11",
+"lastmod": "2026-12-14"
+},
+"/events/apt-jeju-classic-2027/": {
+"hash": "815b7c6a7e12b322f6d99085681de407b310c109",
+"lastmod": "2026-12-14"
+},
+"/events/apt-taipei-2027/": {
+"hash": "a251eb7d148fbcf8dc62fcf4c4c06250d307c3a4",
+"lastmod": "2026-12-14"
+},
+"/events/aussie-millions-2027/": {
+"hash": "16809429c188298f0ecce4bf852876ef19112edd",
+"lastmod": "2026-12-14"
+},
+"/events/december-special-2026/": {
+"hash": "548ed9caa08b040e300c0767513548ded52801a2",
+"lastmod": "2026-12-14"
+},
+"/events/ept-barcelona-2027/": {
+"hash": "befc1aeac4d4a3bd70319d3b3576c182dbb868e9",
+"lastmod": "2026-12-14"
+},
+"/events/ept-malta-2027/": {
+"hash": "716fdb3956ff6e654d7d8c500c6a576917ac8cdd",
+"lastmod": "2026-12-14"
+},
+"/events/ept-monte-carlo-2027/": {
+"hash": "da7ebd938fcd7fbd96c6ff8bd9978cc8f94aae7e",
+"lastmod": "2026-12-14"
+},
+"/events/ept-paris-2027/": {
+"hash": "0b099aec2c167c028d6fdddbba44c2fa19e08a71",
+"lastmod": "2026-12-14"
+},
+"/events/ept-prague-2026/": {
+"hash": "698fa812a1f6a851b40af36c79e2e3be377a531d",
+"lastmod": "2026-12-14"
+},
+"/events/ept-prague-2027/": {
+"hash": "71413863f3122ca9eda7da063684bb54af4afbcc",
+"lastmod": "2026-12-14"
+},
+"/events/gop-jeju-ii-the-olympus-return-2026/": {
+"hash": "68a7d4d81b7cc668fd4b2c8d1abed4ba2fe6141c",
+"lastmod": "2026-12-14"
+},
+"/events/kpc-poker-jeju-2027/": {
+"hash": "455a6b85dcfae100d389153c3ea9dff69cafc25f",
+"lastmod": "2026-12-14"
+},
+"/events/macau-poker-classic-2027/": {
+"hash": "cbf75a071c1e4c0e2764621139f3369789b948f4",
+"lastmod": "2026-12-14"
+},
+"/events/manila-megastack-25-2026/": {
+"hash": "ca618e7f134a38b81d042d3f058a1d74a4ecdb96",
+"lastmod": "2026-12-14"
+},
+"/events/manila-megastack-26-2027/": {
+"hash": "e2038e58b05214b4f84108b5de4c5a65861485de",
+"lastmod": "2026-12-14"
+},
+"/events/manila-super-series-25-2027/": {
+"hash": "c93f9c93403c920017fcbcd58412675279c8ebd1",
+"lastmod": "2026-12-14"
+},
+"/events/mgm-macau-poker-championship-2027/": {
+"hash": "e9a5863faa17ed6494a0e9f26c09e457bcfe95d1",
+"lastmod": "2026-12-14"
+},
+"/events/mpt-macau-poker-open-2027/": {
+"hash": "604a192ea184edc3d8025ac371deac4a9d2879a8",
+"lastmod": "2026-12-14"
+},
+"/events/okada-manila-millions-2027/": {
+"hash": "a08b0551c75b05b126ae439ce78bbaf160840830",
+"lastmod": "2026-12-14"
+},
+"/events/ola-poker-tour-taipei-2026/": {
+"hash": "6b131a57f2f5ca3cc05f3e4a6b2603ec18d155f5",
+"lastmod": "2026-12-14"
+},
+"/events/triton-poker-series-2027/": {
+"hash": "6fd262330da079c7aeb56898fa2e948d916b1daa",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-cambodia-2027/": {
+"hash": "e3567f17445c2c9949a658ff723a4a06925c5f9c",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-lapc-championship-2027/": {
+"hash": "2e52357c0f235a3c4b57a42744912f9d5ce5cf21",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-prime-taiwan-2027/": {
+"hash": "4132c0eafb264d1d889dd700936028662446a83d",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-seminole-hard-rock-poker-showdown-2027/": {
+"hash": "80fb46d23e7dd55068e07777c5c059892c1f3b93",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-taiwan-2027/": {
+"hash": "f2c5a38e862239f733f379ab84f4798f3b662765",
+"lastmod": "2026-12-14"
+},
+"/events/wpt-world-championship-2026/": {
+"hash": "e59851a0ec45a0ee11c9aac210b4fceefebac09a",
+"lastmod": "2026-12-14"
+},
+"/events/wsop-2027/": {
+"hash": "5c14ed0a7136378624997005be50af3c6ed61112",
+"lastmod": "2026-12-14"
+},
+"/events/wsop-circuit-las-vegas-2027-1/": {
+"hash": "9d4d279907a4a613785f7320ecea9f0cd24ad558",
+"lastmod": "2026-12-14"
+},
+"/events/wsop-europe-2027/": {
+"hash": "e15d4f7109d70864d2c9aae8a1dd656c1834a29f",
+"lastmod": "2026-12-14"
+},
+"/events/wsop-paradise-2026/": {
+"hash": "05f7651eba19eceb09f560947b5084300624a1b7",
+"lastmod": "2026-12-18"
+},
+"/events/wsop-super-circuit-latam-2027/": {
+"hash": "41d5037f1f8a4492d1f6ca5f6369c602a2f1a54f",
+"lastmod": "2026-12-14"
+},
+"/guide/": {
+"hash": "731e769372ea6a800627f715e1bb118c5b7f015d",
+"lastmod": "2026-12-06"
+},
+"/guide/common/": {
+"hash": "1919e7d7c1c2b429ae0c3eab01ffc220fa14f6b5",
+"lastmod": "2026-11-29"
+},
+"/guide/europe/": {
+"hash": "bcb7742d6a137c9e377cedc323194c8dac008adb",
+"lastmod": "2026-12-06"
+},
+"/guide/first-time/": {
+"hash": "17ae5990456ea3aa281a41c6f73e798a4a154252",
+"lastmod": "2026-11-29"
+},
+"/guide/korea/": {
+"hash": "773e28482855ab0604aac0970c32a57838fb5408",
+"lastmod": "2026-12-14"
+},
+"/guide/lasvegas/": {
+"hash": "f667adf46c77c0f0a9a3c654a56ee455a61aa4b8",
+"lastmod": "2026-12-07"
+},
+"/guide/legal-faq/": {
+"hash": "6d683d36c55c8d3471de128b0b353f3be365bd77",
+"lastmod": "2026-12-06"
+},
+"/guide/macau/": {
+"hash": "36f20aa7e985fe4393cf9f9a22b29363afa02573",
+"lastmod": "2026-12-06"
+},
+"/guide/philippines/": {
+"hash": "1ec2dec3d1e6be899e61d7063b10a951f3f25b69",
+"lastmod": "2026-12-06"
+},
+"/guide/taiwan/": {
+"hash": "dc994f20ed227ae00b4a799f73856fe67577d38e",
+"lastmod": "2026-12-13"
+},
+"/guide/wsop/": {
+"hash": "17dff5e8a28053c7a5e8f03977f66f9499f201e2",
+"lastmod": "2026-11-29"
+},
+"/japan/": {
+"hash": "c2fbe13af1e43eeb463fd224bf0468459ca2b963",
+"lastmod": "2026-12-01"
+},
+"/legal/": {
+"hash": "570afb99e79c67bd3732ca6f14646047d3697f21",
+"lastmod": "2026-12-06"
+},
+"/osaka/": {
+"hash": "d70ab2de5d1fadea33d8d02338961867ba20fcc0",
+"lastmod": "2026-12-06"
+},
+"/osaka/abeno/": {
+"hash": "0946cbd188b1e35c3aaf9e89f4823545be9807c1",
+"lastmod": "2026-12-01"
+},
+"/osaka/area/namba/": {
+"hash": "8ad7cfa2622c56f8b51301306bd5920e38732d8a",
+"lastmod": "2026-12-06"
+},
+"/osaka/area/umeda/": {
+"hash": "2932e4c8bbbe689e70046484522d143a6c8e3c72",
+"lastmod": "2026-12-06"
+},
+"/osaka/chuo/": {
+"hash": "9b0622b2bba240793583d2db00e2f1c39ef1a2ea",
+"lastmod": "2026-12-06"
+},
+"/osaka/higashinari/": {
+"hash": "a1a77b36473eea9dd74f60efaef3c1c2b9c65c0b",
+"lastmod": "2026-11-26"
+},
+"/osaka/higashisumiyoshi/": {
+"hash": "39ec9bc03c316569e9a8bc9def57e7fd57b14178",
+"lastmod": "2026-11-26"
+},
+"/osaka/hirano/": {
+"hash": "6cb2a57114493ec05de6e3dc0ed856eb2110fdec",
+"lastmod": "2026-11-26"
+},
+"/osaka/joto/": {
+"hash": "30f1388bca1255cca336f85a69eecbb47f841185",
+"lastmod": "2026-12-01"
+},
+"/osaka/kita/": {
+"hash": "db9d4e6d2ff66ee2b082aaad455468f6f5d56486",
+"lastmod": "2026-12-06"
+},
+"/osaka/konohana/": {
+"hash": "827a6b27001f0c7816f4a5ab6cea9855b1b18e05",
+"lastmod": "2026-11-26"
+},
+"/osaka/miyakojima/": {
+"hash": "12381eb0d6c1d4caffc434bb76ab733c4965abfd",
+"lastmod": "2026-12-06"
+},
+"/osaka/naniwa/": {
+"hash": "cc500f1ff9abae29a642fc6c42e5bcfe4c084db2",
+"lastmod": "2026-12-06"
+},
+"/osaka/nishi/": {
+"hash": "1284e7ec836073494e0b472ce2091b914876933e",
+"lastmod": "2026-12-06"
+},
+"/osaka/sumiyoshi/": {
+"hash": "5c14c2499369e2e508d73b7bca89338b6d31e329",
+"lastmod": "2026-11-26"
+},
+"/osaka/taisho/": {
+"hash": "781e8aa84b085643470568b6368928ba4a6e3cc1",
+"lastmod": "2026-11-26"
+},
+"/osaka/yodogawa/": {
+"hash": "7f2b55fd031148618c1489822edfa4509915d701",
+"lastmod": "2026-12-06"
+},
+"/owners/": {
+"hash": "1fc57e7eb93f33d9f3fe30dcc407f2ca3b57077f",
+"lastmod": "2026-11-26"
+},
+"/privacy/": {
+"hash": "dbdb2465b46068bac6c0442b8dcaefb019900c1c",
+"lastmod": "2026-11-26"
+},
+"/tokyo/": {
+"hash": "9975c81b059953b10807a312d874387a27861f27",
+"lastmod": "2026-12-06"
+},
+"/tokyo/adachi/": {
+"hash": "76199b174fe09c454c85c545aa93127e3e960479",
+"lastmod": "2026-12-06"
+},
+"/tokyo/arakawa/": {
+"hash": "dd08af9e6c32ca4bdb4d724a8314004dc3181d92",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/akasaka/": {
+"hash": "391da94f5e869a3d7a33396da2f8d3e51146eaef",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/akihabara/": {
+"hash": "d09214abbdcdd3d8d28341c4b894584c5abfd7b1",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/ebisu/": {
+"hash": "a6b30e3ef816d0a27c178d96296732be18534e0f",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/ginza/": {
+"hash": "7c60514532018462eed94f297fc50677642d81ca",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/gotanda/": {
+"hash": "f7825e2e6f7167d0ec9f96590ee0732f10331e5d",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/ikebukuro/": {
+"hash": "1ff3d22c3f829ddab72590b12b0735081846d00a",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/kamata/": {
+"hash": "43394891490322faafb76652880f73ce5257a143",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/kinshicho/": {
+"hash": "cec36bb6d1b55d0631152c3615139852b96e7691",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/nakano/": {
+"hash": "42e265e9bed1a3383187ccc2deac625f9d821854",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/roppongi/": {
+"hash": "d3afba5ba7a95ce58aae834ed05c20f85587d5af",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/shibuya/": {
+"hash": "13e0e1ec12eedd09ed44e202fb68840dbfb6c64e",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/shimbashi/": {
+"hash": "62f60324e801378741f05c3bf92aed68710473a5",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/shinjuku/": {
+"hash": "9cc7895311b7663d534fadcde4cf97e4f7f86ca2",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/takadanobaba/": {
+"hash": "e1b1d5079cc30c1bede6211aa1ac5766a2e68f78",
+"lastmod": "2026-12-06"
+},
+"/tokyo/area/ueno/": {
+"hash": "920f13a461b0bda55cdab1bc0f3f507e04ddf5fb",
+"lastmod": "2026-12-06"
+},
+"/tokyo/bunkyo/": {
+"hash": "94ae7e8e1d650ee68b6f6e9ad301db981281feba",
+"lastmod": "2026-12-01"
+},
+"/tokyo/chiyoda/": {
+"hash": "2d020e1cde8d2dff016c82c46e9597e61d520b46",
+"lastmod": "2026-12-06"
+},
+"/tokyo/chuo/": {
+"hash": "f059a8ef4d4ee3edd1e396912b90fcecb856466f",
+"lastmod": "2026-12-06"
+},
+"/tokyo/edogawa/": {
+"hash": "823e0d3ee447af13393616eaf549e4abc82f463f",
+"lastmod": "2026-12-06"
+},
+"/tokyo/itabashi/": {
+"hash": "9839a9ebff35d36388066cf81a58b934eb0532a5",
+"lastmod": "2026-12-01"
+},
+"/tokyo/katsushika/": {
+"hash": "40fcaa252af889033fa7858a2c8232ffef7fb21f",
+"lastmod": "2026-12-06"
+},
+"/tokyo/kita/": {
+"hash": "6bb7def211f6416c7e4bca0b68df23d800cda213",
+"lastmod": "2026-12-06"
+},
+"/tokyo/koto/": {
+"hash": "12578bee41d7896135011d7de80e12ac23b6b16d",
+"lastmod": "2026-12-01"
+},
+"/tokyo/meguro/": {
+"hash": "77f4ba1a2624d44b68ec37f85af293b2337ff78a",
+"lastmod": "2026-12-06"
+},
+"/tokyo/minato/": {
+"hash": "03218a38b2c1c334b914d4ec3162b760554e60a4",
+"lastmod": "2026-12-06"
+},
+"/tokyo/nakano/": {
+"hash": "e26495bbd74fb386eb0b90c14127f5ac5b9b2b26",
+"lastmod": "2026-12-06"
+},
+"/tokyo/nerima/": {
+"hash": "b68411102b18ae5a5049b1a6701e2377e12301d3",
+"lastmod": "2026-12-06"
+},
+"/tokyo/ota/": {
+"hash": "08565bb980561184ceac39e0bb0d892c2ace5060",
+"lastmod": "2026-12-06"
+},
+"/tokyo/setagaya/": {
+"hash": "e5d7e570b8b0ce1834f4c0d0b78192ee9092dc54",
+"lastmod": "2026-12-06"
+},
+"/tokyo/shibuya/": {
+"hash": "f25f7bfe9145bafbded5f45a2a2714ed2a4bf2b2",
+"lastmod": "2026-12-06"
+},
+"/tokyo/shinagawa/": {
+"hash": "d19653fefd9382c3cf28ca7e150553aa90b317d9",
+"lastmod": "2026-12-06"
+},
+"/tokyo/shinjuku/": {
+"hash": "0c590d1b49d5b3cd77e65b5c0ea0a9f5d5222beb",
+"lastmod": "2026-12-06"
+},
+"/tokyo/suginami/": {
+"hash": "936d4abd5faa6375ebe2d3a0cf6ecf411cff8aa9",
+"lastmod": "2026-12-01"
+},
+"/tokyo/sumida/": {
+"hash": "bdfd88c282d27560827899029424afa26c6d1e35",
+"lastmod": "2026-12-06"
+},
+"/tokyo/taito/": {
+"hash": "06e8d875e50880fbf63c1a517091d21f50581b28",
+"lastmod": "2026-12-06"
+},
+"/tokyo/toshima/": {
+"hash": "3082f94e83464fbf2a9a64e933f1ce6082fbd8e1",
+"lastmod": "2026-12-06"
+},
+"/tours/apt/": {
+"hash": "ae3353ad8183051bcddfafbef5d14f0b0fac4794",
+"lastmod": "2026-12-14"
+},
+"/tours/ept/": {
+"hash": "b157b9204f6a0e077e0b104e835479c50ac0f96b",
+"lastmod": "2026-12-14"
+},
+"/tours/macau/": {
+"hash": "626b6769da57dc04d7f46bb3fae5fa88161992fb",
+"lastmod": "2026-12-14"
+},
+"/tours/manila/": {
+"hash": "81c3eda8926db1970d29eea3b57dbbfd1dc0fbb4",
+"lastmod": "2026-12-14"
+},
+"/tours/wpt/": {
+"hash": "92256ba21ddd791518bd679c53294a5fe61426a6",
+"lastmod": "2026-12-14"
+},
+"/tours/wsop/": {
+"hash": "d204f9fa710385ea7b5fe6cd4d60f1fad5626bc7",
+"lastmod": "2026-12-18"
+},
+"/venues/02482a/": {
+"hash": "b4a98c7ab9f98631de0a47c0540044fdc5c4089a",
+"lastmod": "2026-12-06"
+},
+"/venues/1a4b4f/": {
+"hash": "e3bc6e9d4f2b9ed56c051300e40002d33a827759",
+"lastmod": "2026-12-06"
+},
+"/venues/259a6f/": {
+"hash": "1a463ffb99330776bdd7a6de423fd943d818225e",
+"lastmod": "2026-12-06"
+},
+"/venues/25ed8d/": {
+"hash": "6ca7fcee08de64a8e9b8178b69412e7d39047e49",
+"lastmod": "2026-12-06"
+},
+"/venues/2ae76e/": {
+"hash": "f8ccc2f767b96cf5e47a157140dbf56c8b9d30ba",
+"lastmod": "2026-12-06"
+},
+"/venues/2dac39/": {
+"hash": "f2d0dc787dbad48a36e93da5b0fb4b1d8afb6eb3",
+"lastmod": "2026-12-06"
+},
+"/venues/3aa4a3/": {
+"hash": "a98a3dbb6e9bf3e975896a66832ebabc465d9290",
+"lastmod": "2026-12-06"
+},
+"/venues/45007f/": {
+"hash": "e131e26f5e4ff2816a42425fb0d416b9f31e44b7",
+"lastmod": "2026-12-06"
+},
+"/venues/56s-poker-cafe-4c8c85/": {
+"hash": "3f391a08cb4f7e4de6f6188dd2fa5a2fab276ac1",
+"lastmod": "2026-12-06"
+},
+"/venues/585663/": {
+"hash": "f1c2f6994369d453e7cec8b452aadcb894e089b4",
+"lastmod": "2026-12-06"
+},
+"/venues/635lounge-18d310/": {
+"hash": "0ae2f2b87fe297a8fa79d3fee4068bca4a721c23",
+"lastmod": "2026-12-06"
+},
+"/venues/66e8d3/": {
+"hash": "eeca2f4087e58e63e86ee640bd0d5f2299577404",
+"lastmod": "2026-12-06"
+},
+"/venues/7cb664/": {
+"hash": "c23bef9b4caaddfbd9307079c96b491b43537c3c",
+"lastmod": "2026-12-06"
+},
+"/venues/9b4cba/": {
+"hash": "c3ea7a268c907236342f521356ae95ce54c4038e",
+"lastmod": "2026-12-06"
+},
+"/venues/agrabar-047693/": {
+"hash": "696f59fc701b8e45833e01589b77b56c21e0b70a",
+"lastmod": "2026-12-06"
+},
+"/venues/ak-casi-5564ae/": {
+"hash": "92f5330fad49d99c97e94a8a2a61c856b823ee5a",
+"lastmod": "2026-12-06"
+},
+"/venues/all-in-poker-club-628779/": {
+"hash": "53d2bae84d8159dfb2e0a0c15743abaef7165ce0",
+"lastmod": "2026-12-06"
+},
+"/venues/amusement-cafe-bar-cheers-7f3320/": {
+"hash": "63b1e0ac473fa24f8404a04be2fe9c9507094d1a",
+"lastmod": "2026-12-06"
+},
+"/venues/amusement-casino-pocket-3cbdc7/": {
+"hash": "fd95127e7567c173a79cd05d98959da4bb9d4dde",
+"lastmod": "2026-12-06"
+},
+"/venues/aries-073b37/": {
+"hash": "851c63aa3eac1b2ecef9b14588660863f44a519a",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-asakusabashi-e57350/": {
+"hash": "98b8f47cf8fd3852e74b1b2fac1af6a65ae3327e",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-ginza-38b5f8/": {
+"hash": "2c73747cf322e7414666df7c4841606c7e041342",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-juso-14551a/": {
+"hash": "544857761d43a00118901f7d6228798667dcf1ca",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-kamata-93bc53/": {
+"hash": "714992c01d16fed15e2e602eb986349f2b664f75",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-minami-casino-bar-fc885e/": {
+"hash": "2a6012a5b9375bb34d921e0082bcd7120e838410",
+"lastmod": "2026-12-06"
+},
+"/venues/backdoor-shimokita-28b8dc/": {
+"hash": "726deedf872a09cb4eee80b16f232fc68e398a84",
+"lastmod": "2026-12-06"
+},
+"/venues/bar-lounge-05a50c/": {
+"hash": "8c814d0d06a12488ae67f4af129fe115a5195d79",
+"lastmod": "2026-12-06"
+},
+"/venues/bar-slowplay-tokyo-49d99e/": {
+"hash": "92a30172115650e2793290e2024f192fe97f9bb5",
+"lastmod": "2026-12-06"
+},
+"/venues/bd351a/": {
+"hash": "42c5ae2e55c14a5f8d9580ecd2cfe2fa0f2d6179",
+"lastmod": "2026-12-06"
+},
+"/venues/beverly-hills-b4f72a/": {
+"hash": "51e350bf10c7cfde3db5f50a08d64272a2fd1928",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-08474c/": {
+"hash": "4a7c5d2a922ad0c712d9696d8f14bf6d849ca9cf",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-11f9c1/": {
+"hash": "10fcd94eb38cafaede5e3d9932d27f3f2ae21e72",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-23c53c/": {
+"hash": "3900bad2ce4de808d1d31bf16476b64f90427953",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-3234bf/": {
+"hash": "e198a033925147e8cd95f4696e1a95cf33bd0f17",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-3424e2/": {
+"hash": "eab378726741d17b071459624b7358a8df4e25ae",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-4136ca/": {
+"hash": "886cf966feb18bec70fd3154fa60b5c388cff18f",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-4c468d/": {
+"hash": "55355dc1217f197414713e20c2208d7609c832a6",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-8fb183/": {
+"hash": "fe212b5908fa17e91103f73688592722d8301ee4",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-b4042c/": {
+"hash": "1e71d9b94dfc1f738a41792828df606b326863fd",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-casino-28dd9d/": {
+"hash": "ca2a0444d3bdcd7427be3d0f94b3f23a3f77e40e",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-d87b12/": {
+"hash": "4bd230a50df8e2cb6a448c56181c0add98928f7c",
+"lastmod": "2026-12-06"
+},
+"/venues/blow-de0bc8/": {
+"hash": "5f720c7f30b63b7482a595693d3cef1c9859bd39",
+"lastmod": "2026-12-06"
+},
+"/venues/bubble-a14606/": {
+"hash": "33382b34517ba71d729d0e4c915d65455a676662",
+"lastmod": "2026-12-06"
+},
+"/venues/c-s-t-p-akabane-6dd7f4/": {
+"hash": "4cc97e4b0525b88e5618507c5cd5e4d5a86784a0",
+"lastmod": "2026-12-06"
+},
+"/venues/casino-live-tokyo-02b618/": {
+"hash": "6fa49ee46c96a56f0c4f37cf7fa5184fb9880a35",
+"lastmod": "2026-12-06"
+},
+"/venues/casual-poker-room-every-ca002b/": {
+"hash": "4dc17b748796867cfa8ebc94bcb891ef887a12fc",
+"lastmod": "2026-12-06"
+},
+"/venues/cozy-dining-bar-3863b9/": {
+"hash": "d2618a5aca303e0897bcd4bea74739b160ff20c9",
+"lastmod": "2026-12-06"
+},
+"/venues/d-d-poker-c876c8/": {
+"hash": "f04b0209966a9ba36b3a6858d34d24d3edcefd04",
+"lastmod": "2026-12-06"
+},
+"/venues/darts-amusement-bar-liberty-9fea44/": {
+"hash": "d6d0e69146393c348cb13303628fba270e788d49",
+"lastmod": "2026-12-06"
+},
+"/venues/double-belly-buster-f3d874/": {
+"hash": "6f884206fbbc7e590db3f70c5416f028300b8297",
+"lastmod": "2026-12-06"
+},
+"/venues/e7b4cc/": {
+"hash": "3baa0ec4cb706278d50e78e24c5e010f3e1f0236",
+"lastmod": "2026-12-06"
+},
+"/venues/extreme-bar-backdoor-fd2ff7/": {
+"hash": "016b4e9624d8502b8fb2a5c67d742121ea21c8c6",
+"lastmod": "2026-12-06"
+},
+"/venues/f4fe73/": {
+"hash": "e759105a47c1740c0b95c0f3aab5856f9c3dace4",
+"lastmod": "2026-12-06"
+},
+"/venues/f5384c/": {
+"hash": "e3c10e79f5df782cec64a13a671a5ddf6033a5fb",
+"lastmod": "2026-12-06"
+},
+"/venues/family-pot-4818d6/": {
+"hash": "6eb538a3c1602b4acdfa7496c53ab34472616caf",
+"lastmod": "2026-12-06"
+},
+"/venues/family-pot-4bef26/": {
+"hash": "6461ba217bf4062534df5e5ce23819438f251f74",
+"lastmod": "2026-12-06"
+},
+"/venues/family-pot-c3d1b8/": {
+"hash": "c5c91187cb8ea79ab236d2dbc712fcc84d8133b1",
+"lastmod": "2026-12-06"
+},
+"/venues/ffa977/": {
+"hash": "0836b88d9b7ccd366d292e035307fb807a2d8445",
+"lastmod": "2026-12-06"
+},
+"/venues/gigo-poker-96bd19/": {
+"hash": "ec046fba87a6fd952ba1745d11ec3ea82cb7c879",
+"lastmod": "2026-12-06"
+},
+"/venues/gigo-poker-b01cf0/": {
+"hash": "751514e78861a3556eb38e7e8f2c9d2d53eab334",
+"lastmod": "2026-12-06"
+},
+"/venues/gigo-poker-cc8d15/": {
+"hash": "0896ad8cbb883198d19855abeff3da3902c9b0c6",
+"lastmod": "2026-12-06"
+},
+"/venues/giraffe-poker-kamata-a5a5d6/": {
+"hash": "6dd485a3d617fed1f4baedc90ed97d233e47ffee",
+"lastmod": "2026-12-06"
+},
+"/venues/goodgame-poker-live-b870e1/": {
+"hash": "5feba4bd75464f2fc6342c94517bfc72b54669a8",
+"lastmod": "2026-12-06"
+},
+"/venues/goodgame-poker-live-f7beb7/": {
+"hash": "72d5627902e0cb06dbb1d8d8d72f2a8bcd0e98df",
+"lastmod": "2026-12-06"
+},
+"/venues/hatagaya-bar-egg-99b8ef/": {
+"hash": "c43290c03afb5c7a72e0ed0e18ca459d2365b420",
+"lastmod": "2026-12-06"
+},
+"/venues/kitchen-ajito-bar-ring-game-e9747e/": {
+"hash": "446aa4d7e35779e3b14edf45023d20c579c07c47",
+"lastmod": "2026-12-06"
+},
+"/venues/luckraise-a26686/": {
+"hash": "8c3189a549f3466cd875d5c36db447ee1eb4ca8f",
+"lastmod": "2026-12-06"
+},
+"/venues/m-hold-em-db25ca/": {
+"hash": "4a7fb211cacc8526f8ab84df34c7317a608f3372",
+"lastmod": "2026-12-06"
+},
+"/venues/musashi-poker-room-8970a3/": {
+"hash": "a6755d0f4b541b800f7ae0d5068a40172c637e7b",
+"lastmod": "2026-12-06"
+},
+"/venues/musashi-poker-room-f0f5ab/": {
+"hash": "a5e3ca09d0aa5c909dcf8b1d5c5ddaf18a1602ed",
+"lastmod": "2026-12-06"
+},
+"/venues/nine-three-e1d9bf/": {
+"hash": "bd384a844f2d0359fb350a4d4a3db043366cb364",
+"lastmod": "2026-12-06"
+},
+"/venues/no-limit-poker-bar-96cdaa/": {
+"hash": "eec97feca4dcfd6d27bfd0ee73525d03a7fe2f10",
+"lastmod": "2026-12-06"
+},
+"/venues/ojarumaru-6959ce/": {
+"hash": "8b5dfd63d9d230571c118b0a16168b35eb52a3e8",
+"lastmod": "2026-12-06"
+},
+"/venues/phome-22b400/": {
+"hash": "07b7c4d28e1ba58ea64732b4c67444bbf5008dbb",
+"lastmod": "2026-12-06"
+},
+"/venues/phome-feb948/": {
+"hash": "ebfd3b1b4c76069c608d1d6f3e11b7d3628a5e85",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-blucky-ed09b0/": {
+"hash": "2ba09799eac579198cd5ca3c7a321cb9ae587da8",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-fratz-ec00af/": {
+"hash": "5717e327da703ebd140b8cdcbdc383c163c17027",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-huck-df45b9/": {
+"hash": "e35daca48c7a0530f9a4adc35dbc4023be5f3d27",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-ludens-osaka-d254d8/": {
+"hash": "88f8ee1ab7834a669b3842639d9d89e420b4261a",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-seven-deuce-3398b5/": {
+"hash": "6f4c2b12062b4cc76b9ff040481f21a8cf3ad2e7",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-bar-unknown-9b16c2/": {
+"hash": "784bd91cd3a12531ae91b8ac779e7ec2ce693430",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-cafe-nami-1745d9/": {
+"hash": "84f6a0ac13d9d516fd59831087d95392a2016f20",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-f8af5e/": {
+"hash": "979dfcdea3f53b34fe4d3807cfb2e23eba2713ff",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-live-osaka-de7a35/": {
+"hash": "8dcb975850e8893238780ba4490926bfe6487d60",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-room-crazy-time-f6cf35/": {
+"hash": "6e9f6fd145599182b0d42ace64fd947d8fb53b61",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-room-in-push-dee52b/": {
+"hash": "24dbb6af584632cc8e7532db45031e58c5546f91",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-shisha-217851/": {
+"hash": "13bf9436f8a19228b6aef8038b5562ce88facdcc",
+"lastmod": "2026-12-06"
+},
+"/venues/poker-spot-white-3ba07c/": {
+"hash": "f52550e49e7f4f0207f7cdeefcc82a4e742ec26b",
+"lastmod": "2026-12-06"
+},
+"/venues/pokerbaraa-9fa978/": {
+"hash": "5d0d86e5a2dbaae410c130b52a2def6cbd88dbe0",
+"lastmod": "2026-12-06"
+},
+"/venues/pokerpark-108f95/": {
+"hash": "57d8a0b71a4d2f40f83607db96b28451eca5f243",
+"lastmod": "2026-12-06"
+},
+"/venues/pokerroom-p3-0c1776/": {
+"hash": "0181c12e15edb340e290101e06e0d047a315cc3d",
+"lastmod": "2026-12-06"
+},
+"/venues/pokerroom-p3-f87e01/": {
+"hash": "a7230464ff52610c66c591ae1699ef62444b90da",
+"lastmod": "2026-12-06"
+},
+"/venues/pool-darts-edge-7f81ca/": {
+"hash": "742bcb5d089ed5cbf70f824df72e1fb0c89d71fe",
+"lastmod": "2026-12-06"
+},
+"/venues/pool-darts-poker-bar-side-af4168/": {
+"hash": "c0f746ce72b6abbb8584bf0e1479205a8aeee4f7",
+"lastmod": "2026-12-06"
+},
+"/venues/queens-amusement-poker-bar-760847/": {
+"hash": "57d71a71a267024a639a50d9dcdc21cedde2df45",
+"lastmod": "2026-12-06"
+},
+"/venues/rabbit-hold-em-e0e293/": {
+"hash": "0f2d09ea95e7116624d24b404e7c87bd234e1cdb",
+"lastmod": "2026-12-06"
+},
+"/venues/roots-osaka-poker-room-6053a7/": {
+"hash": "8771195285fa53c0a58fa2866d7987e8f2ed59a5",
+"lastmod": "2026-12-06"
+},
+"/venues/roots-shibuya-d0cb79/": {
+"hash": "520d8ccfe835d0dfbddfb02ab90523d9332c7ec2",
+"lastmod": "2026-12-06"
+},
+"/venues/seed-by-ab9973/": {
+"hash": "d7e633ba7c550045ae7ed28dbbd043d8cb4c8c4a",
+"lastmod": "2026-12-06"
+},
+"/venues/shibuya-de-poker-1cbcbc/": {
+"hash": "29fbca00b7e4addfa204b32341632a2a35f578f8",
+"lastmod": "2026-12-06"
+},
+"/venues/starry-eye-d03bac/": {
+"hash": "21015bc60b57d225563dd9dd9020537609ae077d",
+"lastmod": "2026-12-06"
+},
+"/venues/tem-s-tokyo-15abdd/": {
+"hash": "45e95c4eabf2b38e3e811d18036124bc8dd89056",
+"lastmod": "2026-12-06"
+},
+"/venues/the-crown-c68e0f/": {
+"hash": "860d6f6c948ffa8d495350fe9ff071a63974682f",
+"lastmod": "2026-12-06"
+},
+"/venues/zeal-amusment-poker-bar-e3a487/": {
+"hash": "08597f8f9f598bce42ee6701d7e03bfe52b55255",
+"lastmod": "2026-12-06"
+}
+}

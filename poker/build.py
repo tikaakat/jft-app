@@ -289,8 +289,26 @@ def breadcrumb_ld(path, title):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": lst}, ensure_ascii=False) + "</script>"
 
 
-def page(path, title, desc, body, extra_head="", hero=""):
+NOINDEX = set()      # 検索に出さないページ（中身の薄いページ。リンクは残す）
+PAGE_HASH = {}       # ページの中身のハッシュ（サイトマップの lastmod を、中身が変わった日にするため）
+
+
+def official_feats(v):
+    """店の公式サイトで確かめた特徴（掲載サイト由来の禁煙・深夜営業は数えない）"""
+    return set(v.get("features", [])) - {"nonsmoking", "late_night"} if v.get("features_checked_on") else set()
+
+
+def thin_list(lst):
+    """区・駅・地区のページが薄いか：店が 5 店未満、または公式サイトで特徴を確かめた店が 2 店未満"""
+    return len(lst) < 5 or sum(1 for v in lst if len(official_feats(v)) >= 2) < 2
+
+
+def page(path, title, desc, body, extra_head="", hero="", noindex=False):
     full = f"{title} | {SITE_NAME}" if not title.startswith(SITE_NAME) else title
+    PAGE_HASH[path] = hashlib.sha1((title + "\n" + desc + "\n" + body).encode()).hexdigest()
+    if noindex:
+        NOINDEX.add(path)
+        extra_head = '<meta name="robots" content="noindex,follow">' + extra_head
     extra_head = breadcrumb_ld(path, title) + extra_head
     if path == "/":
         extra_head += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/", "inLanguage": "ja"}, ensure_ascii=False) + "</script>"
@@ -463,7 +481,17 @@ def main():
     for f in (ROOT / "static").glob("*"):
         shutil.copy(f, OUT / f.name)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
-    urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{checked}</lastmod></url>" for p in paths)
+    # lastmod は、ページの中身（題名・説明・本文）が前回の記録から変わった日。記録は data/page_lastmod.json に残す
+    lm_file = ROOT / "data/page_lastmod.json"
+    lm = json.loads(lm_file.read_text()) if lm_file.exists() else {}
+    for p in paths:
+        h = PAGE_HASH.get(p)
+        if p not in lm or lm[p]["hash"] != h:
+            lm[p] = {"hash": h, "lastmod": TODAY}
+    lm_file.write_text(json.dumps(dict(sorted(lm.items())), ensure_ascii=False, indent=0))
+    indexed = [p for p in paths if p not in NOINDEX and p != "/404/"]
+    urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{lm[p]['lastmod']}</lastmod></url>" for p in indexed)
+    print(f"sitemap: {len(indexed)} pages, noindex: {len(NOINDEX)} pages")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     print(f"built {len(paths)} pages -> {OUT}")
 
@@ -644,7 +672,7 @@ def area_pages(paths, vs):
         b = f"""<p class="crumb"><a href="/tokyo/">東京のポーカー店ガイド</a> › {h[1]}</p><h1>{h[1]}のポーカー店</h1>
 <p class="lead">{h[1]}駅の周辺にあるアミューズメントポーカーの店 {len(lst)} 店。初心者講習やトーナメントなどの特徴で絞り込めます。</p>
 {filter_ui(show_area=False, counts=fi)}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in lst)}</div></section>"""
-        paths.append(page(f"/tokyo/area/{slug}/", f"{h[1]}のポーカー店（{len(lst)}店）", f"{h[1]}周辺のアミューズメントポーカーの店 {len(lst)} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(lst)))
+        paths.append(page(f"/tokyo/area/{slug}/", f"{h[1]}のポーカー店（{len(lst)}店）", f"{h[1]}周辺のアミューズメントポーカーの店 {len(lst)} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(lst), noindex=thin_list(lst)))
     return '<div class="areachips">' + "".join(links) + "</div>"
 
 
@@ -679,7 +707,7 @@ def tokyo_pages(paths):
 <p class="lead">{len(by[w])} 店。特徴で絞り込めます。</p>
 {filter_ui(show_area=False, counts={k: sum(1 for v in by[w] if k in v.get("features", [])) for k, _, _ in FEATS})}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in by[w])}</div></section>"""
         hint = TOKYO_WARD_HINT.get(w)
-        paths.append(page(f"/tokyo/{WARDS[w]}/", f"{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(by[w])}店）", f"{w}のアミューズメントポーカーの店 {len(by[w])} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(by[w])))
+        paths.append(page(f"/tokyo/{WARDS[w]}/", f"{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(by[w])}店）", f"{w}のアミューズメントポーカーの店 {len(by[w])} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(by[w]), noindex=thin_list(by[w])))
 
 
 def event_pages(paths, evs, checked):
@@ -770,7 +798,7 @@ def osaka_pages(paths):
         b = f"""<p class="crumb"><a href="/osaka/">大阪のポーカー店ガイド</a> › {h[1]}</p><h1>{h[1]}のポーカー店</h1>
 <p class="lead">{h[1]}の周辺にあるアミューズメントポーカーの店 {len(lst)} 店。</p>
 {filter_ui(show_area=False, counts=fi)}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in lst)}</div></section>"""
-        paths.append(page(f"/osaka/area/{slug}/", f"{h[1]}のポーカー店（{len(lst)}店）", f"大阪・{h[1]}周辺のアミューズメントポーカーの店 {len(lst)} 店。初心者講習、トーナメント、リングゲームなどの特徴と場所。", b, venue_jsonld(lst)))
+        paths.append(page(f"/osaka/area/{slug}/", f"{h[1]}のポーカー店（{len(lst)}店）", f"大阪・{h[1]}周辺のアミューズメントポーカーの店 {len(lst)} 店。初心者講習、トーナメント、リングゲームなどの特徴と場所。", b, venue_jsonld(lst), noindex=thin_list(lst)))
     byw = {}
     for v in vs: byw.setdefault(v["ward"], []).append(v)
     for w, lst in byw.items():
@@ -779,7 +807,7 @@ def osaka_pages(paths):
         b = f"""<p class="crumb"><a href="/osaka/">大阪のポーカー店ガイド</a> › {w}</p><h1>大阪市{w}のポーカー店</h1><p class="lead">{len(lst)} 店。特徴で絞り込めます。</p>
 {filter_ui(show_area=False, counts=fi)}<section class="group"><div class="vgrid">{"".join(venue_card(v) for v in lst)}</div></section>"""
         hint = OSAKA_WARD_HINT.get(w)
-        paths.append(page(f"/osaka/{OSAKA_WARDS[w]}/", f"大阪市{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(lst)}店）", f"大阪市{w}のアミューズメントポーカーの店 {len(lst)} 店。特徴と場所。", b, venue_jsonld(lst)))
+        paths.append(page(f"/osaka/{OSAKA_WARDS[w]}/", f"大阪市{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(lst)}店）", f"大阪市{w}のアミューズメントポーカーの店 {len(lst)} 店。特徴と場所。", b, venue_jsonld(lst), noindex=thin_list(lst)))
     fc = {k: sum(1 for v in vs if k in v.get("features", [])) for k, _, _ in FEATS}
     groups = "".join(f'<section class="group"><h2><a href="/osaka/{OSAKA_WARDS[w]}/">{w}</a><span class="muted">（{len(byw[w])} 店）</span></h2><div class="vgrid">{"".join(venue_card(v) for v in byw[w])}</div></section>'
                      for w in sorted(byw, key=lambda w: -len(byw[w])) if w in OSAKA_WARDS)
@@ -842,7 +870,7 @@ def venue_pages(paths, cities):
 <p><a href="{ward_url}">{v["ward"]}のポーカー店の一覧へ</a></p>"""
             ttl = f'{v["name"]}｜{v["ward"]}{"（" + area.split("・")[0] + "）" if area else ""}のポーカー店（営業時間・特徴）'
             desc = f'{city}{v["ward"]}の{kind}「{v["name"]}」の場所、営業時間、{("、".join(feats[:3]) + "などの特徴") if feats else "特徴"}。出典と確認日付き。'
-            paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v])))
+            paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v]), noindex=len(official_feats(v)) < 2))
 
 
 def calendar_page(paths, evs, checked):
