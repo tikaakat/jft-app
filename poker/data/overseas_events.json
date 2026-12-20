@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-14",
+ "checked_on": "2026-12-21",
  "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり）",
  "events": [
   {
@@ -222,6 +222,19 @@
    "source_name": "主催者（PokerStars LIVE Manila）の発表"
   },
   {
+   "name": "Triton Poker Series 2027（済州）",
+   "country": "KR",
+   "city": "済州",
+   "venue": "LES A Casino（済州神話ワールド）",
+   "start": "2027-02-25",
+   "end": "2027-03-20",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://www.tritonpokerseries.com/en-US/news/headlines/two-familiar-favorites-and-a-mystery-new-location-as-triton-reveals-2027-schedule",
+   "source_name": "主催者（Triton）の発表",
+   "memo": "Triton ONE は 2/25〜3/7、Super High Roller Series は 3/7〜3/20。参加費が非常に高いハイローラー向けの大会。イベントの一覧は未発表"
+  },
+  {
    "name": "WPT LAPC Championship 2027",
    "country": "US",
    "city": "ロサンゼルス",
@@ -246,19 +259,6 @@
    "source": "https://www.globalpokerindex.com/tournaments/2026/macau/mpt-macau-poker-open-2026-80486/",
    "memo": "2026 年は 3/20〜29、メイン HKD 12,000",
    "source_name": "Global Poker Index（大会のデータベース）"
-  },
-  {
-   "name": "Triton Poker Series 2027（済州）",
-   "country": "KR",
-   "city": "済州",
-   "venue": null,
-   "start": "2027-03",
-   "end": null,
-   "main_buyin": null,
-   "status": "expected",
-   "source": "https://www.pokernews.com/news/2025/12/triton-poker-2026-schedule-10th-anniversary-50208.htm",
-   "source_name": "2026 年の実績からの見込み",
-   "memo": "2026 年は 3/5〜4/1 に済州で開催。2026 年の日程は前年 12 月に発表された。参加費が非常に高いハイローラー向けの大会"
   },
   {
    "name": "WSOP Europe 2027",
@@ -336,6 +336,19 @@
    "source_name": "主催者（WSOP）の発表"
   },
   {
+   "name": "Triton Poker Series 2027（モンテネグロ）",
+   "country": "ME",
+   "city": "ブドヴァ",
+   "venue": "Maestral Resort & Casino",
+   "start": "2027-05-09",
+   "end": "2027-05-24",
+   "main_buyin": null,
+   "status": "official",
+   "source": "https://www.tritonpokerseries.com/en-US/news/headlines/two-familiar-favorites-and-a-mystery-new-location-as-triton-reveals-2027-schedule",
+   "source_name": "主催者（Triton）の発表",
+   "memo": "Super High Roller Series のみ（参加費が非常に高い大会）"
+  },
+  {
    "name": "Macau Poker Classic 2027",
    "country": "MO",
    "city": "マカオ",
@@ -356,10 +369,10 @@
    "start": "2027-08-11",
    "end": "2027-08-22",
    "main_buyin": null,
-   "status": "official",
+   "status": "conflict",
    "source": "https://www.theasianpokertour.com/",
    "source_name": "主催者（APT）のサイト",
-   "memo": "保証額の合計 15 億ウォン。2026 年 10 月の日程発表には無く、その後に主催者のサイトに掲載された"
+   "memo": "主催者のサイトに 8/11〜8/22 と掲載されたが、2026 年 10 月の日程発表には無く、報道では 2027 年の日程から外れたとされる。情報が食い違うため要確認"
   },
   {
    "name": "WPT（名称未発表）Taiwan",

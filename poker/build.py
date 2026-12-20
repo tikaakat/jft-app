@@ -19,14 +19,14 @@ REGIONS = {
 }
 COUNTRY = {"KR": ("韓国", "KR"), "TW": ("台湾", "TW"), "PH": ("フィリピン", "PH"), "MO": ("マカオ", "MO"), "US": ("アメリカ", "US"),
            "FR": ("フランス", "EU"), "MC": ("モナコ", "EU"), "ES": ("スペイン", "EU"), "MT": ("マルタ", "EU"), "CZ": ("チェコ", "EU"),
-           "KH": ("カンボジア", None), "BS": ("バハマ", None), "AU": ("オーストラリア", None), "DO": ("ドミニカ共和国", None)}
+           "KH": ("カンボジア", None), "BS": ("バハマ", None), "AU": ("オーストラリア", None), "DO": ("ドミニカ共和国", None), "ME": ("モンテネグロ", None)}
 
 
 def region_of(e): return COUNTRY[e["country"]][1]
 
 
 CITY_ALIAS = {"済州": "済州・チェジュ", "仁川": "仁川・インチョン", "台北": "台北", "マニラ": "マニラ", "マカオ": "マカオ", "ラスベガス": "ラスベガス",
-              "プラハ": "プラハ", "パリ": "パリ", "モナコ": "モナコ", "バルセロナ": "バルセロナ", "マルタ": "マルタ", "プノンペン": "プノンペン", "メルボルン": "メルボルン"}
+              "プラハ": "プラハ", "パリ": "パリ", "モナコ": "モナコ", "バルセロナ": "バルセロナ", "マルタ": "マルタ", "プノンペン": "プノンペン", "メルボルン": "メルボルン", "ブドヴァ": "ブドヴァ"}
 TOKYO_WARD_HINT = {"新宿区": "歌舞伎町・高田馬場", "渋谷区": "渋谷・恵比寿", "港区": "六本木・新橋・赤坂", "豊島区": "池袋・大塚", "千代田区": "秋葉原・神田",
                    "中央区": "銀座・日本橋", "台東区": "上野・浅草", "品川区": "五反田・大井町", "大田区": "蒲田", "江東区": "亀戸", "墨田区": "錦糸町",
                    "中野区": "中野", "杉並区": "高円寺・荻窪", "北区": "赤羽・十条", "足立区": "北千住・竹ノ塚", "葛飾区": "新小岩・金町", "江戸川区": "葛西・小岩",
@@ -36,7 +36,7 @@ OSAKA_WARD_HINT = {"北区": "梅田・北新地・天満", "中央区": "心斎
 
 
 NAME_KANA = [("Manila Megastack", "マニラ・メガスタック"), ("Manila Super Series", "マニラ・スーパーシリーズ"), ("Okada Manila Millions", "オカダ・マニラ・ミリオンズ"),
-             ("Aussie Millions", "オージー・ミリオンズ"), ("Triton", "トライトン"), ("Macau Poker Classic", "マカオ・ポーカー・クラシック"),
+             ("Aussie Millions", "オージー・ミリオンズ"), ("Triton", "トライトン"), ("Montenegro", "モンテネグロ"), ("Macau Poker Classic", "マカオ・ポーカー・クラシック"),
              ("Samurai Circuit", "サムライサーキット"), ("Jeju", "チェジュ"), ("Incheon", "インチョン"), ("Taipei", "台北"), ("Cambodia", "カンボジア"), ("Monte-Carlo", "モンテカルロ"),
              ("Barcelona", "バルセロナ"), ("Paris", "パリ"), ("Prague", "プラハ"), ("Malta", "マルタ"), ("Taiwan", "台湾")]
 
@@ -70,9 +70,24 @@ def tour_of(e):
     return next((t for t in TOURS if t[3](n)), None)
 
 
-def event_slug(e):
+EVENT_SLUGS = {}  # 大会名 → ページの住所。同じ住所になる大会は、後のものに国の記号を付ける
+
+
+def _base_slug(e):
     b = re.sub(r"[^a-z0-9]+", "-", e["name"].lower()).strip("-")
     return b if re.search(r"20\d\d", b) else f'{b}-{e["start"][:4]}'
+
+
+def assign_event_slugs(evs):
+    used = set()
+    for e in evs:
+        sl = _base_slug(e)
+        if sl in used: sl = f'{sl}-{e["country"].lower()}'
+        used.add(sl); EVENT_SLUGS[e["name"]] = sl
+
+
+def event_slug(e):
+    return EVENT_SLUGS.get(e["name"]) or _base_slug(e)
 
 
 COUNTRY_BRIEF = {
@@ -411,6 +426,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     checked, evs = load_events()
+    assign_event_slugs(evs)
     paths = []
 
     upcoming = [e for e in evs if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
