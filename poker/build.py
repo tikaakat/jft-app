@@ -86,8 +86,29 @@ def assign_event_slugs(evs):
         used.add(sl); EVENT_SLUGS[e["name"]] = sl
 
 
+REDIRECTS = {}      # 終わった大会のページ → 同じシリーズの次回のページ（301）
+REDIRECTED = {}     # 大会名 → 転送先の大会名
+
+
+def series_next(e, evs):
+    """同じシリーズ（名前の最初の 2 語が同じ）の、まだ終わっていない次回の大会"""
+    pre = " ".join(e["name"].lower().split()[:2])
+    return next((x for x in evs if x is not e and x["name"].lower().startswith(pre) and x["start"] > e["start"]
+                 and (x.get("end") or x["start"]) >= TODAY[:len(x.get("end") or x["start"])]), None)
+
+
+def assign_redirects(evs):
+    for e in evs:
+        if len(e.get("end") or "") == 10 and e["end"] < TODAY:
+            nxt = series_next(e, evs)
+            if nxt:
+                REDIRECTS[f"/events/{EVENT_SLUGS[e['name']]}/"] = f"/events/{EVENT_SLUGS[nxt['name']]}/"
+                REDIRECTED[e["name"]] = nxt["name"]
+
+
 def event_slug(e):
-    return EVENT_SLUGS.get(e["name"]) or _base_slug(e)
+    name = REDIRECTED.get(e["name"], e["name"])
+    return EVENT_SLUGS.get(name) or _base_slug(e)
 
 
 COUNTRY_BRIEF = {
@@ -289,6 +310,10 @@ def jsonld(evs):
     return '<script type="application/ld+json">' + json.dumps(items, ensure_ascii=False) + "</script>"
 
 
+ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "ポーカー旅",
+    "alternateName": "ポーカー旅 編集部", "url": BASE_URL + "/", "logo": BASE_URL + "/og.png",
+    "description": "海外のポーカー大会の日程と、日本から参加するための入国・お金・税金の情報を、公式発表と公的機関の情報で確かめて掲載する情報サイト。",
+    "contactPoint": {"@type": "ContactPoint", "contactType": "訂正・掲載・通報の窓口", "url": BASE_URL + "/contact/", "availableLanguage": "Japanese"}}, ensure_ascii=False) + "</script>"
 SECTIONS = {"events": ("世界の大会", "/"), "tours": ("ツアー", "/"), "guide": ("遠征ガイド", "/guide/"), "tokyo": ("東京のポーカー店", "/tokyo/"),
             "osaka": ("大阪のポーカー店", "/osaka/"), "venues": ("日本の店", "/japan/")}
 
@@ -324,7 +349,7 @@ def page(path, title, desc, body, extra_head="", hero="", noindex=False):
     if noindex:
         NOINDEX.add(path)
         extra_head = '<meta name="robots" content="noindex,follow">' + extra_head
-    extra_head = breadcrumb_ld(path, title) + extra_head
+    extra_head = breadcrumb_ld(path, title) + ORG_LD + extra_head
     if path == "/":
         extra_head += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/", "inLanguage": "ja"}, ensure_ascii=False) + "</script>"
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
@@ -336,7 +361,7 @@ def page(path, title, desc, body, extra_head="", hero="", noindex=False):
 <div class="topbar"><header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--felt)"/><circle cx="16" cy="16" r="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2.2"/><path d="M16 8c-3 3.6-6 5.6-6 8.4a3.2 3.2 0 0 0 5.2 2.5L14.4 23h3.2l-.8-4.1a3.2 3.2 0 0 0 5.2-2.5C22 13.6 19 11.6 16 8z" fill="var(--onfelt)"/></svg>{SITE_NAME}</a><nav><a href="/">世界の大会</a><a href="/calendar/">カレンダー</a><a href="/guide/">遠征ガイド</a><a href="/japan/">日本の店</a><a href="/legal/">法律と掲載ルール</a></nav></header></div>{hero}
 <main>{body}</main>
 <footer>掲載内容は確認日時点のものです。参加や支払いの前に、必ず主催者と政府の公式情報を確認してください。
-このサイトはオンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>・<a href="/guide/legal-faq/">ポーカーは違法？</a>）。<a href="/about/">編集方針</a>・<a href="/owners/">店主の方へ</a>・<a href="/contact/">お問い合わせ・通報</a>・<a href="/privacy/">個人情報の扱い</a><br>© {SITE_NAME}</footer></body></html>"""
+このサイトはオンラインポーカー・オンラインカジノを案内しません（<a href="/legal/">法律と掲載ルール</a>・<a href="/guide/legal-faq/">ポーカーは違法？</a>）。<a href="/about/">編集方針</a>・<a href="/owners/">店主の方へ</a>・<a href="/contact/">お問い合わせ・通報</a>・<a href="/privacy/">個人情報の扱い</a><br>運営：ポーカー旅 編集部（<a href="/about/">運営者と確認の方法</a>）　© {SITE_NAME}</footer></body></html>"""
     dest = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc)
@@ -427,6 +452,8 @@ def main():
         shutil.rmtree(OUT)
     checked, evs = load_events()
     assign_event_slugs(evs)
+    assign_redirects(evs)
+    (ROOT / "src/redirects.json").write_text(json.dumps(REDIRECTS, ensure_ascii=False, indent=1))
     paths = []
 
     upcoming = [e for e in evs if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
@@ -726,12 +753,29 @@ def tokyo_pages(paths):
         paths.append(page(f"/tokyo/{WARDS[w]}/", f"{w}{'（' + hint + '）' if hint else ''}のポーカー店（{len(by[w])}店）", f"{w}のアミューズメントポーカーの店 {len(by[w])} 店。初心者講習、トーナメント、リングゲーム、飲み放題、禁煙などの特徴と場所。", b, venue_jsonld(by[w]), noindex=thin_list(by[w])))
 
 
+FX = json.loads((ROOT / "data/fx.json").read_text())
+
+
+def yen_text(buyin):
+    m = re.match(r"([A-Z]{3})\s*([\d,]+)", buyin or "")
+    if not m or m.group(1) not in FX["per_jpy"]: return ""
+    cur, amt = m.group(1), int(m.group(2).replace(",", ""))
+    yen = amt / FX["per_jpy"][cur]
+    rate = 1 / FX["per_jpy"][cur]
+    r = f"{rate:,.0f}" if rate >= 10 else (f"{rate:.2f}" if rate >= 0.1 else f"{rate:.3f}")
+    return f"約 {round(yen, -3):,.0f} 円（1 {cur} = {r} 円で換算。{FX['source']}、{FX['date']}）"
+
+
 def event_pages(paths, evs, checked):
+    byname = {x["name"]: x for x in evs}
     for e in evs:
+        if e["name"] in REDIRECTED: continue  # 次回のページへ 301 で転送する
         label, cls = STATUS[e["status"]]
         reg = region_of(e); cname = COUNTRY[e["country"]][0]
         rows = [("日程", fmt_date(e)), ("場所", " / ".join(x for x in [cname, e.get("city"), e.get("venue")] if x)),
                 ("メインの参加費", e.get("main_buyin") or "未発表または未確認")]
+        yt = yen_text(e.get("main_buyin"))
+        if yt: rows.append(("円換算（目安）", yt))
         dl = "".join(f"<dt>{k}</dt><dd>{html.escape(v)}</dd>" for k, v in rows)
         memo = f'<p class="muted small">{html.escape(e["memo"])}</p>' if e.get("memo") else ""
         brief = REGION_BRIEF.get(reg) or COUNTRY_BRIEF.get(e["country"])
@@ -759,8 +803,12 @@ def event_pages(paths, evs, checked):
                                "details": f"{BASE_URL}/events/{event_slug(e)}/（ポーカー旅）", "location": ", ".join(x for x in [e.get("venue"), e.get("city"), COUNTRY[e["country"]][0]] if x)})
             cal = f'<p><a class="btn" href="https://calendar.google.com/calendar/render?{html.escape(q)}" rel="nofollow noopener" target="_blank">Google カレンダーに追加</a></p>'
         tour_link = f'<p class="muted small">ツアー：<a href="/tours/{tour[0]}/">{tour[1]}の日程一覧</a></p>' if tour else ""
+        sib = byname.get(e.get("sibling") or "")
+        month = f'{int(e["start"][5:7])}月' if len(e["start"]) >= 7 else ""
+        sib_html = (f'<p class="callout">この大会は<b>{e["start"][:4]}年{month}開催</b>です。名前の似た別の大会：'
+                    f'<a href="/events/{event_slug(sib)}/">{html.escape(sib["name"])}</a>（{fmt_date(sib)}）</p>') if sib else ""
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
-<h1>{html.escape(e["name"])}</h1>{banner}{tour_link}
+<h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
@@ -771,10 +819,10 @@ def event_pages(paths, evs, checked):
         place = CITY_ALIAS.get(e.get("city") or "", e.get("city") or "")
         kana = kana_of(e["name"])
         where = cname + ("・" + place if place and place != cname else "")
-        ttl = f'{e["name"]}{"（" + kana + "）" if kana and kana not in place and "（" not in e["name"] else ""} 日程 {short_date(e)}｜{where}'
+        ttl = f'{e["name"]}{"（" + month + "開催）" if sib else ""}{"（" + kana + "）" if kana and not sib and kana not in place and "（" not in e["name"] else ""} 日程 {short_date(e)}｜{where}'
         buy = f'メインの参加費 {e["main_buyin"]}。' if e.get("main_buyin") else ""
         desc = f'{e["name"]}は{fmt_date(e)}、{where}で開催（{label}）。{buy}日本から参加する前に確認すること（入国、お金、税金）も掲載。'
-        paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e])))
+        paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e]), noindex=ended))
 
 
 OSAKA_WARDS = {"北区": "kita", "都島区": "miyakojima", "福島区": "fukushima", "此花区": "konohana", "中央区": "chuo", "西区": "nishi", "港区": "minato",
@@ -851,7 +899,7 @@ def tour_pages(paths, evs, checked):
         lst = [e for e in evs if tour_of(e) and tour_of(e)[0] == slug]
         if not lst: continue
         up = [e for e in lst if (e.get("end") or e["start"]) >= TODAY[:len(e.get("end") or e["start"])]]
-        past = [e for e in lst if e not in up]
+        past = [e for e in lst if e not in up and e["name"] not in REDIRECTED]
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › ツアー</p><h1>{html.escape(label)}の日程一覧</h1>
 <p class="lead">{html.escape(label)}の今後の大会 {len(up)} 件。日程、場所、メインの参加費と確かさ（公式発表・第三者情報・見込み）を、確認日 {checked} の時点でまとめています。</p>
 <div class="evcards">{"".join(EVCARD(e) for e in up)}</div>

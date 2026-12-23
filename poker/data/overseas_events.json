@@ -121,7 +121,8 @@
    "main_buyin": null,
    "status": "official",
    "source": "https://www.worldpokertour.com/article/special-event-presented-by-pokertalk-wpt-prime-taiwan-returns-to-ctp-in-january-2027",
-   "source_name": "主催者（WPT）の発表"
+   "source_name": "主催者（WPT）の発表",
+   "sibling": "WPT（名称未発表）Taiwan"
   },
   {
    "name": "KPC Poker Jeju 2027",
@@ -158,7 +159,8 @@
    "main_buyin": "KRW 2,200,000（保証 22 億ウォン）",
    "status": "official",
    "source": "https://www.theasianpokertour.com/news/asian-poker-tour-unveils-2027-schedule",
-   "source_name": "主催者（APT）の発表"
+   "source_name": "主催者（APT）の発表",
+   "sibling": "APT Jeju 2027"
   },
   {
    "name": "Manila Super Series 25",
@@ -384,7 +386,8 @@
    "main_buyin": null,
    "status": "official",
    "source": "https://www.worldpokertour.com/article/special-event-presented-by-pokertalk-wpt-prime-taiwan-returns-to-ctp-in-january-2027",
-   "source_name": "主催者（WPT）の発表"
+   "source_name": "主催者（WPT）の発表",
+   "sibling": "WPT Prime Taiwan"
   },
   {
    "name": "EPT Barcelona 2027",
@@ -433,7 +436,8 @@
    "main_buyin": null,
    "status": "official",
    "source": "https://www.theasianpokertour.com/news/asian-poker-tour-unveils-2027-schedule",
-   "source_name": "主催者（APT）の発表"
+   "source_name": "主催者（APT）の発表",
+   "sibling": "APT Jeju Classic 2027"
   },
   {
    "name": "APT Championship 2027",

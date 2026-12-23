@@ -2,6 +2,7 @@
 // 送られた内容は Cloudflare Email Routing で運営者のメールに転送する。
 // 宛先のアドレスは、Cloudflare の画面で設定する秘密の変数 TO_ADDRESS に入れる（リポジトリには書かない）。
 import { EmailMessage } from "cloudflare:email";
+import REDIRECTS from "./redirects.json"; // 終わった大会のページ → 次回のページ（build.py が作る）
 
 const FROM = "form@pokertabi.com";
 const KINDS = ["掲載内容の訂正", "掲載の追加", "掲載の削除", "違法・グレーの疑いの通報", "その他"];
@@ -74,6 +75,8 @@ export default {
       url.protocol = "https:"; url.hostname = "pokertabi.com";
       return Response.redirect(url.toString(), 301);
     }
+    const key = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+    if (REDIRECTS[key]) return Response.redirect(new URL(REDIRECTS[key], url).toString(), 301);
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
       return handleContact(request, env);

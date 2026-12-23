@@ -1,23 +1,23 @@
 {
 "/": {
-"hash": "8f3af558f836251f2757d617ad6e3f7b13017c48",
-"lastmod": "2026-12-21"
+"hash": "74cd961a74c94fa152a138cd5c1cb0a9c94142d2",
+"lastmod": "2026-12-23"
 },
 "/about/": {
-"hash": "09ba049b315dded69930d8fad7df90fb681157e3",
-"lastmod": "2026-11-26"
+"hash": "346eddd4930a9a9421b7933cddae13b4dc37cc24",
+"lastmod": "2026-12-23"
 },
 "/calendar/": {
-"hash": "a30b583b3d19b2ab4c901c28c58a8c54312df3dc",
-"lastmod": "2026-12-21"
+"hash": "aae6a7da6b3b86fea992c09c07bf2046b59d7a9a",
+"lastmod": "2026-12-23"
 },
 "/contact/": {
 "hash": "13b122098e6ed8e8b5306950efceabfa9418bf7b",
 "lastmod": "2026-11-26"
 },
 "/events/ajpc-samurai-circuit-incheon-2026/": {
-"hash": "ac3ef046dca4bd20e2a3906ddbd83153dae6a0ff",
-"lastmod": "2026-12-21"
+"hash": "1b5054f1af26a68024e1505da5d9d62894d02c02",
+"lastmod": "2026-12-23"
 },
 "/events/apt-championship-2027/": {
 "hash": "31fa7cace2410dcb53e0401eed04f3da9048c1b6",
@@ -28,12 +28,12 @@
 "lastmod": "2026-12-21"
 },
 "/events/apt-jeju-2027/": {
-"hash": "3e7d1c8e72d544b827fc1cb6c5c48d813fa6d6e5",
-"lastmod": "2026-12-21"
+"hash": "72062647c838ade7213c2f26bab810b4d9fc8efa",
+"lastmod": "2026-12-23"
 },
 "/events/apt-jeju-classic-2027/": {
-"hash": "6177ce80a47aaaf9f2128728959efde637dedfb6",
-"lastmod": "2026-12-21"
+"hash": "eda0fdca714bceb548ffdd70f361d151e173c012",
+"lastmod": "2026-12-23"
 },
 "/events/apt-taipei-2027/": {
 "hash": "f62a4cf9df74812088e4075cb18496ac99d88a93",
@@ -44,32 +44,32 @@
 "lastmod": "2026-12-21"
 },
 "/events/december-special-2026/": {
-"hash": "9e8c1437afdaf59b4abae447e0c1f12f9814b02c",
-"lastmod": "2026-12-21"
+"hash": "bfe622f5978951daf5e14f81c51620117778d540",
+"lastmod": "2026-12-23"
 },
 "/events/ept-barcelona-2027/": {
-"hash": "e79999cf61cbffaa0aeafa332494c40fb61a972d",
-"lastmod": "2026-12-21"
+"hash": "f4d3e2330915d3751750e12b9a0dcf16f472181f",
+"lastmod": "2026-12-23"
 },
 "/events/ept-malta-2027/": {
-"hash": "5bf635eef54cea479ddcda40f6670d2705c842b3",
-"lastmod": "2026-12-21"
+"hash": "f935e457419d43e156e01923a9bb8c37ea84bca8",
+"lastmod": "2026-12-23"
 },
 "/events/ept-monte-carlo-2027/": {
-"hash": "8dd097181840388bbe1e579b514811bd5b737c18",
-"lastmod": "2026-12-21"
+"hash": "f089296283b1f61b6c41a2789a4efbeadae79af9",
+"lastmod": "2026-12-23"
 },
 "/events/ept-paris-2027/": {
-"hash": "7d97e3dd918340962dce5c9655a56c20775da989",
-"lastmod": "2026-12-21"
+"hash": "1a0f66ff83c2015a64a73b6355f02a9788730375",
+"lastmod": "2026-12-23"
 },
 "/events/ept-prague-2026/": {
 "hash": "17ccdc4a085bff94ed6e507366a9ae25b0bbc202",
 "lastmod": "2026-12-21"
 },
 "/events/ept-prague-2027/": {
-"hash": "ebcb919b39fcc19a40d03d5cde501c736cbcc835",
-"lastmod": "2026-12-21"
+"hash": "e542763e715ea8fe630d5f71f1601be1267cad47",
+"lastmod": "2026-12-23"
 },
 "/events/gop-jeju-ii-the-olympus-return-2026/": {
 "hash": "eae680e526cd20a84ce7c45d9cdb91b3b8698451",
@@ -88,12 +88,12 @@
 "lastmod": "2026-12-21"
 },
 "/events/manila-megastack-26-2027/": {
-"hash": "726479b72ac3542de02db03a49ef0d18d7e888d7",
-"lastmod": "2026-12-21"
+"hash": "b2f009bf7bd7444390fe223e03603b5d4e29002c",
+"lastmod": "2026-12-23"
 },
 "/events/manila-super-series-25-2027/": {
-"hash": "1d06fb87cc2f42fede660632338370f545030cf9",
-"lastmod": "2026-12-21"
+"hash": "a314396a358bc5844da01b92f5fa9245b6a40450",
+"lastmod": "2026-12-23"
 },
 "/events/mgm-macau-poker-championship-2027/": {
 "hash": "2ea368b16a642eab73d4fe41508605374c15ddfa",
@@ -104,12 +104,12 @@
 "lastmod": "2026-12-21"
 },
 "/events/okada-manila-millions-2027/": {
-"hash": "507b0a643f08bf6bd237ffc77c02cacf27919608",
-"lastmod": "2026-12-21"
+"hash": "93e5b1ea62899fd40b2736af6c7d9339cf9ca157",
+"lastmod": "2026-12-23"
 },
 "/events/ola-poker-tour-taipei-2026/": {
-"hash": "0a53d2afba8cda570032573fa059b117bd3f4d64",
-"lastmod": "2026-12-21"
+"hash": "af3f6210b37a56460dddab00129d211113f9daa3",
+"lastmod": "2026-12-23"
 },
 "/events/triton-poker-series-2027-me/": {
 "hash": "bb84d8d590fa71317217b414d170334e78edbc1d",
@@ -120,44 +120,44 @@
 "lastmod": "2026-12-21"
 },
 "/events/wpt-cambodia-2027/": {
-"hash": "de38261ac50f0cfcecb5ca2b1bd36c62105564fe",
-"lastmod": "2026-12-21"
+"hash": "6f8d32790e833f1ba3cacae4cf51cbee44393074",
+"lastmod": "2026-12-23"
 },
 "/events/wpt-lapc-championship-2027/": {
-"hash": "1fa66f4ffe872e21072ae5cc941b8085cb4c20d3",
-"lastmod": "2026-12-21"
+"hash": "e19a6aa1d8653f8992a261a74b09bd1247fa3075",
+"lastmod": "2026-12-23"
 },
 "/events/wpt-prime-taiwan-2027/": {
-"hash": "667a85129ae440a9311015c2fa9fa3fce85a8d3b",
-"lastmod": "2026-12-21"
+"hash": "bbf6c8370a7c85fdb4545a66e748467114d1b6c3",
+"lastmod": "2026-12-23"
 },
 "/events/wpt-seminole-hard-rock-poker-showdown-2027/": {
-"hash": "5a934846c95af3523b29230ab1bddf81f3aa97d5",
-"lastmod": "2026-12-21"
+"hash": "9f72e606a0e5dba49925d87b6ada5d5b2fb818ae",
+"lastmod": "2026-12-23"
 },
 "/events/wpt-taiwan-2027/": {
-"hash": "c289aa585ea468d14fe07eb018ae169797450fed",
-"lastmod": "2026-12-21"
+"hash": "ceb6248e4e7014987e756b274cb13416e107a3b3",
+"lastmod": "2026-12-23"
 },
 "/events/wpt-world-championship-2026/": {
-"hash": "33be7cc8e6c25ceb64f076327f7c65a1b28c9949",
-"lastmod": "2026-12-21"
+"hash": "c45da33b51b0586c01148f0872ad9c07c430a6f4",
+"lastmod": "2026-12-23"
 },
 "/events/wsop-2027/": {
-"hash": "f0ee635dcb9661772c33938564e4c57e28af0a03",
-"lastmod": "2026-12-21"
+"hash": "a3d476ecc80df4da3cd3f4370102e90fad19546a",
+"lastmod": "2026-12-23"
 },
 "/events/wsop-circuit-las-vegas-2027-1/": {
 "hash": "30c4290a03db809c2553cf3b49a610bbdf7013d6",
 "lastmod": "2026-12-21"
 },
 "/events/wsop-europe-2027/": {
-"hash": "3ea7e55cb59e1b354f81d997ffaa0a948ec0c096",
-"lastmod": "2026-12-21"
+"hash": "b1515480e138e29e5813470578dd8fd28141b827",
+"lastmod": "2026-12-23"
 },
 "/events/wsop-paradise-2026/": {
-"hash": "3da6a3ddeb06616c2c9e402f37b4aa884a2845df",
-"lastmod": "2026-12-21"
+"hash": "85afa58f244684bc11004210438e802e698b0acd",
+"lastmod": "2026-12-23"
 },
 "/events/wsop-super-circuit-latam-2027/": {
 "hash": "a719451bf6408873629716bdf4e3429d4c6496e5",
@@ -172,8 +172,8 @@
 "lastmod": "2026-11-29"
 },
 "/guide/europe/": {
-"hash": "bcb7742d6a137c9e377cedc323194c8dac008adb",
-"lastmod": "2026-12-06"
+"hash": "af13c2b19f1917ee1aaec19c35ef5610d5f91b2a",
+"lastmod": "2026-12-23"
 },
 "/guide/first-time/": {
 "hash": "17ae5990456ea3aa281a41c6f73e798a4a154252",
@@ -196,8 +196,8 @@
 "lastmod": "2026-12-06"
 },
 "/guide/philippines/": {
-"hash": "1ec2dec3d1e6be899e61d7063b10a951f3f25b69",
-"lastmod": "2026-12-06"
+"hash": "4bc78dc472da2fc2d0d2601bf1386159ec26dbc4",
+"lastmod": "2026-12-23"
 },
 "/guide/taiwan/": {
 "hash": "dc994f20ed227ae00b4a799f73856fe67577d38e",
@@ -212,8 +212,8 @@
 "lastmod": "2026-12-01"
 },
 "/legal/": {
-"hash": "570afb99e79c67bd3732ca6f14646047d3697f21",
-"lastmod": "2026-12-06"
+"hash": "d7ef664776f9f33712afcc2605037bc2974e2ea8",
+"lastmod": "2026-12-23"
 },
 "/osaka/": {
 "hash": "d70ab2de5d1fadea33d8d02338961867ba20fcc0",
@@ -452,20 +452,20 @@
 "lastmod": "2026-12-21"
 },
 "/tours/ept/": {
-"hash": "edf9c17f6e5392d7a36e95bd7712531b94a3ab1c",
-"lastmod": "2026-12-21"
+"hash": "17692d196d53cf483914dfabb15a3d8495e7dc65",
+"lastmod": "2026-12-23"
 },
 "/tours/macau/": {
 "hash": "737f55e8989aaee81a791cdf1cbc53dbb99174f7",
 "lastmod": "2026-12-21"
 },
 "/tours/manila/": {
-"hash": "03c1a77567c59c68cb0cdd8aa88e523385e2d12e",
-"lastmod": "2026-12-21"
+"hash": "85826d1ae4b100b73625b3ca5c7884ca1ef21b09",
+"lastmod": "2026-12-23"
 },
 "/tours/wpt/": {
-"hash": "90db9eee264629f4d97efc67f63adcb8c0a446a8",
-"lastmod": "2026-12-21"
+"hash": "0d548fc4e7a8e6cff3ae452b1ece866e04e351a5",
+"lastmod": "2026-12-23"
 },
 "/tours/wsop/": {
 "hash": "f55a9e354bf290d04fac3241044a4b4c3f04f9c9",
