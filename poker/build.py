@@ -99,7 +99,7 @@ def series_next(e, evs):
 
 def assign_redirects(evs):
     for e in evs:
-        if len(e.get("end") or "") == 10 and e["end"] < TODAY:
+        if len(e.get("end") or "") == 10 and e["end"] < TODAY and not e.get("results"):  # 結果を載せた大会は転送せずに残す
             nxt = series_next(e, evs)
             if nxt:
                 REDIRECTS[f"/events/{EVENT_SLUGS[e['name']]}/"] = f"/events/{EVENT_SLUGS[nxt['name']]}/"
@@ -763,7 +763,20 @@ def yen_text(buyin):
     yen = amt / FX["per_jpy"][cur]
     rate = 1 / FX["per_jpy"][cur]
     r = f"{rate:,.0f}" if rate >= 10 else (f"{rate:.2f}" if rate >= 0.1 else f"{rate:.3f}")
-    return f"約 {round(yen, -3):,.0f} 円（1 {cur} = {r} 円で換算。{FX['source']}、{FX['date']}）"
+    amount = f"{yen / 1e8:.1f} 億円" if yen >= 1e8 else (f"{yen / 1e4:,.0f} 万円" if yen >= 1e6 else f"{round(yen, -3):,.0f} 円")
+    return f"約 {amount}（1 {cur} = {r} 円で換算。{FX['source']}、{FX['date']}）"
+
+
+def results_html(e):
+    """主催者が発表した結果。公式発表が無ければ何も出さない"""
+    r = e.get("results")
+    if not r: return ""
+    rows = [("イベント", r.get("event")), ("エントリー数", f'{r["entries"]:,}' if r.get("entries") else None),
+            ("賞金総額", r.get("prize_pool")), ("円換算（目安）", yen_text(r.get("prize_pool")) if r.get("prize_pool") else None),
+            ("優勝者", r.get("winner")), ("優勝賞金", r.get("first_prize"))]
+    dl = "".join(f"<dt>{k}</dt><dd>{html.escape(str(v))}</dd>" for k, v in rows if v)
+    return (f'<h2>結果（メインイベント）</h2><div class="evsum"><dl>{dl}</dl>'
+            f'<p class="muted small">出典：{html.escape(r["source_name"])}（{r["checked_on"]} 確認）。主催者のサイトにはリンクしていません。</p></div>')
 
 
 def event_pages(paths, evs, checked):
@@ -810,6 +823,7 @@ def event_pages(paths, evs, checked):
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
 <h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
+{results_html(e)}
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
@@ -822,7 +836,11 @@ def event_pages(paths, evs, checked):
         ttl = f'{e["name"]}{"（" + month + "開催）" if sib else ""}{"（" + kana + "）" if kana and not sib and kana not in place and "（" not in e["name"] else ""} 日程 {short_date(e)}｜{where}'
         buy = f'メインの参加費 {e["main_buyin"]}。' if e.get("main_buyin") else ""
         desc = f'{e["name"]}は{fmt_date(e)}、{where}で開催（{label}）。{buy}日本から参加する前に確認すること（入国、お金、税金）も掲載。'
-        paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e]), noindex=ended))
+        if e.get("results"):
+            r = e["results"]
+            desc = f'{e["name"]}（{fmt_date(e)}、{where}）の結果：エントリー {r["entries"]:,}、賞金総額 {r["prize_pool"]}、優勝 {r["winner"]}。出典と確認日付き。'
+            ttl = f'{e["name"]} 結果（優勝者・エントリー数・賞金総額）｜{where}'
+        paths.append(page(f"/events/{event_slug(e)}/", ttl, desc, body, jsonld([e]), noindex=ended and not e.get("results")))
 
 
 OSAKA_WARDS = {"北区": "kita", "都島区": "miyakojima", "福島区": "fukushima", "此花区": "konohana", "中央区": "chuo", "西区": "nishi", "港区": "minato",

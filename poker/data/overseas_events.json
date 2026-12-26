@@ -1,6 +1,6 @@
 {
  "checked_on": "2026-12-21",
- "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり）",
+ "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり） / results = 主催者が発表した結果（メインイベントのエントリー数、賞金総額、優勝者、優勝賞金、出典、確認日）。公式発表があるものだけ入れる",
  "events": [
   {
    "name": "Manila Megastack 25",
@@ -24,7 +24,17 @@
    "main_buyin": "USD 10,400（Championship は 12/13〜20）",
    "status": "official",
    "source": "https://www.seekerstart.com/tournaments",
-   "source_name": "主催者（WPT）の発表（報道で確認）"
+   "source_name": "主催者（WPT）の発表（報道で確認）",
+   "results": {
+    "event": "WPT World Championship（参加費 10,400 ドル）",
+    "entries": 1710,
+    "prize_pool": "USD 17,758,000",
+    "winner": "Chenxiang Miao",
+    "first_prize": "USD 2,018,000",
+    "source_name": "主催者（WPT）の発表",
+    "source_url": "https://www.worldpokertour.com/article/chenxiang-miao-wins-wpt-world-championship-at-wynn-las-vegas-totaling-2018000",
+    "checked_on": "2026-12-26"
+   }
   },
   {
    "name": "WSOP Paradise 2026",
@@ -36,7 +46,17 @@
    "main_buyin": "USD 25,000（Super Main Event、12/10 開始）",
    "status": "official",
    "source": "https://www.seekerstart.com/tournaments",
-   "source_name": "主催者（WSOP）の発表（報道で確認）"
+   "source_name": "主催者（WSOP）の発表（報道で確認）",
+   "results": {
+    "event": "Super Main Event（参加費 26,000 ドル）",
+    "entries": 2033,
+    "prize_pool": "USD 50,825,000",
+    "winner": "Alex Foxen（アメリカ）",
+    "first_prize": "USD 8,000,000",
+    "source_name": "主催者（WSOP）の発表",
+    "source_url": "https://www.wsop.com/news/alex-foxen-captures-8-m-super-main-event-and-poy-crown/",
+    "checked_on": "2026-12-26"
+   }
   },
   {
    "name": "EPT Prague 2026",
