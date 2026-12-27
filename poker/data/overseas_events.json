@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-21",
+ "checked_on": "2026-12-28",
  "note": "status: official = 主催者の発表で確認 / third_party = 第三者の一覧のみ / expected = 未発表。例年の時期から推定 / conflict = 情報が食い違う（中止の情報あり） / results = 主催者が発表した結果（メインイベントのエントリー数、賞金総額、優勝者、優勝賞金、出典、確認日）。公式発表があるものだけ入れる",
  "events": [
   {
@@ -138,7 +138,7 @@
    "venue": "CTP Asia Poker Arena（中山区）",
    "start": "2027-01-02",
    "end": "2027-01-11",
-   "main_buyin": null,
+   "main_buyin": "TWD 35,000（Championship は 1/7〜11、保証 TWD 3,000 万）",
    "status": "official",
    "source": "https://www.worldpokertour.com/article/special-event-presented-by-pokertalk-wpt-prime-taiwan-returns-to-ctp-in-january-2027",
    "source_name": "主催者（WPT）の発表",
@@ -189,7 +189,7 @@
    "venue": "PokerStars LIVE Manila",
    "start": "2027-01-22",
    "end": "2027-01-31",
-   "main_buyin": null,
+   "main_buyin": "PHP 18,500（Main Event、保証 PHP 1,000 万）",
    "status": "official",
    "source": "https://www.pokerstarslivemanila.com/tournaments/",
    "source_name": "主催者（PokerStars LIVE Manila）の発表"
