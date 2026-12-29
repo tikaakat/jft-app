@@ -6,6 +6,9 @@
   // Cloudflare の画面で設定した変数（TO_ADDRESS など）を、デプロイで消さない
   "keep_vars": true,
   "send_email": [{ "name": "MAILER" }],
+  // 紹介リンクが押された回数を数える（src/index.js の Counter。/e で数え、/stats.json で読む）
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",

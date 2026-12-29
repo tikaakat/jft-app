@@ -25,3 +25,8 @@
 
 ## 審査で聞かれやすいこと
 - 「ギャンブルのサイトではないか」：legal ページを示し、合法な海外旅行の情報サイトであることを説明する。
+
+## 紹介リンクが押された回数（2026-12-29 追加）
+- 数え方：紹介リンク（`rel="sponsored"`、`data-aff` に id）が押されると、`/t.js` が `/e` に {id, ページのパス} を sendBeacon で送る。Worker（`src/index.js` の Counter、Durable Object の SQLite）が「日本時間の日 × パス × id」の回数を 1 増やす。Cookie・端末・IP は記録しない。id は `data/affiliates.json` にあるものだけ受け付ける（build.py が `src/aff_ids.json` を作る）。
+- 読み方：`https://pokertabi.com/stats.json?days=30`（日数は 1〜400、既定 90）。`total`（id ごとの合計）、`byDay`（日 × id）、`byPage`（パス × id）、`rows`（日 × パス × id）。
+- 注意：数えるのは「押された回数」。成果（予約）の数は A8・楽天の管理画面で見る。広告ブロッカーなどで送れない分は数えられない。

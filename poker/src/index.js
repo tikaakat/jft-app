@@ -2,6 +2,8 @@
 // 送られた内容は Cloudflare Email Routing で運営者のメールに転送する。
 // 宛先のアドレスは、Cloudflare の画面で設定する秘密の変数 TO_ADDRESS に入れる（リポジトリには書かない）。
 import { EmailMessage } from "cloudflare:email";
+import { DurableObject } from "cloudflare:workers";
+import AFF_IDS from "./aff_ids.json"; // 紹介リンクの id の一覧（build.py が data/affiliates.json から作る）
 import REDIRECTS from "./redirects.json"; // 終わった大会のページ → 次回のページ（build.py が作る）
 
 const FROM = "form@pokertabi.com";
@@ -67,6 +69,51 @@ async function handleContact(request, env) {
   return back(url, "ok");
 }
 
+// ---- 紹介リンクが押された回数（日本時間の日 × ページのパス × リンクの id。個人や端末は記録しない） ----
+const PATH_OK = /^\/[a-z0-9/_.-]{0,100}$/;
+function jstDay(ms = Date.now()) { return new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+
+export class Counter extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS c (day TEXT, path TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, path, id))");
+  }
+  add(day, path, id) {
+    this.sql.exec("INSERT INTO c (day, path, id, n) VALUES (?, ?, ?, 1) ON CONFLICT (day, path, id) DO UPDATE SET n = n + 1", day, path, id);
+  }
+  stats(since) {
+    const q = (s) => this.sql.exec(s, since).toArray();
+    return {
+      total: q("SELECT id, SUM(n) AS n FROM c WHERE day >= ? GROUP BY id ORDER BY n DESC"),
+      byDay: q("SELECT day, id, SUM(n) AS n FROM c WHERE day >= ? GROUP BY day, id ORDER BY day, id"),
+      byPage: q("SELECT path, id, SUM(n) AS n FROM c WHERE day >= ? GROUP BY path, id ORDER BY n DESC"),
+      rows: q("SELECT day, path, id, n FROM c WHERE day >= ? ORDER BY day, path, id"),
+    };
+  }
+}
+
+async function handleCount(request, env) {
+  if (request.method === "POST" && env.COUNTER) {
+    try {
+      const b = JSON.parse((await request.text()).slice(0, 300));
+      const id = String(b.id || ""), path = String(b.p || "/").toLowerCase();
+      if (AFF_IDS.includes(id) && PATH_OK.test(path)) {
+        await env.COUNTER.get(env.COUNTER.idFromName("aff")).add(jstDay(), path, id);
+      }
+    } catch (e) { /* 数えられなくても画面には影響させない */ }
+  }
+  return new Response(null, { status: 204, headers: { "X-Robots-Tag": "noindex" } });
+}
+
+async function handleStats(url, env) {
+  if (!env.COUNTER) return new Response("not configured", { status: 503 });
+  const days = Math.min(400, Math.max(1, parseInt(url.searchParams.get("days") || "90", 10) || 90));
+  const since = jstDay(Date.now() - (days - 1) * 86400 * 1000);
+  const s = await env.COUNTER.get(env.COUNTER.idFromName("aff")).stats(since);
+  return Response.json({ since, ...s }, { headers: { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -77,6 +124,8 @@ export default {
     }
     const key = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
     if (REDIRECTS[key]) return Response.redirect(new URL(REDIRECTS[key], url).toString(), 301);
+    if (url.pathname === "/e") return handleCount(request, env);
+    if (url.pathname === "/stats.json") return handleStats(url, env);
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
       return handleContact(request, env);

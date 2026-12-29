@@ -419,10 +419,11 @@ def affiliate_block(placement, title="遠征の手配"):
     def li(x):
         note = '<span class="muted small">（' + html.escape(x["note"]) + "）</span>" if x.get("note") else ""
         px = '<img src="' + html.escape(x["pixel"]) + '" width="1" height="1" alt="" loading="lazy" class="px">' if x.get("pixel") else ""
-        return f'<li><a href="{html.escape(x["url"])}" rel="sponsored noopener" target="_blank">{html.escape(x["label"])}</a>{note}{px}</li>'
+        return f'<li><a href="{html.escape(x["url"])}" rel="sponsored noopener" target="_blank" data-aff="{html.escape(x["id"])}">{html.escape(x["label"])}</a>{note}{px}</li>'
     lis = "".join(li(x) for x in items)
     return (f'<aside class="aff" aria-label="紹介リンク"><p class="aff-h"><span class="pr">PR</span>{title}</p><ul>{lis}</ul>'
-            '<p class="muted small">紹介料が発生するリンクです。紹介料の有無で、掲載の内容や順番は変えていません。</p></aside>')
+            '<p class="muted small">紹介料が発生するリンクです。紹介料の有無で、掲載の内容や順番は変えていません。</p></aside>'
+            '<script src="/t.js" defer></script>')  # 紹介リンクが押された回数だけを数える（static/t.js）
 
 
 def render_md(body, evs):
@@ -453,6 +454,7 @@ def main():
     checked, evs = load_events()
     assign_event_slugs(evs)
     assign_redirects(evs)
+    (ROOT / "src/aff_ids.json").write_text(json.dumps(sorted(x["id"] for x in json.loads((ROOT / "data/affiliates.json").read_text())["items"])))
     (ROOT / "src/redirects.json").write_text(json.dumps(REDIRECTS, ensure_ascii=False, indent=1))
     paths = []
 
