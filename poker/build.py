@@ -345,7 +345,9 @@ def thin_list(lst):
 
 def page(path, title, desc, body, extra_head="", hero="", noindex=False):
     full = f"{title} | {SITE_NAME}" if not title.startswith(SITE_NAME) else title
-    PAGE_HASH[path] = hashlib.sha1((title + "\n" + desc + "\n" + body).encode()).hexdigest()
+    # 回数を数えるための印（data-aff と t.js）は中身ではないので、lastmod の判定から外す
+    hbody = re.sub(r' data-aff="[^"]*"', "", body).replace('<script src="/t.js" defer></script>', "")
+    PAGE_HASH[path] = hashlib.sha1((title + "\n" + desc + "\n" + hbody).encode()).hexdigest()
     if noindex:
         NOINDEX.add(path)
         extra_head = '<meta name="robots" content="noindex,follow">' + extra_head
