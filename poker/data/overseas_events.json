@@ -129,7 +129,15 @@
    "main_buyin": null,
    "status": "official",
    "source": "https://www.wsop.com/schedule/",
-   "source_name": "主催者（WSOP）の日程表"
+   "source_name": "主催者（WSOP）の日程表",
+   "japan_notes": [
+    {
+     "text": "成田〜ラスベガスに ZIPAIR のチャーター直行便が 1 往復だけ運航される（往路 1 月 5 日 成田 16:55 発 → ラスベガス 同日 10:00 着、復路 1 月 9 日 ラスベガス 14:00 発 → 成田 翌日 19:00 着。CES 2027 に合わせた運航）。",
+     "source_name": "ZIPAIR の公式発表",
+     "url": "https://flights.zipair.net/ja-jp/lasvegas-2027",
+     "checked_on": "2026-12-29"
+    }
+   ]
   },
   {
    "name": "WPT Prime Taiwan",
@@ -155,7 +163,15 @@
    "status": "official",
    "source": "https://www.pokernews.com/news/2026/11/kpc-poker-jeju-january-2027-schedule-52895.htm",
    "source_name": "主催者（KPC）の発表（報道で確認）",
-   "memo": "保証額の合計は 36 億ウォン"
+   "memo": "保証額の合計は 36 億ウォン",
+   "japan_notes": [
+    {
+     "text": "韓国の電子入国申告書（e-Arrival Card）のサイトは、2026 年 12 月 14 日〜2027 年 1 月 6 日の予定でシステム点検中。この間は、機内か到着した空港で紙の入国申告書を書くよう案内されている（作業時間は変わることがある）。",
+     "source_name": "韓国 e-Arrival Card の公式サイトの告知",
+     "url": "https://www.e-arrivalcard.go.kr/",
+     "checked_on": "2026-12-29"
+    }
+   ]
   },
   {
    "name": "WPT Cambodia 2027",
@@ -180,7 +196,17 @@
    "status": "official",
    "source": "https://www.theasianpokertour.com/news/asian-poker-tour-unveils-2027-schedule",
    "source_name": "主催者（APT）の発表",
-   "sibling": "APT Jeju 2027"
+   "sibling": "APT Jeju 2027",
+   "prev_results": {
+    "edition": "APT Jeju Classic 2026（2026年2月）",
+    "event": "APT Main Event（参加費 KRW 2,300,000）",
+    "entries": 1718,
+    "prize_pool": "KRW 3,414,009,600",
+    "first_prize": "KRW 594,049,600",
+    "source_name": "主催者（APT）の発表",
+    "source_url": "https://www.theasianpokertour.com/news/jeju-reigns-supreme-apt-20-year-anniversary-ignites-with-fifth-straight-record-breaking-festival",
+    "checked_on": "2026-12-29"
+   }
   },
   {
    "name": "Manila Super Series 25",
@@ -205,7 +231,18 @@
    "status": "conflict",
    "source": "https://www.worldpokertour.com/event/schedule",
    "source_name": "大会一覧サイト（公式の発表は未確認）",
-   "memo": "1 月開催は大会一覧サイトのみの情報。例年は 4 月開催で、公式の発表は未確認"
+   "memo": "1 月開催は大会一覧サイトのみの情報。例年は 4 月開催で、公式の発表は未確認",
+   "prev_results": {
+    "edition": "2026年の大会（2026年4月）",
+    "event": "WPT Seminole Hard Rock Poker Showdown Championship（参加費 USD 3,500）",
+    "entries": 1417,
+    "prize_pool": "USD 4,534,000",
+    "winner": "Ian Cohen",
+    "first_prize": "USD 656,200",
+    "source_name": "会場（Seminole Hard Rock Hotel & Casino Hollywood）の発表",
+    "source_url": "https://casino.hardrock.com/hollywood/newsroom/2026/05/ian-cohen-wins-wpt-seminole-hard-rock-poker-showdown-championship-for-656200",
+    "checked_on": "2026-12-29"
+   }
   },
   {
    "name": "WSOP Super Circuit LATAM 2027",

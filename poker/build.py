@@ -523,7 +523,7 @@ def main():
     (OUT / "404.html").write_text((OUT / "404/index.html").read_text())
     for f in (ROOT / "static").glob("*"):
         shutil.copy(f, OUT / f.name)
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\nSitemap: {BASE_URL}/sitemap-noindex.xml\n")
     # lastmod は、ページの中身（題名・説明・本文）が前回の記録から変わった日。記録は data/page_lastmod.json に残す
     lm_file = ROOT / "data/page_lastmod.json"
     lm = json.loads(lm_file.read_text()) if lm_file.exists() else {}
@@ -536,6 +536,15 @@ def main():
     urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{lm[p]['lastmod']}</lastmod></url>" for p in indexed)
     print(f"sitemap: {len(indexed)} pages, noindex: {len(NOINDEX)} pages")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+    # 一時的なサイトマップ：noindex のページだけを並べ、Google に早く読み直させる（lastmod は noindex にした日）。
+    # 2027 年 1 月末〜2 月上旬（4〜6 週間後）に外す。CLAUDE.md を参照
+    ni_file = ROOT / "data/noindex_since.json"
+    ni_old = json.loads(ni_file.read_text()) if ni_file.exists() else {}
+    ni = {p: ni_old.get(p, TODAY) for p in sorted(NOINDEX) if p in paths and p != "/404/"}
+    ni_file.write_text(json.dumps(ni, ensure_ascii=False, indent=0))
+    nurls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in ni.items())
+    (OUT / "sitemap-noindex.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{nurls}</urlset>')
+    print(f"sitemap-noindex: {len(ni)} pages")
     print(f"built {len(paths)} pages -> {OUT}")
 
 
@@ -767,6 +776,38 @@ def yen_text(buyin):
     return f"約 {amount}（1 {cur} = {r} 円で換算。{FX['source']}、{FX['date']}）"
 
 
+ENTRY_LINKS = {  # 入国の手続きの公式サイト（政府が運営するもの）
+    "KR": [("K-ETA（電子渡航認証）", "https://www.k-eta.go.kr/"), ("e-Arrival Card（電子入国申告書）", "https://www.e-arrivalcard.go.kr/")],
+    "TW": [("TWAC（オンライン入国カード）", "https://twac.immigration.gov.tw/")],
+    "PH": [("eTravel", "https://etravel.gov.ph/")],
+    "US": [("ESTA（電子渡航認証）", "https://esta.cbp.dhs.gov/")],
+    "KH": [("e-Visa（カンボジア政府）", "https://www.evisa.gov.kh/")],
+    "DO": [("e-Ticket（ドミニカ共和国の出入国申告）", "https://eticket.migracion.gob.do/")],
+    "FR": [("EES／ETIAS（EU の公式案内）", "https://travel-europe.europa.eu/")],
+}
+JAPAN_INFO_UNTIL = "2027-02-28"  # この日までに始まる大会に「日本から行く人へ」を出す
+
+
+def japan_html(e):
+    if e["start"] > JAPAN_INFO_UNTIL or (e.get("end") or e["start"]) < TODAY[:len(e.get("end") or e["start"])]: return ""
+    items = [f'<li>{html.escape(n["text"])}<span class="muted small">（出典：<a href="{n["url"]}" rel="noopener">{html.escape(n["source_name"])}</a>、{n["checked_on"]} 確認）</span></li>' for n in e.get("japan_notes", [])]
+    links = ENTRY_LINKS.get(e["country"])
+    if links:
+        items.append("<li>入国の手続きは政府の公式サイトで：" + "、".join(f'<a href="{u}" rel="noopener">{html.escape(t)}</a>' for t, u in links)
+                     + '。料金を取る代行サイトと間違えないよう、アドレスを確かめてから使う。</li>')
+    pr = e.get("prev_results")
+    prev = ""
+    if pr:
+        rows = [("大会", pr.get("edition")), ("イベント", pr.get("event")), ("エントリー数", f'{pr["entries"]:,}' if pr.get("entries") else None),
+                ("賞金総額", pr.get("prize_pool")), ("円換算（目安）", yen_text(pr.get("prize_pool")) if pr.get("prize_pool") else None),
+                ("優勝者", pr.get("winner")), ("優勝賞金", pr.get("first_prize"))]
+        dl = "".join(f"<dt>{k}</dt><dd>{html.escape(str(v))}</dd>" for k, v in rows if v)
+        prev = (f'<h3>前回の結果（規模の目安）</h3><div class="evsum"><dl>{dl}</dl><p class="muted small">出典：{html.escape(pr["source_name"])}（{pr["checked_on"]} 確認）。'
+                '主催者や会場のサイトにはリンクしていません。</p></div>')
+    if not items and not prev: return ""
+    return "<h2>日本から行く人へ（出典付き）</h2>" + (f"<ul>{''.join(items)}</ul>" if items else "") + prev
+
+
 def results_html(e):
     """主催者が発表した結果。公式発表が無ければ何も出さない"""
     r = e.get("results")
@@ -823,7 +864,7 @@ def event_pages(paths, evs, checked):
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
 <h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
-{results_html(e)}
+{results_html(e)}{japan_html(e)}
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
@@ -952,7 +993,7 @@ def venue_pages(paths, cities):
 <p><a href="{ward_url}">{v["ward"]}のポーカー店の一覧へ</a></p>"""
             ttl = f'{v["name"]}｜{v["ward"]}{"（" + area.split("・")[0] + "）" if area else ""}のポーカー店（営業時間・特徴）'
             desc = f'{city}{v["ward"]}の{kind}「{v["name"]}」の場所、営業時間、{("、".join(feats[:3]) + "などの特徴") if feats else "特徴"}。出典と確認日付き。'
-            paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v]), noindex=len(official_feats(v)) < 2))
+            paths.append(page(f"/venues/{sl}/", ttl, desc, body, venue_jsonld([v]), noindex=True))  # 12/29：店のページはすべて noindex,follow（リンクは残す）
 
 
 def calendar_page(paths, evs, checked):
