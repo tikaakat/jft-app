@@ -1,0 +1,1714 @@
+{
+"source": "ポーカー旅（pokertabi.com）の店の一覧",
+"checked_on": "2026-12-01",
+"venues": [
+{
+"id": "pt-f3effae0d7",
+"name": "BACKDOOR SHIMOKITA",
+"city": "東京",
+"ward": "世田谷区",
+"address": "東京都世田谷区北沢2-11-5"
+},
+{
+"id": "pt-37b425b420",
+"name": "PokerRoom P3 下北沢",
+"city": "東京",
+"ward": "世田谷区",
+"address": "東京都世田谷区北沢２-14-6 吉田ビル3F"
+},
+{
+"id": "pt-bab005bd94",
+"name": "Pool&Darts EDGE",
+"city": "東京",
+"ward": "世田谷区",
+"address": "東京都世田谷区松原１-36-7明大前ビル 3F"
+},
+{
+"id": "pt-d49b7a20e2",
+"name": "ポーカールームOJARUMARU おじゃる丸三軒茶屋店",
+"city": "東京",
+"ward": "世田谷区",
+"address": ""
+},
+{
+"id": "pt-ea4251a846",
+"name": "メンサポーカー",
+"city": "東京",
+"ward": "世田谷区",
+"address": ""
+},
+{
+"id": "pt-e8c045df89",
+"name": "BACKDOOR GINZA",
+"city": "東京",
+"ward": "中央区",
+"address": "東京都中央区銀座8-3-12"
+},
+{
+"id": "pt-2c7c8d7bcc",
+"name": "Darts Bar A's 日本橋茅場町店【ダーツ＆ポーカー】",
+"city": "東京",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-4fa16bd0ad",
+"name": "PokerPark 銀座東店",
+"city": "東京",
+"ward": "中央区",
+"address": "東京都中央区築地"
+},
+{
+"id": "pt-e954ccc202",
+"name": "Ri:Vera(リベラ)人形町 アミューズメントポーカー・バー",
+"city": "東京",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-46817c4760",
+"name": "銀座ビバリーヒルズ(BEVERLY HILLS) アミューズメントカジノバー",
+"city": "東京",
+"ward": "中央区",
+"address": "東京都中央区銀座6丁目3−番15号"
+},
+{
+"id": "pt-97eb70face",
+"name": "銀座ポーカーラウンジ/GINZA Poker Lounge",
+"city": "東京",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-0b9a7951f6",
+"name": "DDPT 中野P-labo.第3会議室 ポーカーアミューズメント",
+"city": "東京",
+"ward": "中野区",
+"address": ""
+},
+{
+"id": "pt-f927cbe2fa",
+"name": "Fratz中野店",
+"city": "東京",
+"ward": "中野区",
+"address": ""
+},
+{
+"id": "pt-c9f81024fa",
+"name": "アミューズメント・カジノ 3BET",
+"city": "東京",
+"ward": "中野区",
+"address": ""
+},
+{
+"id": "pt-818d1711f6",
+"name": "中野シーシャ酒場｜トリガー",
+"city": "東京",
+"ward": "中野区",
+"address": "東京都中野区中野２-29-6 リカム8ビル 3F"
+},
+{
+"id": "pt-3a0bc9e967",
+"name": "BLOW 八王子",
+"city": "東京",
+"ward": "八王子市",
+"address": "東京都八王子市旭町6－10 第51東京ビル地下１階"
+},
+{
+"id": "pt-8ad7be5763",
+"name": "C.S.T.P AKABANE アミューズメントポーカーバー",
+"city": "東京",
+"ward": "北区",
+"address": "東京都北区赤羽2-47-9"
+},
+{
+"id": "pt-86b51cd86c",
+"name": "THE CROWN",
+"city": "東京",
+"ward": "北区",
+"address": "東京都北区赤羽１丁目５-４ 新丸久ビル 4F"
+},
+{
+"id": "pt-09b7be525d",
+"name": "starry eye",
+"city": "東京",
+"ward": "北区",
+"address": "東京都北区上十条２-7-11 ケーユープラザ十条2F"
+},
+{
+"id": "pt-07987ff789",
+"name": "赤羽ポーカーハウス ASOBIBAR Le・coeur",
+"city": "東京",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-b49dd1014c",
+"name": "BLOW銀座裏コリドー店",
+"city": "東京",
+"ward": "千代田区",
+"address": "東京都千代田区内幸町1-6-4"
+},
+{
+"id": "pt-41f60fa861",
+"name": "SEED by じゃんけんポーカー",
+"city": "東京",
+"ward": "千代田区",
+"address": "東京都千代田区神田三崎町3-7-13"
+},
+{
+"id": "pt-09eb22d5a9",
+"name": "【宴会×貸切】COZY DINING＆BAR（コージー ダイニング＆バー）",
+"city": "東京",
+"ward": "千代田区",
+"address": "東京都千代田区鍛冶町１丁目10－10"
+},
+{
+"id": "pt-41063cd803",
+"name": "【神田むさぽ】MUSASHI POKER ROOM 神田店 ポーカー",
+"city": "東京",
+"ward": "千代田区",
+"address": ""
+},
+{
+"id": "pt-bd5707a403",
+"name": "アキバギルド 秋葉原 ポーカー",
+"city": "東京",
+"ward": "千代田区",
+"address": ""
+},
+{
+"id": "pt-3ad143f4fc",
+"name": "ポカベヤ アキバベヤ",
+"city": "東京",
+"ward": "千代田区",
+"address": ""
+},
+{
+"id": "pt-20f3be8247",
+"name": "秋葉原カジノクエスト 秋葉原 ポーカー",
+"city": "東京",
+"ward": "千代田区",
+"address": "東京都千代田区外神田3-14-9"
+},
+{
+"id": "pt-be86c2c9ee",
+"name": "秋葉原・神田ポーカーレンタルスペースデュエル",
+"city": "東京",
+"ward": "千代田区",
+"address": "東京都千代田区神田須田町2-6-20"
+},
+{
+"id": "pt-272dba9007",
+"name": "（有）ポーカー・フェイス",
+"city": "東京",
+"ward": "千代田区",
+"address": ""
+},
+{
+"id": "pt-069dcb5b1c",
+"name": "BACKDOOR ASAKUSABASHI",
+"city": "東京",
+"ward": "台東区",
+"address": "東京都台東区浅草橋1丁目13-6浅草橋STビル2F"
+},
+{
+"id": "pt-ce43003793",
+"name": "BLOW 上野",
+"city": "東京",
+"ward": "台東区",
+"address": "東京都台東区上野４-6-4 3F"
+},
+{
+"id": "pt-1950813780",
+"name": "ガットショット 上野池之端店",
+"city": "東京",
+"ward": "台東区",
+"address": ""
+},
+{
+"id": "pt-033607bbdb",
+"name": "コーナーポケット",
+"city": "東京",
+"ward": "台東区",
+"address": "東京都台東区寿3−9−5"
+},
+{
+"id": "pt-4918e3dad4",
+"name": "ＡｇｒａｂａＲ",
+"city": "東京",
+"ward": "台東区",
+"address": "東京都台東区上野６丁目9－11 三真ビル 3階"
+},
+{
+"id": "pt-8fa3d32dbf",
+"name": "635Lounge",
+"city": "東京",
+"ward": "品川区",
+"address": "東京都品川区小山４-2-3 4階"
+},
+{
+"id": "pt-68071acde3",
+"name": "CASUAL POKER ROOM EVERY 五反田（ポーカールーム）",
+"city": "東京",
+"ward": "品川区",
+"address": "東京都品川区西五反田1丁目17-7"
+},
+{
+"id": "pt-4b6d651e6a",
+"name": "Family Pot 目黒店",
+"city": "東京",
+"ward": "品川区",
+"address": "東京都品川区上大崎２丁目１５－２ 目黒ビジネスマンション ３０３"
+},
+{
+"id": "pt-9a1c0f3c5b",
+"name": "PokerLeague五反田（ポーカーリーグ）",
+"city": "東京",
+"ward": "品川区",
+"address": ""
+},
+{
+"id": "pt-b696a6a083",
+"name": "アミューズメントカジノバーBLOW五反田",
+"city": "東京",
+"ward": "品川区",
+"address": "東京都品川区東五反田5-28-8"
+},
+{
+"id": "pt-be959b0e93",
+"name": "Double Pot (ダブルポット) 錦糸町",
+"city": "東京",
+"ward": "墨田区",
+"address": ""
+},
+{
+"id": "pt-201287e1f8",
+"name": "KingFour Poker Bar",
+"city": "東京",
+"ward": "墨田区",
+"address": ""
+},
+{
+"id": "pt-a6c86388ee",
+"name": "No Limit Poker bar",
+"city": "東京",
+"ward": "墨田区",
+"address": "東京都墨田区江東橋3丁目5−1"
+},
+{
+"id": "pt-1371dabf80",
+"name": "錦糸町 PPOKER(ピーポーカー)",
+"city": "東京",
+"ward": "墨田区",
+"address": ""
+},
+{
+"id": "pt-d64e5c344c",
+"name": "Amusement cafe&bar Cheers 蒲田",
+"city": "東京",
+"ward": "大田区",
+"address": "東京都大田区西蒲田７丁目２６-９ 第５春野ビル ７階"
+},
+{
+"id": "pt-d44407b914",
+"name": "BACKDOOR KAMATA",
+"city": "東京",
+"ward": "大田区",
+"address": "東京都大田区西蒲田7-2-1"
+},
+{
+"id": "pt-d9298772ac",
+"name": "Giraffe poker Kamata",
+"city": "東京",
+"ward": "大田区",
+"address": "東京都大田区西蒲田７丁目30－9B1"
+},
+{
+"id": "pt-dab60f3fa3",
+"name": "Nuts&Star 蒲田",
+"city": "東京",
+"ward": "大田区",
+"address": ""
+},
+{
+"id": "pt-096808d8cf",
+"name": "Poker Bar Unknown",
+"city": "東京",
+"ward": "大田区",
+"address": "東京都大田区蒲田５丁目16－8鵠沼ビル502"
+},
+{
+"id": "pt-8ae4696ab5",
+"name": "ポーカーバーエミーオ(Emio)",
+"city": "東京",
+"ward": "大田区",
+"address": ""
+},
+{
+"id": "pt-4db02dc4f1",
+"name": "POKER BAR TURAN",
+"city": "東京",
+"ward": "文京区",
+"address": "東京都文京区本郷1丁目25-8"
+},
+{
+"id": "pt-0018afe1d7",
+"name": "アミューズメントカジノ＆ＢＡＲ Ｌｏｏｓｅ",
+"city": "東京",
+"ward": "文京区",
+"address": ""
+},
+{
+"id": "pt-f3fafcf4fa",
+"name": "ガットショット 上野湯島本店",
+"city": "東京",
+"ward": "文京区",
+"address": ""
+},
+{
+"id": "pt-e12415a247",
+"name": "ALL IN POKER CLUB",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町２-42-16 第二大滝ビル 5階 AB室"
+},
+{
+"id": "pt-ccaf75e845",
+"name": "BLOW 歌舞伎町",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町１-16-6 第６ポールスタービル３F"
+},
+{
+"id": "pt-1c2cb20293",
+"name": "Casino Live Tokyo 新宿 ポーカー",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-23-15"
+},
+{
+"id": "pt-257b770654",
+"name": "D.D poker 高田馬場",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区高田馬場１-22-7 高田馬場富士ビル2階"
+},
+{
+"id": "pt-251df024ab",
+"name": "Family Pot 四ツ谷店",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-37740e538a",
+"name": "Family Pot 飯田橋店",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-82986c0781",
+"name": "GiGO POKER新宿",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町１-21-1 第二東亜会館 ２F"
+},
+{
+"id": "pt-521085ef09",
+"name": "GiGO POKER新宿西口",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区西新宿１丁目１３-２松原ビル６F"
+},
+{
+"id": "pt-72f4a03f0b",
+"name": "GoodGame Poker Live 新宿",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-25-3"
+},
+{
+"id": "pt-7fd700d2b2",
+"name": "JCSホールデム",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区新宿5-16-4"
+},
+{
+"id": "pt-aa36aca9ba",
+"name": "KKLIVE POKER SHINJUKU",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-23-15"
+},
+{
+"id": "pt-6e3a8165f9",
+"name": "M☆SPACE エムスペース ポーカー貸卓",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-12-6"
+},
+{
+"id": "pt-a44957b1d6",
+"name": "NewbeePoker",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-74c7beb3cf",
+"name": "POKER BAR HUCK",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-17-20"
+},
+{
+"id": "pt-060bb14245",
+"name": "POKER JUNKIE SHINJUKU",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-d38345be82",
+"name": "Poker Bar Fratz",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区高田馬場２-18-6 柳屋ビル地下階906"
+},
+{
+"id": "pt-47108225cf",
+"name": "PukuPukuNEON新宿店(プクプクネオン)Poker（ポーカー）",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-2-1"
+},
+{
+"id": "pt-87e0a434a6",
+"name": "RFID POKER ROOM",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-ff775e2b46",
+"name": "RICGAMES SHINJUKU | 新宿歌舞伎町ポーカー",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-0074b6a2ae",
+"name": "Rabbit Hold'em 歌舞伎町 ポーカー",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-14-6"
+},
+{
+"id": "pt-f8f8154924",
+"name": "SPADE ポーカー&ダイニングバー 新宿歌舞伎町",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-ef603cb9eb",
+"name": "XCASINO",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-dddfdfa361",
+"name": "【ポーカースタジアム】BIG BOSS JAPAN",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-3ac781accf",
+"name": "ぽかふぇ(火曜日のポーカーサークル)",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-59117d42ca",
+"name": "アミューズメントカジノバー 新宿 ビッグバン",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-757cc670b3",
+"name": "カジスタ東京",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区新宿3-35-13"
+},
+{
+"id": "pt-91e46243c8",
+"name": "カジノバー WARUPURU ワルプル 新宿歌舞伎町",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区歌舞伎町1-16-1"
+},
+{
+"id": "pt-47cf0450a8",
+"name": "ガットショット 高田馬場店 ポーカー",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区高田馬場1-34-13"
+},
+{
+"id": "pt-9a5753c3a7",
+"name": "バブル 歌舞伎店",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-ee1c008b8f",
+"name": "ポカスペ高田馬場（多目的レンタルスペース）",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-9ec9eed511",
+"name": "四谷ポーカールーム シュガーラッシュ",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区四谷1丁目9−16"
+},
+{
+"id": "pt-3fbf94273f",
+"name": "新宿ポーカーシーシャFull House歌舞伎町",
+"city": "東京",
+"ward": "新宿区",
+"address": ""
+},
+{
+"id": "pt-2fc746b925",
+"name": "新宿三丁目 Poker-LINE-",
+"city": "東京",
+"ward": "新宿区",
+"address": "東京都新宿区新宿3-10-7"
+},
+{
+"id": "pt-b11ff71ea8",
+"name": "QUEEN SEA｜阿佐ヶ谷ポーカー｜QUEENSEA",
+"city": "東京",
+"ward": "杉並区",
+"address": ""
+},
+{
+"id": "pt-79e7909b08",
+"name": "poker room GRAVITY",
+"city": "東京",
+"ward": "杉並区",
+"address": ""
+},
+{
+"id": "pt-6c13b312e3",
+"name": "raid=gig",
+"city": "東京",
+"ward": "杉並区",
+"address": ""
+},
+{
+"id": "pt-dce820ca8e",
+"name": "ポーカー",
+"city": "東京",
+"ward": "杉並区",
+"address": ""
+},
+{
+"id": "pt-31fdc0da7c",
+"name": "アミューズメントバー RAISE",
+"city": "東京",
+"ward": "板橋区",
+"address": ""
+},
+{
+"id": "pt-60ab172e9e",
+"name": "ベルバードポーカー 板橋大山店",
+"city": "東京",
+"ward": "板橋区",
+"address": "東京都板橋区大山東町58-1 福屋ビル4F"
+},
+{
+"id": "pt-a29bfa3422",
+"name": "Extreme Bar BACKDOOR 吉祥寺",
+"city": "東京",
+"ward": "武蔵野市",
+"address": "東京都武蔵野市吉祥寺本町１-24-6 吉祥寺ライトビル５F"
+},
+{
+"id": "pt-fc8595e2ce",
+"name": "やぎノしっぽ",
+"city": "東京",
+"ward": "武蔵野市",
+"address": "東京都武蔵野市吉祥寺本町１-17-10 吉野ビル 3階"
+},
+{
+"id": "pt-76ed872d8e",
+"name": "72【SEVEN DEUCE】",
+"city": "東京",
+"ward": "江戸川区",
+"address": ""
+},
+{
+"id": "pt-35019492bd",
+"name": "Darts&Amusement Bar LIBERTY",
+"city": "東京",
+"ward": "江戸川区",
+"address": "東京都江戸川区西小岩１-29-2 セントラルSTビル7F"
+},
+{
+"id": "pt-1e3da681f9",
+"name": "K Poker & bar 小岩店",
+"city": "東京",
+"ward": "江戸川区",
+"address": "東京都江戸川区南小岩8-15-17"
+},
+{
+"id": "pt-533521c001",
+"name": "Poker Room IN'PUSH 小岩【ポーカー】",
+"city": "東京",
+"ward": "江戸川区",
+"address": "東京都江戸川区西小岩1-27-17"
+},
+{
+"id": "pt-7621c16e5c",
+"name": "Poker&Cafe nami",
+"city": "東京",
+"ward": "江戸川区",
+"address": "東京都江戸川区瑞江2−1−24"
+},
+{
+"id": "pt-d960fb56d1",
+"name": "葛西アミューズメントカジノバー H3AL(ハル)",
+"city": "東京",
+"ward": "江戸川区",
+"address": ""
+},
+{
+"id": "pt-17278a8373",
+"name": "BLOW 亀戸ミリオン",
+"city": "東京",
+"ward": "江東区",
+"address": ""
+},
+{
+"id": "pt-7ae7ac89af",
+"name": "BLOW 渋谷カジノ&ポーカー",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区神南"
+},
+{
+"id": "pt-2acb936b57",
+"name": "BLOW 渋谷店",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区神南１-20-4 VORT渋谷briller 1F"
+},
+{
+"id": "pt-3a10c7075e",
+"name": "BUBBLE 恵比寿店",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-c5f581c318",
+"name": "CASINO BLOW 恵比寿",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-9de1cf62e5",
+"name": "HATAGAYA BAR EGG",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区幡ヶ谷２-13-3 第2中央ビル 203"
+},
+{
+"id": "pt-ac66e7d5fa",
+"name": "KKLIVE POKER SHIBUYA 渋谷 ポーカー",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-61cb3979ad",
+"name": "PokerRoom P3",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区恵比寿西１-33-25 コリーヌ代官山2F"
+},
+{
+"id": "pt-6f109bf9d2",
+"name": "QUEENS AMUSEMENT POKER BAR",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区宇田川町33−10"
+},
+{
+"id": "pt-1127b2bf3e",
+"name": "ROOTS SHIBUYA",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区宇田川町31-1"
+},
+{
+"id": "pt-e064583a65",
+"name": "SOSPOKER",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-baa87c3c14",
+"name": "Shibuya de Poker",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区宇田川町-12-7 エメラルドビル７カイ"
+},
+{
+"id": "pt-eaa4994d24",
+"name": "casa渋谷｜アミューズメントポーカーバー",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-fc92f231ac",
+"name": "【渋谷むさぽ】MUSASHI POKER ROOM 渋谷店",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区渋谷3-27-11"
+},
+{
+"id": "pt-cf5233fc8c",
+"name": "ポーカー&バー PHOME渋谷店",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区道玄坂2丁目23−13"
+},
+{
+"id": "pt-799a20067f",
+"name": "ポーカールームGoodGame Poker Live【初心者歓迎×貸切卓あり】",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区宇田川町12-9 JouleSHIBUYA 10F"
+},
+{
+"id": "pt-09b492afc2",
+"name": "渋谷POKER HOUSE OSKER",
+"city": "東京",
+"ward": "渋谷区",
+"address": ""
+},
+{
+"id": "pt-c6be708697",
+"name": "渋谷×Poker シャルル",
+"city": "東京",
+"ward": "渋谷区",
+"address": "東京都渋谷区道玄坂２丁目25-5 島田ビル 3F"
+},
+{
+"id": "pt-9982261f57",
+"name": "BAR SlowPlay -tokyo-",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木3-11-10"
+},
+{
+"id": "pt-1bd8631254",
+"name": "BLOW 六本木 ゴールド",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木４-12-10 グレイト網ビル１F"
+},
+{
+"id": "pt-b5bab9b6b3",
+"name": "BLOW三田",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-0f1be8b85f",
+"name": "BLOW六本木ドラゴン",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木3-11-6"
+},
+{
+"id": "pt-b001c08a1c",
+"name": "BUBBLE 赤坂店 アミューズメントカジノ&ポーカーバー",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-6347949d24",
+"name": "BUBBLE六本木",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木７丁目12番3号 パワーハウスビル地下１階"
+},
+{
+"id": "pt-43052ea102",
+"name": "Extreme Bar BACKDOOR 六本木",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木３-15-24 森川ビル１階"
+},
+{
+"id": "pt-2b1ade7017",
+"name": "FT TOKYO【FT東京】",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-e6f1a10372",
+"name": "GiGO POKER 六本木",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木７-14-11"
+},
+{
+"id": "pt-b998f2dc66",
+"name": "KOIKOI Poker Bar",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-74aeb53d3e",
+"name": "Luck Spider 六本木ラックスパイダー",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-b30ac54c2c",
+"name": "LuckRaise(ラックレイズ) ポーカー",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区赤坂3-12-7"
+},
+{
+"id": "pt-3b2628b87a",
+"name": "MUSASHI POKER ROOM 新橋店",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋3-7-3"
+},
+{
+"id": "pt-b55ee20d12",
+"name": "NINE THREE（ナインスリー）",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木６-1-6 ザクセンビルB1F"
+},
+{
+"id": "pt-a721aec46a",
+"name": "Poker Junkie Roppongi 【ポーカージャンキー】",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-1fd89f5aa3",
+"name": "Poker Room Crazy Time",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋３丁目１１-２ COZY新橋５階"
+},
+{
+"id": "pt-76d056dcb0",
+"name": "Poker Room UPs",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-220f9b8a96",
+"name": "Raftel Casino 六本木",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-408599be05",
+"name": "いわし 赤坂 アミューズメントカジノ&ポーカーバー",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-cdd6425976",
+"name": "お台場カジノヴィーナス",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区台場1丁目6−1"
+},
+{
+"id": "pt-cbbd1e2b29",
+"name": "アミューズメントカジノバー BLOW 赤坂",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区赤坂３-7-17 UFビル2 B1F"
+},
+{
+"id": "pt-9397c1330f",
+"name": "ナインスリー 新橋",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋3-5-11"
+},
+{
+"id": "pt-8c6e468241",
+"name": "パルプンテ 新橋ポーカーハウス",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-6ac528dc1e",
+"name": "ベルバードポーカー新橋店",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋3-2-2ラヴィーナ新橋2F"
+},
+{
+"id": "pt-34c3f006d8",
+"name": "ポカベヤ ミタベヤ",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-b5d47d519c",
+"name": "ポーカー&シーシャバー RPG 六本木店",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区六本木3丁目11−6"
+},
+{
+"id": "pt-46935b7d7d",
+"name": "ポーカー＆シーシャバー PHOME新橋店",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋3丁目5−11"
+},
+{
+"id": "pt-f6276776a9",
+"name": "新橋 FELLOWS（フェローズ） ポーカー 〜アミューズメントカジノ&バー〜",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区新橋4-15-4"
+},
+{
+"id": "pt-18e4478e6f",
+"name": "浜松町ポーカー&シーシャバー DOUBLE BELLY BUSTER",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区芝大門２丁目４－１ 大門マイアミビル5階"
+},
+{
+"id": "pt-0c2896fbf0",
+"name": "煌Ｂａｒ＆Lounge",
+"city": "東京",
+"ward": "港区",
+"address": "東京都港区白金６-6-1芝白金2F"
+},
+{
+"id": "pt-3d1b142a70",
+"name": "西麻布POKER倶楽部 西麻布 ポーカー",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-1e5c989da0",
+"name": "西麻布ポーカーバーBluff/港区",
+"city": "東京",
+"ward": "港区",
+"address": ""
+},
+{
+"id": "pt-5632fe0de6",
+"name": "ENPOKER町田",
+"city": "東京",
+"ward": "町田市",
+"address": "東京都町田市原町田４丁目1-3みすずビル2F"
+},
+{
+"id": "pt-f60da81ccc",
+"name": "BACKDOOR NAKAMEGURO",
+"city": "東京",
+"ward": "目黒区",
+"address": ""
+},
+{
+"id": "pt-ac032a4492",
+"name": "OJARUMARU 中目黒店",
+"city": "東京",
+"ward": "目黒区",
+"address": "東京都目黒区上目黒１-18-6 NMビル 2F"
+},
+{
+"id": "pt-bddb34ef1f",
+"name": "m HOLD'EM 目黒",
+"city": "東京",
+"ward": "目黒区",
+"address": "東京都目黒区目黒1-3-15 2階"
+},
+{
+"id": "pt-5465b99da3",
+"name": "ダブルバレル中目黒",
+"city": "東京",
+"ward": "目黒区",
+"address": "東京都目黒区上目黒1-6-7ifis中目黒ビル2階"
+},
+{
+"id": "pt-54e2f734ec",
+"name": "Pool & Darts + Poker Bar side",
+"city": "東京",
+"ward": "練馬区",
+"address": "東京都練馬区桜台１-8-2 ニュー桜台ビルB1F"
+},
+{
+"id": "pt-1fe0471020",
+"name": "CASINO LOUNGE ESPOIR-カジノラウンジ エスポワール-(アミューズメントポーカーバー)",
+"city": "東京",
+"ward": "荒川区",
+"address": ""
+},
+{
+"id": "pt-fcd3c4fe8e",
+"name": "テンデュース日暮里 ポーカールーム",
+"city": "東京",
+"ward": "荒川区",
+"address": "東京都荒川区西日暮里2-18-2"
+},
+{
+"id": "pt-9c072ffffc",
+"name": "ポーカー&カラオケダーツBARがるぽ",
+"city": "東京",
+"ward": "荒川区",
+"address": ""
+},
+{
+"id": "pt-454264fc66",
+"name": "PokerBarAA 新小岩【ポーカー バー エーシーズ】",
+"city": "東京",
+"ward": "葛飾区",
+"address": "東京都葛飾区新小岩2-3-8"
+},
+{
+"id": "pt-5a13fee937",
+"name": "PokerBarAA+ 【ポーカーバーエーシーズプラス】",
+"city": "東京",
+"ward": "葛飾区",
+"address": ""
+},
+{
+"id": "pt-c80da7eec2",
+"name": "ポーカールーム KEROP ケロップ 金町店",
+"city": "東京",
+"ward": "葛飾区",
+"address": ""
+},
+{
+"id": "pt-9953707b16",
+"name": "(池袋 ポーカーバー) Under Dog Poker",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-3e61abd146",
+"name": "ARIES アミューズメントカジノバー",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区巣鴨２-4-4 大豊ビル B1F"
+},
+{
+"id": "pt-31dc575b41",
+"name": "BLOW 池袋",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区東池袋１-15-2 音羽ビル７F"
+},
+{
+"id": "pt-d776f7ae71",
+"name": "Darts Bar A's 大塚店[ダーツ＆ポーカー]",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区北大塚2丁目6−10"
+},
+{
+"id": "pt-4ae18d1d46",
+"name": "Family Pot 池袋店",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区池袋３－４４－１２ サンホワイトビル102号室"
+},
+{
+"id": "pt-8b9a753b52",
+"name": "Kitchen AJITO×ポーカーBAR RING GAME",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区東池袋１-39-15 シャトレー東池袋 2F"
+},
+{
+"id": "pt-a3331b8005",
+"name": "Nuts Poker",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-159c0219e2",
+"name": "POKER FACE 池袋店",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-f90662ec00",
+"name": "Pokerbar Ras",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-e6100e06ee",
+"name": "RERAISE",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区東池袋1-7-7 3F"
+},
+{
+"id": "pt-4be78ddc04",
+"name": "Tem's Tokyo",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区南大塚３丁目５１－５ 大塚サウスコート４F"
+},
+{
+"id": "pt-68fcdfa9bd",
+"name": "ZEAL AMUSMENT POKER BAR",
+"city": "東京",
+"ward": "豊島区",
+"address": "東京都豊島区池袋２-43-7 ダイチツムラビル 4F"
+},
+{
+"id": "pt-8dcb375548",
+"name": "アテナ池袋 アミューズメントポーカーバー",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-56b4714a43",
+"name": "イケブクロギルド 池袋 ポーカー",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-4d1afd7e31",
+"name": "ポーカーアリーナ池袋 / Poker Arena Ikebukuro",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-c9b7554f7e",
+"name": "ポーカーバー 【OWL 池袋】- アウル 池袋",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-d431195e7f",
+"name": "池袋IWGP（池袋ウエストゲートポーカー）",
+"city": "東京",
+"ward": "豊島区",
+"address": ""
+},
+{
+"id": "pt-d251fdd558",
+"name": "POKER BAR BLUCKY",
+"city": "東京",
+"ward": "足立区",
+"address": "東京都足立区竹の塚６-14-11 ノーブル竹の塚 4F"
+},
+{
+"id": "pt-913cf62855",
+"name": "Poker＆Shisha シーシャーズ",
+"city": "東京",
+"ward": "足立区",
+"address": "東京都足立区千住１丁目３９－８トキワビル２階"
+},
+{
+"id": "pt-dbaf011b18",
+"name": "アミューズメントカジノバー JACIN 綾瀬店",
+"city": "東京",
+"ward": "足立区",
+"address": ""
+},
+{
+"id": "pt-c963f47769",
+"name": "56s POKER cafe",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区心斎橋筋１丁目４－１２ 心斎橋日光ビル１F"
+},
+{
+"id": "pt-00b8f656ee",
+"name": "AK CASI",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区難波1-7-10泉屋ビル3F"
+},
+{
+"id": "pt-135af4a08a",
+"name": "ATLAS POKER",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-ed80b36856",
+"name": "Amusement casino REAL",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-bb1d86637d",
+"name": "BACKDOOR MINAMI CASINO BAR",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区東心斎橋１-12-11 ラースティング心斎橋3F"
+},
+{
+"id": "pt-453682c22f",
+"name": "BLOW CASINO 心斎橋",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区西心斎橋"
+},
+{
+"id": "pt-735b94e15b",
+"name": "BLOW周防町",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-d9b1b554a2",
+"name": "BOUNTYなんば店 レンタルポーカールーム",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-0701738910",
+"name": "COME ON CASINO 〜 cafe & bar 〜",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-230c8e1133",
+"name": "G.C心斎橋店/ポーカーレンタルスペース",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-51dc389d48",
+"name": "MUSASHI POKER ROOM 大阪店",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-de60134e52",
+"name": "POKER BAR LUDENS / OSAKA,アメリカ村",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区西心斎橋2丁目11−5"
+},
+{
+"id": "pt-46c16f7e1e",
+"name": "Poker House Five Five",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-e2952edc93",
+"name": "Poker House Las Vegas Osaka",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-dde129cbd7",
+"name": "Poker Spot WHITE",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区東心斎橋2丁目3-3千代ビルB1"
+},
+{
+"id": "pt-31ad319c12",
+"name": "Re:Poker｜ポーカー",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-e182bab35e",
+"name": "SETUPCASINO",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区東心斎橋1丁目16-29"
+},
+{
+"id": "pt-08d7609661",
+"name": "TRUMP",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-852a4cac26",
+"name": "poker Bar Dogs",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-e0cf760bef",
+"name": "【SHISHA✖︎POKER】CAFE &BAR G_SPOT",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-54004123aa",
+"name": "【心斎橋・長堀橋】Happy CASINO ハッピーカジノ",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-bbeb52c7d9",
+"name": "アルパカジノ",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区東心斎橋1丁目16-29"
+},
+{
+"id": "pt-e36c0bcefa",
+"name": "カジノカフェなんばマルイ",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区難波3-8-9"
+},
+{
+"id": "pt-4770895679",
+"name": "ポーカー&カジノバー大阪ミナミM's Cafe",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区宗右衛門町3-5"
+},
+{
+"id": "pt-d511f89324",
+"name": "ポーカーらぼBB （難波・心斎橋最寄り駅）",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区西心斎橋２丁目４番１７号花月久左衛門町ビル２号 ３Ｆ"
+},
+{
+"id": "pt-3e0cfbbdf9",
+"name": "ポーカーコンカフェ\"ブラフカワイイ\"",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-f5c8b5ddc0",
+"name": "心斎橋アメ村 Family Potレンタルスペース ポーカールーム ※下記サイト最安",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-dde78506c8",
+"name": "日本カジノスクール 大阪校",
+"city": "大阪",
+"ward": "中央区",
+"address": ""
+},
+{
+"id": "pt-60c2fc6abe",
+"name": "歌留多 | ポーカーハウス",
+"city": "大阪",
+"ward": "中央区",
+"address": "大阪府大阪市中央区心斎橋筋１丁目５－７ グルメコレクションセーナビル４F"
+},
+{
+"id": "pt-c9aaed22b9",
+"name": "POKERHOUSE CLEVERあびこ店",
+"city": "大阪",
+"ward": "住吉区",
+"address": ""
+},
+{
+"id": "pt-3110d6d381",
+"name": "ALL IN BULL",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-148c03faff",
+"name": "BLOW CASINO DEALER SCHOOL",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-91a7dc5393",
+"name": "BLOW 北新地",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-65da092410",
+"name": "BLOW 曽根崎新地本通店",
+"city": "大阪",
+"ward": "北区",
+"address": "大阪府大阪市北区曽根崎新地1丁目3-23"
+},
+{
+"id": "pt-6fb996c317",
+"name": "GoodGame Poker Live 大阪 ポーカー",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-486949fc4d",
+"name": "Poker house ALLIN北新地（オールイン）",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-382132ee1d",
+"name": "UNIVERSE OSAKA",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-f183a36b40",
+"name": "♠ ♦貸切ポーカーROOM中津♥♣【Gmap予約15%OFF】カジノ24時間利用可/飲酒喫煙OK",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-f6074fb28a",
+"name": "おともだちポーカー",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-286e144852",
+"name": "もくもくポーカー",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-830d8bc1db",
+"name": "アミューズメントカジノ ポケット（Amusement Casino pocket）",
+"city": "大阪",
+"ward": "北区",
+"address": "大阪府大阪市北区堂山町10-11 H&Iビル堂山 1F"
+},
+{
+"id": "pt-c82f2e435e",
+"name": "ポーカー＆カジノバー ゼウス 北新地店",
+"city": "大阪",
+"ward": "北区",
+"address": "大阪府大阪市北区堂島1-3-1"
+},
+{
+"id": "pt-bb14607724",
+"name": "レンタルスペース【PURU南森町】/ポーカーテーブル完備！",
+"city": "大阪",
+"ward": "北区",
+"address": ""
+},
+{
+"id": "pt-eb1e3186ea",
+"name": "Amusement Poker F.Reddie",
+"city": "大阪",
+"ward": "城東区",
+"address": ""
+},
+{
+"id": "pt-6e792b56a4",
+"name": "テキサス大正",
+"city": "大阪",
+"ward": "大正区",
+"address": ""
+},
+{
+"id": "pt-e0a090a1c6",
+"name": "AIM CASINO",
+"city": "大阪",
+"ward": "平野区",
+"address": ""
+},
+{
+"id": "pt-f44d7ccee9",
+"name": "POKER BAR beginner 鶴ヶ丘店",
+"city": "大阪",
+"ward": "東住吉区",
+"address": ""
+},
+{
+"id": "pt-4661862abd",
+"name": "CozyHanare-離- アミューズメントカジノスタジアム",
+"city": "大阪",
+"ward": "東成区",
+"address": ""
+},
+{
+"id": "pt-29832e35f7",
+"name": "DRAGON｜ビリヤード・ポーカー・ダーツ",
+"city": "大阪",
+"ward": "東成区",
+"address": "大阪府大阪市東成区深江南1-6-7"
+},
+{
+"id": "pt-b1d65f8bae",
+"name": "AMUSEMENTCAJINO&SHISHA G-WHITE",
+"city": "大阪",
+"ward": "此花区",
+"address": ""
+},
+{
+"id": "pt-343e59e211",
+"name": "POKER LIVE OSAKA",
+"city": "大阪",
+"ward": "浪速区",
+"address": "大阪府大阪市浪速区難波中2-2-21"
+},
+{
+"id": "pt-064538ecfd",
+"name": "POKER Maid CASINO Jupiter OSAKA",
+"city": "大阪",
+"ward": "浪速区",
+"address": ""
+},
+{
+"id": "pt-635941adf2",
+"name": "Poker Room COMP",
+"city": "大阪",
+"ward": "浪速区",
+"address": ""
+},
+{
+"id": "pt-800c2cf7d1",
+"name": "ROOTS OSAKA -POKER ROOM-",
+"city": "大阪",
+"ward": "浪速区",
+"address": "大阪府大阪市浪速区難波中2-10-70"
+},
+{
+"id": "pt-4af19bce00",
+"name": "Raise日本橋(レイズ日本橋)/ポーカー＆ボードゲーム(レンタルスペース)",
+"city": "大阪",
+"ward": "浪速区",
+"address": ""
+},
+{
+"id": "pt-fde75d8501",
+"name": "BACKDOOR JUSO",
+"city": "大阪",
+"ward": "淀川区",
+"address": "大阪府大阪市淀川区十三本町１－９－４ ２F"
+},
+{
+"id": "pt-cd6859e46c",
+"name": "LIKE A BOSS POKER BAR",
+"city": "大阪",
+"ward": "淀川区",
+"address": ""
+},
+{
+"id": "pt-d269f0aec7",
+"name": "Poker Room TT",
+"city": "大阪",
+"ward": "淀川区",
+"address": ""
+},
+{
+"id": "pt-da7dc42d72",
+"name": "カジノバー K",
+"city": "大阪",
+"ward": "淀川区",
+"address": ""
+},
+{
+"id": "pt-db15aadc8e",
+"name": "淀屋橋 Family Potレンタルスペース ポーカールーム ※下記サイト最安",
+"city": "大阪",
+"ward": "西区",
+"address": "大阪府大阪市西区京町堀１丁目７－１９ 富山ビル３０２"
+},
+{
+"id": "pt-44373b8acc",
+"name": "Poker House Pot Over 京橋店",
+"city": "大阪",
+"ward": "都島区",
+"address": ""
+},
+{
+"id": "pt-3910d83715",
+"name": "Poker&BAR 「Seven Deuce」",
+"city": "大阪",
+"ward": "都島区",
+"address": "大阪府大阪市都島区東野田町４丁目9-3 JB1番館1F"
+},
+{
+"id": "pt-cd3d106d4e",
+"name": "POKER BAR beginner",
+"city": "大阪",
+"ward": "阿倍野区",
+"address": ""
+}
+]
+}
