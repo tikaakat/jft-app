@@ -4,6 +4,7 @@
   python indexnow.py                 # 今日（日本時間）以降に中身が変わったページ
   python indexnow.py --since 2026-12-23
   python indexnow.py --dry-run       # 送らずに一覧だけ出す
+  python indexnow.py --sitemap sitemap-noindex.xml   # noindex にしたページ（一時サイトマップ）
 送る対象は site/sitemap.xml の URL（noindex のページは含まれない）のうち、lastmod が --since 以降のもの。
 """
 import argparse, datetime, json, re, sys, urllib.request
@@ -25,8 +26,9 @@ def main():
     jst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
     ap.add_argument("--since", default=jst)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--sitemap", default="sitemap.xml", help="noindex にしたページを知らせるときは sitemap-noindex.xml")
     a = ap.parse_args()
-    xml = (ROOT / "site/sitemap.xml").read_text()
+    xml = (ROOT / "site" / a.sitemap).read_text()
     urls = [u for u, lm in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", xml) if lm >= a.since]
     print(f"{len(urls)} URL（lastmod >= {a.since}）")
     for u in urls: print(" ", u)
