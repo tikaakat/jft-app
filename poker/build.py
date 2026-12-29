@@ -179,7 +179,7 @@ h2{font-size:1.25rem;margin-top:2em;padding-bottom:6px;border-bottom:2px solid v
 .dest.jp{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
 blockquote{margin:1em 0;padding:8px 14px;border-left:4px solid var(--accent);background:var(--card);color:var(--muted)}
 .checked{color:var(--muted);font-size:14px}
-.tbl{width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl{width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}.tablewrap{overflow-x:auto}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 .badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
@@ -808,6 +808,41 @@ def japan_html(e):
     return "<h2>日本から行く人へ（出典付き）</h2>" + (f"<ul>{''.join(items)}</ul>" if items else "") + prev
 
 
+WD = "月火水木金土日"
+
+
+def jdate(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.month}/{d.day}（{WD[d.weekday()]}）"
+
+
+def festival_html(e):
+    """主催者が発表した大会の中身（主なイベント、メインの日程、参加の条件）と、そこから計算した日程の目安"""
+    f = e.get("festival")
+    if not f: return ""
+    rows = "".join(f'<tr><td>{jdate(dt)}</td><td>{html.escape(nm)}</td><td>{html.escape(bi)}'
+                   + (f'<br><span class="muted small">{yen_text(bi).split("（")[0]}</span>' if yen_text(bi) else "")
+                   + f'</td><td>{html.escape(gt)}</td></tr>' for dt, nm, bi, gt in f["highlights"])
+    plan = []
+    m = f.get("main")
+    if m:
+        fl = m["flights"]
+        if len(fl) > 1:
+            plan.append(f"メインイベントのスタートの回（フライト）は {jdate(fl[0])}〜{jdate(fl[-1])}。どれか 1 回に出ればよいので、最後の回に出るなら前日の {jdate((datetime.date.fromisoformat(fl[-1]) - datetime.timedelta(days=1)).isoformat())} までに現地に着いていれば間に合う。")
+        else:
+            plan.append(f"メインイベントは {jdate(fl[0])} に始まる。")
+        plan.append(f"決勝まで残ると {jdate(m['final'])} まで続く。帰りの便は、その翌日以降にすると勝ち残ったときに慌てずに済む。")
+        if m.get("fee"):
+            pct = m["fee"] / m["buyin"] * 100
+            plan.append(f"メインの参加費 {m['cur']} {m['buyin']:,} のうち {m['cur']} {m['fee']:,}（約 {pct:.0f}%）は運営の手数料で、賞金には回らない（主催者の内訳による）。")
+    req = "".join(f"<li>{html.escape(r)}</li>" for r in f.get("requirements", []))
+    return (f'<h2>大会の中身（主催者の発表）</h2><p>{html.escape(f["summary"])}</p>'
+            f'<h3>主なイベント</h3><div class="tablewrap"><table><thead><tr><th>開始日</th><th>イベント</th><th>参加費</th><th>保証額</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            + (f'<h3>日本から行く場合の日程の目安</h3><ul>{"".join(f"<li>{html.escape(p)}</li>" for p in plan)}</ul>' if plan else "")
+            + (f"<h3>参加の条件</h3><ul>{req}</ul>" if req else "")
+            + f'<p class="muted small">出典：{html.escape(f["source_name"])}（{f["checked_on"]} 確認）。日程と参加費は変わることがあるため、出発前に主催者の発表を確かめてください。円換算は目安。主催者のサイトにはリンクしていません。</p>')
+
+
 def results_html(e):
     """主催者が発表した結果。公式発表が無ければ何も出さない"""
     r = e.get("results")
@@ -864,7 +899,7 @@ def event_pages(paths, evs, checked):
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
 <h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
-{results_html(e)}{japan_html(e)}
+{results_html(e)}{festival_html(e)}{japan_html(e)}
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>

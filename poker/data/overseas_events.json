@@ -189,7 +189,7 @@
    "name": "APT Jeju Classic 2027",
    "country": "KR",
    "city": "済州",
-   "venue": null,
+   "venue": "LES A Casino（済州神話ワールド）",
    "start": "2027-01-22",
    "end": "2027-01-31",
    "main_buyin": "KRW 2,200,000（保証 22 億ウォン）",
@@ -202,9 +202,50 @@
     "event": "APT Main Event（参加費 KRW 2,300,000）",
     "entries": 1718,
     "prize_pool": "KRW 3,414,009,600",
-    "first_prize": "KRW 594,049,600",
+    "first_prize": "KRW 約 5.8 億（主催者の発表に KRW 579.6M と KRW 594,049,600 の 2 つの数字がある）",
     "source_name": "主催者（APT）の発表",
     "source_url": "https://www.theasianpokertour.com/news/jeju-reigns-supreme-apt-20-year-anniversary-ignites-with-fifth-straight-record-breaking-festival",
+    "checked_on": "2026-12-29",
+    "winner": "William Li（カナダ）"
+   },
+   "festival": {
+    "summary": "会場は済州神話ワールドの中にある LES A Casino。10 日間で 104 イベント（トロフィーの出るイベントは 101）、保証額の合計は KRW 50 億。メインイベントは参加費 KRW 220 万、保証 KRW 22 億。上位の入賞者などに、11 月の APT Championship（台北）のメインイベントの参加権が出るイベントがある。",
+    "highlights": [
+     [
+      "2027-01-22",
+      "APT National Cup（フライト A〜C、決勝は 1/23）",
+      "KRW 850,000",
+      "KRW 2 億"
+     ],
+     [
+      "2027-01-23",
+      "APT Super High Roller",
+      "KRW 14,000,000",
+      "KRW 5 億"
+     ],
+     [
+      "2027-01-23",
+      "Mystery Bounty Hunter（フライト A〜C）",
+      "KRW 1,000,000",
+      "KRW 4 億"
+     ],
+     [
+      "2027-01-24",
+      "APT Main Event（1/24〜1/30）",
+      "KRW 2,200,000",
+      "KRW 22 億"
+     ]
+    ],
+    "main": {
+     "flights": [
+      "2027-01-24"
+     ],
+     "final": "2027-01-30",
+     "cur": "KRW"
+    },
+    "requirements": [],
+    "source_name": "主催者（APT）の発表",
+    "source_url": "https://www.theasianpokertour.com/series/apt-jeju-classic-south-korea-2027",
     "checked_on": "2026-12-29"
    }
   },
@@ -218,7 +259,79 @@
    "main_buyin": "PHP 18,500（Main Event、保証 PHP 1,000 万）",
    "status": "official",
    "source": "https://www.pokerstarslivemanila.com/tournaments/",
-   "source_name": "主催者（PokerStars LIVE Manila）の発表"
+   "source_name": "主催者（PokerStars LIVE Manila）の発表",
+   "festival": {
+    "summary": "会場は Okada Manila。10 日間の大会で、主なイベントの保証額の合計は PHP 2,200 万以上。メインイベントは参加費 PHP 18,500、保証 PHP 1,000 万で、スタートの回（フライト）が 4 回ある。",
+    "highlights": [
+     [
+      "2027-01-22",
+      "Warm-up（A・B）",
+      "PHP 5,500",
+      "PHP 75 万"
+     ],
+     [
+      "2027-01-24",
+      "Survivor Knockout（賞金首 PHP 2 万）",
+      "PHP 10,000",
+      "PHP 75 万"
+     ],
+     [
+      "2027-01-25",
+      "Super Stack",
+      "PHP 12,500",
+      "PHP 100 万"
+     ],
+     [
+      "2027-01-26",
+      "Double Stack",
+      "PHP 12,500",
+      "PHP 100 万"
+     ],
+     [
+      "2027-01-27",
+      "MegaStack",
+      "PHP 12,500",
+      "PHP 100 万"
+     ],
+     [
+      "2027-01-28",
+      "Main Event（フライト A〜D は 1/28〜1/30）",
+      "PHP 18,500",
+      "PHP 1,000 万"
+     ],
+     [
+      "2027-01-28",
+      "Mystery Bounty（A・B）",
+      "PHP 12,500",
+      "PHP 200 万"
+     ],
+     [
+      "2027-01-31",
+      "Super Series High Roller",
+      "PHP 35,000",
+      "PHP 100 万"
+     ]
+    ],
+    "main": {
+     "flights": [
+      "2027-01-28",
+      "2027-01-29",
+      "2027-01-30"
+     ],
+     "final": "2027-01-31",
+     "buyin": 18500,
+     "fee": 2220,
+     "cur": "PHP"
+    },
+    "requirements": [
+     "参加は 21 歳以上。",
+     "カジノの会員カードと PokerStars LIVE のカードを作るため、パスポートなどの有効な身分証明書が必要。",
+     "すべてのイベントは当局の承認が前提（主催者の注記）。"
+    ],
+    "source_name": "主催者（PokerStars LIVE Manila）の発表",
+    "source_url": "https://www.pokerstarslivemanila.com/tournaments/superseries25/",
+    "checked_on": "2026-12-29"
+   }
   },
   {
    "name": "WPT Seminole Hard Rock Poker Showdown",
@@ -275,10 +388,88 @@
    "venue": "PokerStars LIVE Manila",
    "start": "2027-02-22",
    "end": "2027-03-07",
-   "main_buyin": null,
+   "main_buyin": "PHP 45,000（Main Event、保証 PHP 2,000 万）",
    "status": "official",
    "source": "https://www.pokerstarslivemanila.com/tournaments/",
-   "source_name": "主催者（PokerStars LIVE Manila）の発表"
+   "source_name": "主催者（PokerStars LIVE Manila）の発表",
+   "festival": {
+    "summary": "会場は Okada Manila。2 週間の大会で、保証額の合計は PHP 5,000 万以上。メインイベントは参加費 PHP 45,000、保証 PHP 2,000 万で、フライトが 4 回ある。",
+    "highlights": [
+     [
+      "2027-02-22",
+      "Warm-up（A〜D は 2/22〜2/23）",
+      "PHP 7,500",
+      "PHP 200 万"
+     ],
+     [
+      "2027-02-24",
+      "Mystery Bounty（A・B）",
+      "PHP 12,500",
+      "PHP 200 万"
+     ],
+     [
+      "2027-02-25",
+      "Survivor Knockout（賞金首 PHP 2.5 万）",
+      "PHP 12,500",
+      "PHP 200 万"
+     ],
+     [
+      "2027-02-26",
+      "Kickoff（A〜D は 2/26〜2/27）",
+      "PHP 16,500",
+      "PHP 300 万"
+     ],
+     [
+      "2027-02-28",
+      "Survivor Knockout（賞金首 PHP 5 万）",
+      "PHP 25,000",
+      "PHP 200 万"
+     ],
+     [
+      "2027-03-03",
+      "Mystery Bounty（A・B）",
+      "PHP 20,000",
+      "PHP 200 万"
+     ],
+     [
+      "2027-03-04",
+      "Main Event（フライト A〜D は 3/4〜3/6）",
+      "PHP 45,000",
+      "PHP 2,000 万"
+     ],
+     [
+      "2027-03-07",
+      "Sunday Millions",
+      "PHP 25,000",
+      "PHP 200 万"
+     ],
+     [
+      "2027-03-07",
+      "Manila Megastack High Roller",
+      "PHP 75,000",
+      "PHP 200 万"
+     ]
+    ],
+    "main": {
+     "flights": [
+      "2027-03-04",
+      "2027-03-05",
+      "2027-03-06"
+     ],
+     "final": "2027-03-07",
+     "buyin": 45000,
+     "fee": 4500,
+     "cur": "PHP"
+    },
+    "requirements": [
+     "参加は 21 歳以上。",
+     "カジノの会員カードと PokerStars LIVE のカードを作るため、パスポートなどの有効な身分証明書が必要。",
+     "すべてのイベントは当局の承認が前提（主催者の注記）。"
+    ],
+    "source_name": "主催者（PokerStars LIVE Manila）の発表",
+    "source_url": "https://www.pokerstarslivemanila.com/tournaments/megastack26/",
+    "checked_on": "2026-12-29"
+   }
   },
   {
    "name": "Triton Poker Series 2027（済州）",
@@ -376,7 +567,7 @@
    "venue": "PokerStars LIVE Manila",
    "start": "2027-04-26",
    "end": "2027-05-09",
-   "main_buyin": null,
+   "main_buyin": "PHP 8,000（Main Event、保証 PHP 600 万）",
    "status": "official",
    "source": "https://www.pokerstarslivemanila.com/tournaments/",
    "source_name": "主催者（PokerStars LIVE Manila）の発表"
@@ -424,14 +615,13 @@
    "name": "APT Incheon 2027",
    "country": "KR",
    "city": "仁川",
-   "venue": null,
+   "venue": "Paradise City Casino Resort",
    "start": "2027-08-11",
    "end": "2027-08-22",
-   "main_buyin": null,
-   "status": "conflict",
+   "main_buyin": "KRW 2,300,000（Main Event、保証 KRW 15 億）",
+   "status": "official",
    "source": "https://www.theasianpokertour.com/",
-   "source_name": "主催者（APT）のサイト",
-   "memo": "主催者のサイトに 8/11〜8/22 と掲載されたが、2026 年 10 月の日程発表には無く、報道では 2027 年の日程から外れたとされる。情報が食い違うため要確認"
+   "source_name": "主催者（APT）の発表"
   },
   {
    "name": "WPT（名称未発表）Taiwan",
@@ -503,7 +693,7 @@
    "venue": null,
    "start": "2027-11-12",
    "end": "2027-11-28",
-   "main_buyin": null,
+   "main_buyin": "USD 10,000（APT Championship Main Event、フリーズアウト）",
    "status": "official",
    "source": "https://www.theasianpokertour.com/news/asian-poker-tour-unveils-2027-schedule",
    "source_name": "主催者（APT）の発表"
