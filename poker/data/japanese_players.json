@@ -1,0 +1,330 @@
+{
+ "checked_on": "2026-12-31",
+ "bracelets": [
+  {
+   "year": 2012,
+   "series": "WSOP（ラスベガス）",
+   "event": "#34 $5,000 Pot-Limit Omaha Six-Handed",
+   "player": "Naoya Kihara",
+   "place": 1,
+   "entries": 419,
+   "prize": "USD 512,029",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/news/naoya-kihara-becomes-first-japanese-wsop-gold-bracelet-winner-in-history/",
+   "checked_on": "2026-12-31",
+   "note": "日本人初のブレスレット（主催者の発表）"
+  },
+  {
+   "year": 2015,
+   "series": "WSOP（ラスベガス）",
+   "event": "#57 $1,000 No-Limit Hold'em",
+   "player": "Takahiro Nakai",
+   "place": 1,
+   "entries": 2497,
+   "prize": "USD 399,039",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/news/takahiro-nakai-becomes-second-japanese-champ-in-history/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2021,
+   "series": "WSOP（ラスベガス）",
+   "event": "#72 $1,500 Mixed No-Limit Hold'em / Pot-Limit Omaha (8-Handed)",
+   "player": "Motoyoshi Okamura",
+   "place": 1,
+   "entries": 846,
+   "prize": "USD 209,716",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/8568/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2022,
+   "series": "WSOP（ラスベガス）",
+   "event": "#60 $10,000 Short Deck No-Limit Hold'em",
+   "player": "Shota Nakanishi",
+   "place": 1,
+   "entries": 110,
+   "prize": "USD 277,212",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/8923/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2023,
+   "series": "WSOP（ラスベガス）",
+   "event": "#36 $3,000 Nine Game Mix",
+   "player": "Ryutaro Suzuki",
+   "place": 1,
+   "entries": 361,
+   "prize": "USD 221,124",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/10213/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2023,
+   "series": "WSOP Paradise（バハマ）",
+   "event": "#9 Ultra High Roller No-Limit Hold'em",
+   "player": "Masashi Oya",
+   "place": 1,
+   "entries": 111,
+   "prize": "USD 2,940,000",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/351/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2024,
+   "series": "WSOP（ラスベガス）",
+   "event": "#71 Ladies Championship No-Limit Hold'em",
+   "player": "Shiina Okamoto",
+   "place": 1,
+   "entries": 1245,
+   "prize": "USD 171,732",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/11534/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2025,
+   "series": "WSOP（ラスベガス）",
+   "event": "#70 Ladies No-Limit Hold'em Championship",
+   "player": "Shiina Okamoto",
+   "place": 1,
+   "entries": 1368,
+   "prize": "USD 184,094",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/66/",
+   "checked_on": "2026-12-31",
+   "note": "2 年連続の優勝（主催者の発表）"
+  },
+  {
+   "year": 2025,
+   "series": "WSOP（ラスベガス）",
+   "event": "#93 $3,000 T.O.R.S.E.",
+   "player": "Ryutaro Suzuki",
+   "place": 1,
+   "entries": 522,
+   "prize": "USD 273,386",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/27/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP（ラスベガス）",
+   "event": "#17 $10,000 No-Limit 2-7 Lowball Draw Championship",
+   "player": "Naoya Kihara",
+   "place": 1,
+   "entries": 198,
+   "prize": "USD 428,923",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/554/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP（ラスベガス）",
+   "event": "#23 $10,000 Seven Card Stud Championship",
+   "player": "Naoya Kihara",
+   "place": 1,
+   "entries": 130,
+   "prize": "USD 301,970",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/560/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP（ラスベガス）",
+   "event": "#67 $10,000 Limit 2-7 Lowball Triple Draw Championship",
+   "player": "Koji Fujimoto",
+   "place": 1,
+   "entries": 176,
+   "prize": "USD 392,478",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/604/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP（ラスベガス）",
+   "event": "#72 $1,000 Mini Main Event No-Limit Hold'em",
+   "player": "Daisuke Ogita",
+   "place": 1,
+   "entries": 12560,
+   "prize": "USD 1,000,000",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/609/",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP（ラスベガス）",
+   "event": "#96 $3,000 6-Handed Pot-Limit Omaha",
+   "player": "Joshua Wang",
+   "place": 1,
+   "entries": 892,
+   "prize": "USD 407,137",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/633/",
+   "checked_on": "2026-12-31",
+   "note": "主催者の結果の国の表示が日本"
+  },
+  {
+   "year": 2026,
+   "series": "WSOP Paradise（バハマ）",
+   "event": "#20 $15,000 Last Chance in Paradise No-Limit Hold'em",
+   "player": "Daisuke Ogita",
+   "place": 1,
+   "entries": 210,
+   "prize": "USD 690,500",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/18627/",
+   "checked_on": "2026-12-31"
+  }
+ ],
+ "main_events": [
+  {
+   "year": 2023,
+   "series": "APT Incheon（韓国）",
+   "event": "APT Main Event（参加費 KRW 2,300,000）",
+   "player": "Shoichiro Tamaki",
+   "place": 1,
+   "entries": 930,
+   "prize": "KRW 271,447,000",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-shoichiro-tamaki-wins-south-korea-s-largest-and-richest-apt-main-event-for-krw-271-4-m-usd-206-k",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2023,
+   "series": "APT Incheon（韓国）",
+   "event": "APT Main Event（参加費 KRW 2,300,000）",
+   "player": "Masahiro Adachi",
+   "place": 8,
+   "entries": 930,
+   "prize": "KRW 32,600,000",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-shoichiro-tamaki-wins-south-korea-s-largest-and-richest-apt-main-event-for-krw-271-4-m-usd-206-k",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2024,
+   "series": "APT Taipei（台湾）",
+   "event": "APT Main Event（参加費 TWD 70,000）",
+   "player": "Daisuke Ogita",
+   "place": 1,
+   "entries": 1182,
+   "prize": "TWD 12,944,020",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-daisuke-ogita-wins-apt-main-event-claiming-taiwan-s-richest-ever-top-prize",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2024,
+   "series": "WSOP（ラスベガス）",
+   "event": "Main Event（参加費 $10,000）",
+   "player": "Hiroki Nawa",
+   "place": 45,
+   "entries": 10112,
+   "prize": "USD 200,000",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/11544/",
+   "checked_on": "2026-12-31",
+   "note": "この年の日本人の最上位"
+  },
+  {
+   "year": 2025,
+   "series": "APT Taipei（台湾）",
+   "event": "APT Main Event（参加費 TWD 55,000）",
+   "player": "Akira Takasugi",
+   "place": 1,
+   "entries": 2547,
+   "prize": "TWD 19,009,440",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-akira-takasugi-slides-to-victory-in-apt-s-largest-ever-main-event",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2025,
+   "series": "APT Taipei（台湾）",
+   "event": "APT Main Event（参加費 TWD 55,000）",
+   "player": "Shinichiro Kano",
+   "place": 4,
+   "entries": 2547,
+   "prize": "TWD 5,292,500",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-akira-takasugi-slides-to-victory-in-apt-s-largest-ever-main-event",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2025,
+   "series": "APT Taipei（台湾）",
+   "event": "APT Main Event（参加費 TWD 55,000）",
+   "player": "Rintaro Kagawa",
+   "place": 7,
+   "entries": 2547,
+   "prize": "TWD 2,721,500",
+   "source_name": "主催者（APT）の発表",
+   "source_url": "https://www.theasianpokertour.com/news/japan-s-akira-takasugi-slides-to-victory-in-apt-s-largest-ever-main-event",
+   "checked_on": "2026-12-31"
+  },
+  {
+   "year": 2025,
+   "series": "WSOP（ラスベガス）",
+   "event": "Main Event（参加費 $10,000）",
+   "player": "Kohei Arai",
+   "place": 25,
+   "entries": 9735,
+   "prize": "USD 360,000",
+   "source_name": "主催者（WSOP）の発表",
+   "source_url": "https://www.wsop.com/tournaments/result/88/",
+   "checked_on": "2026-12-31",
+   "note": "この年の日本人の最上位"
+  }
+ ],
+ "trends": [
+  {
+   "name": "WSOP（ラスベガス）",
+   "event_names": [
+    "WSOP 2027（ラスベガス）"
+   ],
+   "text": "ブレスレットの獲得はこのページで最も多い大会です。2026 年は日本人が 5 本（Naoya Kihara 2 本、Koji Fujimoto、Daisuke Ogita、Joshua Wang）を獲得し、Mini Main Event（12,560 エントリー）では優勝のほか 8 位と 12 位も日本人でした。メインイベント（参加費 $10,000）の日本人の最上位は 2025 年が 25 位、2024 年が 45 位で、2026 年は上位 50 位までに日本人はいませんでした。"
+  },
+  {
+   "name": "WSOP Paradise（バハマ）",
+   "event_names": [
+    "WSOP Paradise 2026"
+   ],
+   "text": "高額のイベントで日本人の優勝があります（2023 年 Ultra High Roller、2026 年 Last Chance in Paradise）。2026 年の Last Chance in Paradise では、優勝のほか 21 位にも日本人が入りました。"
+  },
+  {
+   "name": "APT Taipei（台湾）",
+   "event_names": [
+    "APT Taipei 2027"
+   ],
+   "text": "メインイベントで日本人が 2024 年、2025 年と続けて優勝しました。2025 年は 2,547 エントリーの決勝卓に日本人が 3 人（1 位、4 位、7 位）。2026 年の優勝は香港の選手で、主催者の結果記事に日本人の上位入賞の記載はありません。"
+  },
+  {
+   "name": "APT Incheon（韓国）",
+   "event_names": [
+    "APT Incheon 2027"
+   ],
+   "text": "2023 年のメインイベントで日本人が優勝し、8 位にも日本人が入りました。2026 年の優勝は香港の選手で、主催者の結果記事に日本人の上位入賞の記載はありません。"
+  },
+  {
+   "name": "APT Jeju Classic（韓国）",
+   "event_names": [
+    "APT Jeju Classic 2027"
+   ],
+   "text": "2026 年 2 月のメインイベントで、日本の Shintaro Sato が準優勝しました（主催者の発表。準優勝の賞金は発表に記載が無いため、上の表には入れていません）。"
+  },
+  {
+   "name": "EPT・WPT",
+   "event_names": [],
+   "text": "EPT と WPT のメインイベントで、主催者の発表で確かめられた日本人の上位入賞は、今回の確認の範囲では見つかりませんでした。"
+  }
+ ]
+}

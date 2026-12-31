@@ -499,6 +499,7 @@ def main():
         paths.append(page(f"/guide/{p.stem}/", meta["title"], meta["description"], html_body, jsonld(sub)))
 
     event_pages(paths, evs, checked)
+    japanese_players_page(paths, evs)
     tour_pages(paths, evs, checked)
     calendar_page(paths, evs, checked)
     tv = json.loads((ROOT / "data/tokyo_venues.json").read_text())["venues"]
@@ -904,6 +905,7 @@ def event_pages(paths, evs, checked):
 <h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
 {results_html(e)}{festival_html(e)}{japan_html(e)}
+{'<p class="callout">この大会での日本人の実績：<a href="' + JP_PATH + '">日本人プレイヤーの海外大会実績</a></p>' if e['name'] in JP_LINKED else ''}
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
@@ -1050,11 +1052,54 @@ def calendar_page(paths, evs, checked):
     paths.append(page("/calendar/", f"ポーカー大会カレンダー 2027（月別の日程一覧・海外）", f"WSOP、APT、EPT、WPT、マニラなど世界のポーカー大会 {len(up)} 件を月別に並べたカレンダー。日程、場所、確かさ付き。", body, jsonld(up)))
 
 
+JP = json.loads((ROOT / "data/japanese_players.json").read_text())
+JP_PATH = "/guide/japanese-players/"
+JP_LINKED = {n for t in JP["trends"] for n in t["event_names"]}  # 日本人の実績がある大会のページだけ、このページへリンクする
+
+
+def jp_rows(rows):
+    tr = "".join(f'<tr><td>{x["year"]}</td><td>{html.escape(x["series"])}</td><td>{html.escape(x["event"])}'
+                 + (f'<br><small class="muted">{html.escape(x["note"])}</small>' if x.get("note") else "")
+                 + f'</td><td>{html.escape(x["player"])}</td><td>{x["place"]} 位</td><td>{x["entries"]:,}</td><td>{html.escape(x["prize"])}</td>'
+                 f'<td><small>{html.escape(x["source_name"])}（{x["checked_on"]} 確認）</small></td></tr>' for x in rows)
+    return ('<div class="tablewrap"><table class="events"><thead><tr><th>年</th><th>大会</th><th>イベント</th><th>選手</th><th>順位</th>'
+            f'<th>エントリー</th><th>賞金</th><th>出典</th></tr></thead><tbody>{tr}</tbody></table></div>')
+
+
+def japanese_players_page(paths, evs):
+    byname = {e["name"]: e for e in evs}
+    br, me = JP["bracelets"], JP["main_events"]
+    players = sorted({x["player"] for x in br})
+    def trend(t):
+        links = "".join(f' <a href="/events/{event_slug(byname[n])}/">{html.escape(n)}の日程</a>' for n in t["event_names"] if n in byname)
+        return f'<h3>{html.escape(t["name"])}</h3><p>{html.escape(t["text"])}{(" →" + links) if links else ""}</p>'
+    body = f"""<p class="crumb"><a href="/guide/">遠征ガイド</a> › 日本人プレイヤーの海外大会実績</p>
+<h1>日本人ポーカープレイヤーの海外大会実績</h1><p class="checked">最終確認日：{JP["checked_on"]}</p>
+<p>海外のライブ大会で、日本人が WSOP のブレスレットを取ったイベントと、主な国際大会のメインイベントでの上位入賞を、主催者の公式発表で確かめられたものだけ一覧にしました。選手は主催者の発表のとおりの名前（ローマ字）で載せています。</p>
+<ul><li>WSOP のブレスレット：{len(br)} 本（{len(players)} 人）</li><li>メインイベントの上位入賞：{len(me)} 件</li></ul>
+<h2>WSOP のブレスレットを取った日本人</h2>
+<p class="muted small">ブレスレットは WSOP の各イベントの優勝者に贈られます。オンラインのイベントは載せていません。</p>{jp_rows(br)}
+<h2>主な国際大会のメインイベントでの上位入賞</h2>
+<p class="muted small">APT は優勝と決勝卓、WSOP のメインイベント（参加費 $10,000）はその年の日本人の最上位です。</p>{jp_rows(me)}
+<h2>大会ごとの傾向</h2>{"".join(trend(t) for t in JP["trends"])}
+<h2>載せ方</h2><ul>
+<li>出典は主催者（WSOP、APT）の公式発表だけです。報道サイトにしか数字が無いもの、確かめられないものは載せていません。主催者のサイトにはリンクしていません。</li>
+<li>国は主催者の結果の表示に従っています。</li>
+<li>オンラインポーカー・オンラインカジノの結果、日本国内の大会は載せていません。</li>
+<li>賞金は主催者の発表の通貨のままです（為替が年ごとに違うため円換算はしていません）。</li>
+<li>載っていない実績や誤りに気づいたら<a href="/contact/">お問い合わせ</a>から知らせてください。</li></ul>
+<p>これから海外の大会に出るなら：<a href="/guide/first-time/">初めての海外ポーカー大会</a>・<a href="/guide/wsop/">WSOP に出るまでの手順</a>・<a href="/calendar/">大会カレンダー</a></p>"""
+    paths.append(page(JP_PATH, "日本人ポーカープレイヤーの海外大会実績｜WSOP・APT・EPT",
+                      f"日本人の WSOP ブレスレット {len(br)} 本と、APT などのメインイベントでの上位入賞を、大会・年・順位・賞金で一覧に。出典は主催者の公式発表だけ。大会ごとの日本人の傾向も。",
+                      body))
+
+
 def guide_cards():
     items = ['<li><a href="/guide/first-time/">初めての海外ポーカー大会</a><br><small>行き先選びから帰国までの手順</small></li>',
              '<li><a href="/guide/wsop/">WSOP に出るまでの手順</a><br><small>ESTA、ITIN、現金の申告、源泉徴収</small></li>',
              '<li><a href="/guide/common/">共通チェックリスト</a><br><small>渡航前、お金、参加登録、入賞後、帰国後</small></li>',
-             '<li><a href="/guide/legal-faq/">ポーカーは違法？</a><br><small>アミューズメント、オンライン、海外の大会の違い</small></li>']
+             '<li><a href="/guide/legal-faq/">ポーカーは違法？</a><br><small>アミューズメント、オンライン、海外の大会の違い</small></li>',
+             '<li><a href="/guide/japanese-players/">日本人プレイヤーの海外大会実績</a><br><small>WSOP のブレスレット、APT のメインイベント</small></li>']
     for code, (name, slug) in REGIONS.items():
         items.append(f'<li><a href="/guide/{slug}/">{name}</a><br><small>入国、会場、お金、今後の大会</small></li>')
     return f'<ul class="cards">{"".join(items)}</ul>'
