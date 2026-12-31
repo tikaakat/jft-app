@@ -1,7 +1,7 @@
 {
 "/": {
-"hash": "6b1b3f52301fbba662ef4d5be2265590e8a6a3d4",
-"lastmod": "2026-12-31"
+"hash": "6a6acd52b333c464fe610fb16cc73051776283b3",
+"lastmod": "2027-01-01"
 },
 "/about/": {
 "hash": "346eddd4930a9a9421b7933cddae13b4dc37cc24",
@@ -212,16 +212,16 @@
 "lastmod": "2026-11-29"
 },
 "/japan/": {
-"hash": "c2fbe13af1e43eeb463fd224bf0468459ca2b963",
-"lastmod": "2026-12-01"
+"hash": "792ac4b97205f4f041ff0694f40ff385427bf4d0",
+"lastmod": "2027-01-01"
 },
 "/legal/": {
 "hash": "d7ef664776f9f33712afcc2605037bc2974e2ea8",
 "lastmod": "2026-12-23"
 },
 "/osaka/": {
-"hash": "d70ab2de5d1fadea33d8d02338961867ba20fcc0",
-"lastmod": "2026-12-06"
+"hash": "9e14e6459a59b0a15d7afed8a04ae0dc8bda0850",
+"lastmod": "2027-01-01"
 },
 "/osaka/abeno/": {
 "hash": "0946cbd188b1e35c3aaf9e89f4823545be9807c1",
@@ -236,8 +236,8 @@
 "lastmod": "2026-12-06"
 },
 "/osaka/chuo/": {
-"hash": "9b0622b2bba240793583d2db00e2f1c39ef1a2ea",
-"lastmod": "2026-12-06"
+"hash": "b439448e0b64fba2677ec4712830bf904dbc32d8",
+"lastmod": "2027-01-01"
 },
 "/osaka/higashinari/": {
 "hash": "a1a77b36473eea9dd74f60efaef3c1c2b9c65c0b",
@@ -283,6 +283,10 @@
 "hash": "781e8aa84b085643470568b6368928ba4a6e3cc1",
 "lastmod": "2026-11-26"
 },
+"/osaka/tennoji/": {
+"hash": "399c4d7c15395739490bcee4270aa08daf99ebc9",
+"lastmod": "2027-01-01"
+},
 "/osaka/yodogawa/": {
 "hash": "7f2b55fd031148618c1489822edfa4509915d701",
 "lastmod": "2026-12-06"
@@ -296,8 +300,8 @@
 "lastmod": "2026-12-29"
 },
 "/tokyo/": {
-"hash": "9975c81b059953b10807a312d874387a27861f27",
-"lastmod": "2026-12-06"
+"hash": "0fc5e92ffe5a19c069d51de4dacab2b027521baf",
+"lastmod": "2027-01-01"
 },
 "/tokyo/adachi/": {
 "hash": "76199b174fe09c454c85c545aa93127e3e960479",
@@ -328,8 +332,8 @@
 "lastmod": "2026-12-06"
 },
 "/tokyo/area/ikebukuro/": {
-"hash": "1ff3d22c3f829ddab72590b12b0735081846d00a",
-"lastmod": "2026-12-06"
+"hash": "969b14a981d2d03ba6050a9562fa071cf6dcd294",
+"lastmod": "2027-01-01"
 },
 "/tokyo/area/kamata/": {
 "hash": "43394891490322faafb76652880f73ce5257a143",
@@ -424,8 +428,8 @@
 "lastmod": "2026-12-06"
 },
 "/tokyo/shibuya/": {
-"hash": "f25f7bfe9145bafbded5f45a2a2714ed2a4bf2b2",
-"lastmod": "2026-12-06"
+"hash": "88809d68fd73ac7b59745464c9b8eb0064353f43",
+"lastmod": "2027-01-01"
 },
 "/tokyo/shinagawa/": {
 "hash": "d19653fefd9382c3cf28ca7e150553aa90b317d9",
@@ -436,8 +440,8 @@
 "lastmod": "2026-12-06"
 },
 "/tokyo/suginami/": {
-"hash": "936d4abd5faa6375ebe2d3a0cf6ecf411cff8aa9",
-"lastmod": "2026-12-01"
+"hash": "b44651098f84b25eaa37367ade382fd4a208b970",
+"lastmod": "2027-01-01"
 },
 "/tokyo/sumida/": {
 "hash": "bdfd88c282d27560827899029424afa26c6d1e35",
@@ -448,8 +452,8 @@
 "lastmod": "2026-12-06"
 },
 "/tokyo/toshima/": {
-"hash": "3082f94e83464fbf2a9a64e933f1ce6082fbd8e1",
-"lastmod": "2026-12-06"
+"hash": "00536abbf9030e14797964600b629fa79cea91bb",
+"lastmod": "2027-01-01"
 },
 "/tours/apt/": {
 "hash": "af18819deb39e50711a5cfa0e8fb9b881648377e",
@@ -866,6 +870,10 @@
 "/venues/roots-shibuya-d0cb79/": {
 "hash": "520d8ccfe835d0dfbddfb02ab90523d9332c7ec2",
 "lastmod": "2026-12-06"
+},
+"/venues/sakura-poker-lounge-db74ad/": {
+"hash": "5c79718d5561f0503d4fcbf5ceb59b8df2e42d50",
+"lastmod": "2027-01-01"
 },
 "/venues/seed-by-ab9973/": {
 "hash": "d7e633ba7c550045ae7ed28dbbd043d8cb4c8c4a",

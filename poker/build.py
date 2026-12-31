@@ -614,7 +614,7 @@ def venue_card(v):
     if v.get("access"): meta.append(("行き方", v["access"]))
     if v.get("smoking"): meta.append(("たばこ", v["smoking"]))
     if v.get("tables"): meta.append(("卓の数", f'{v["tables"]} 卓（公式サイトの記載）'))
-    NOLINK = ("ggpoker", "kklive", "pokerfans")  # オンラインポーカーとのつながりがある、またはその疑いがある店の公式サイトにはリンクしない
+    NOLINK = ("ggpoker", "kklive", "pokerfans", "sakura-poker")  # sakura-poker は公式サイトにポーカーの Web ゲームがあるため念のため。 オンラインポーカーとのつながりがある、またはその疑いがある店の公式サイトにはリンクしない
     btns = []
     if v.get("google_place_id"): btns.append(f'<a class="btn" href="https://www.google.com/maps/place/?q=place_id:{v["google_place_id"]}" rel="nofollow noopener">地図を開く</a>')
     if v.get("official") and not any(k in v["official"].lower() for k in NOLINK): btns.append(f'<a class="btn" href="{html.escape(v["official"])}" rel="noopener">公式サイト</a>')
