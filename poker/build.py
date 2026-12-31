@@ -904,8 +904,7 @@ def event_pages(paths, evs, checked):
         body = f"""<p class="crumb"><a href="/">世界の大会</a> › {html.escape(cname)}</p>
 <h1>{html.escape(e["name"])}{"（" + month + "）" if sib else ""}</h1>{banner}{sib_html}{tour_link}
 <div class="evsum"><dl>{dl}</dl>{cal if not ended else ""}<p><span class="badge {cls}">{label}</span> <span class="muted small">{caution}出典：{html.escape(e.get("source_name", ""))}（{checked} 確認）</span></p>{memo}</div>
-{results_html(e)}{festival_html(e)}{japan_html(e)}
-{'<p class="callout">この大会での日本人の実績：<a href="' + JP_PATH + '">日本人プレイヤーの海外大会実績</a></p>' if e['name'] in JP_LINKED else ''}
+{results_html(e)}{festival_html(e)}{japan_html(e)}{'<p class="callout">この大会での日本人の実績：<a href="' + JP_PATH + '">日本人プレイヤーの海外大会実績</a></p>' if e['name'] in JP_LINKED else ''}
 <h2>この大会に行く前に</h2>{brief_html}
 {'<p class="callout"><a href="/guide/wsop/"><b>WSOP に出るまでの手順</b>（ESTA、ITIN、現金の申告、源泉徴収）→</a></p>' if "WSOP" in e["name"] else ""}
 <p>詳しくは{guide}と<a href="/guide/common/">共通チェックリスト</a>（印を付けて使えます）を見てください。初めての人は<a href="/guide/first-time/">初めての海外ポーカー大会</a>から。</p>
